@@ -1,4 +1,5 @@
 #include "checks.h"
+#define SIGN(x) (((x) > 0) - ((x) < 0))
 #include <signal.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -145,8 +146,9 @@ RT_CHECK(libc_rest_strlen_strcmp_by_page) {
             uint32_t a = m + 4096 - (uint32_t)strlen(pairs[i][0]) - shift, b = m + 2 * 4096 - 64;
             memcpy(GPTR(a), pairs[i][0], strlen(pairs[i][0]) + 1);
             memcpy(GPTR(b), pairs[i][1], strlen(pairs[i][1]) + 1);
-            assert((int32_t)call("strcmp", 2, a, b) == strcmp(pairs[i][0], pairs[i][1]));
-            assert((int32_t)call("strcmp", 2, b, a) == strcmp(pairs[i][1], pairs[i][0]));
+            // Only the sign is specified (host libcs differ in magnitude).
+            assert(SIGN((int32_t)call("strcmp", 2, a, b)) == SIGN(strcmp(pairs[i][0], pairs[i][1])));
+            assert(SIGN((int32_t)call("strcmp", 2, b, a)) == SIGN(strcmp(pairs[i][1], pairs[i][0])));
         }
     // Seconde chaîne non terminée avant la page interdite : l'écart vient avant.
     memset(h + 4096, 'b', 4096);
