@@ -10,7 +10,7 @@
 #define glBindFramebufferEXT glBindFramebuffer   // gl4es : sans le nom EXT ; 0 = son tampon principal
 #endif
 #include <ctype.h>
-#include <mach/mach_time.h>
+#include "host.h"
 #include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -52,9 +52,9 @@ int fps_overlay_tick(void) {
         const char *e = getenv("P2_FPS");
         atomic_store(&enabled, e && *e && strcmp(e, "0"));
     }
-    static mach_timebase_info_data_t base;
-    if (!base.denom) mach_timebase_info(&base);
-    uint64_t now = mach_absolute_time();
+    static RtHostTimebase base;
+    if (!base.denom) rt_host_timebase(&base);
+    uint64_t now = rt_host_ticks();
     ++frames;
     if (!last_ticks) last_ticks = now;
     double elapsed = (double)(now - last_ticks) * base.numer / base.denom / 1e9;

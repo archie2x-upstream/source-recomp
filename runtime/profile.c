@@ -4,7 +4,7 @@
 // générées fn_<adresse invitée>, shims, bibliothèques). Rien n'est actif
 // sans la variable d'environnement.
 #include "rt.h"
-#include <TargetConditionals.h>
+#include "host.h"
 #include <dlfcn.h>
 #include <pthread.h>
 #include <signal.h>
@@ -30,9 +30,9 @@ static void tick(int signal, siginfo_t *info, void *context) {
     uintptr_t frame = 0;
 #if defined(__aarch64__)
     ucontext_t *uc = context;
-    key.pc = (uintptr_t)uc->uc_mcontext->__ss.__pc;
-    key.caller = (uintptr_t)uc->uc_mcontext->__ss.__lr;
-    uintptr_t fp = (uintptr_t)uc->uc_mcontext->__ss.__fp;
+    key.pc = rt_host_pc(uc);
+    key.caller = rt_host_lr(uc);
+    uintptr_t fp = rt_host_fp(uc);
     frame = fp;
     // Deuxième appelant : cadre courant [fp] = fp parent, [fp+8] = retour.
     if (fp && !(fp & 7)) {
@@ -51,7 +51,7 @@ static void tick(int signal, siginfo_t *info, void *context) {
         if (next <= frame || next - frame > (1u << 24)) break;
         frame = next;
     }
-    key.main = pthread_main_np();
+    key.main = rt_host_is_main_thread();
     ++total;
     uint32_t h = (uint32_t)(((key.pc >> 2) ^ (key.caller * 31) ^ (key.caller2 * 7) ^ (uintptr_t)key.main) * 2654435761u) & (SLOTS - 1);
     for (unsigned probe = 0; probe < 64; ++probe, h = (h + 1) & (SLOTS - 1)) {

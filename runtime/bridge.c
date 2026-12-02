@@ -5,7 +5,7 @@
 #include <pthread.h>
 #include <stdlib.h>
 #include <limits.h>
-#include <mach-o/dyld.h>
+#include "host.h"
 
 static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
 static char **dynamic_names;
@@ -157,7 +157,7 @@ const char *rt_executable_dir(void) {
         char exe[PATH_MAX];
         uint32_t length = sizeof(exe);
         char *slash;
-        if (_NSGetExecutablePath(exe, &length) || !realpath(exe, directory) || !(slash = strrchr(directory, '/'))) state = -1;
+        if (rt_host_executable(exe, &length) || !realpath(exe, directory) || !(slash = strrchr(directory, '/'))) state = -1;
         else { *slash = 0; state = 1; }
     }
     return state > 0 ? directory : NULL;

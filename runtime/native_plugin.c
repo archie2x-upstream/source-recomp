@@ -13,7 +13,7 @@
 #include "modules.h"
 #include "native_plugin.h"
 #include <SDL2/SDL.h>
-#include <TargetConditionals.h>
+#include "host.h"
 #include <dlfcn.h>
 #include <limits.h>
 #include <pthread.h>
@@ -256,13 +256,22 @@ int rt_native_plugin_open(const char *guest_path, uint32_t mode, uint32_t *handl
     return 0;
 }
 #else
-static int is_macho(const char *path) {
+static int is_native_image(const char *path) {
     FILE *f = fopen(path, "rb");
     if (!f) return 0;
+#ifdef __APPLE__
     uint32_t magic = 0;
     size_t n = fread(&magic, 1, 4, f);
     fclose(f);
     return n == 4 && (magic == 0xfeedfacfu || magic == 0xbebafecau || magic == 0xcafebabeu);
+#else
+    // ELF64 little-endian AArch64 only: do not intercept the original ELF32 modules.
+    unsigned char header[20] = {0};
+    size_t n = fread(header, 1, sizeof(header), f);
+    fclose(f);
+    return n == sizeof(header) && !memcmp(header, "\177ELF", 4) && header[4] == 2 && header[5] == 1 &&
+           header[18] == 183 && header[19] == 0;
+#endif
 }
 
 static uint32_t handle_of(const RtPlugin *plugin) {
@@ -287,7 +296,7 @@ int rt_native_plugin_open(const char *guest_path, uint32_t mode, uint32_t *handl
             *handle = handle_of(&plugins[i]);
             return 1;
         }
-    if (access(host_path, R_OK) || !is_macho(host_path)) return 0;
+    if (access(host_path, R_OK) || !is_native_image(host_path)) return 0;
     *handle = 0;
     if (mode & 4) return 1;   // RTLD_NOLOAD: not loaded, and nothing runs
     if (plugin_count == MAX_PLUGINS) { fprintf(stderr, "native plugin %s: too many plugins\n", real); return 1; }

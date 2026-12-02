@@ -21,7 +21,7 @@
 #include <dlfcn.h>
 #include <fcntl.h>
 #include <limits.h>
-#include <mach-o/dyld.h>
+#include "host.h"
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -58,7 +58,7 @@ static __attribute__((noreturn)) void fail(CPU *c, const char *format, const cha
 static int repository(char *out, size_t size) {
     char exe[PATH_MAX], real[PATH_MAX];
     uint32_t length = sizeof(exe);
-    if (_NSGetExecutablePath(exe, &length) || !realpath(exe, real)) return -1;
+    if (rt_host_executable(exe, &length) || !realpath(exe, real)) return -1;
     char *slash = strrchr(real, '/');
     if (!slash) return -1;
     *slash = 0;                                   // dossier de l'exécutable (build/)
@@ -124,8 +124,12 @@ const char *steam_dylib_path(void) {
         char root[PATH_MAX];
         if (env && *env) snprintf(path_buffer, sizeof(path_buffer), "%s", env);
         else if (!config_value("steam_api_dylib", path_buffer, sizeof(path_buffer)) && !repository(root, sizeof(root)))
+#ifdef __APPLE__
             snprintf(path_buffer, sizeof(path_buffer),
                      "%s/../work/downloads/steamworks/steam_api.bundle/Contents/MacOS/libsteam_api.dylib", root);
+#else
+            snprintf(path_buffer, sizeof(path_buffer), "libsteam_api.so");
+#endif
     }
     pthread_mutex_unlock(&lock);
     return path_buffer;
@@ -151,7 +155,7 @@ void *steam_flat(CPU *c, const char *symbol) {
     void *handle = open_library();
     if (!handle) {
         const char *path = steam_dylib_path(), *error = *path ? dlerror() : NULL;
-        fail(c, "Steam: cannot load the official libsteam_api.dylib (%s; config key steam_api_dylib): %s",
+        fail(c, "Steam: cannot load the official Steam API library (%s; config key steam_api_dylib): %s",
              *path ? path : "no path", error ? error : *path ? "dlopen failed" : "no path configured");
     }
     void *fn = dlsym(handle, symbol);

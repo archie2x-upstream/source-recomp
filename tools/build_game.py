@@ -205,8 +205,9 @@ def write_link_response(response, objects):
     response.write_text(''.join(quote(o) + '\n' for o in objects))
 
 
-def compile_units(units, cache, jobs, compiler_identity):
+def compile_units(units, cache, jobs, compiler_identity, compiler=None):
     """units: [(source, flags)] -> ([object], compiled count, cpu seconds)."""
+    compiler = compiler or localconfig.compiler()
     cache.mkdir(parents=True, exist_ok=True)
     index = SourceIndex(cache / 'source-digests.json')
     planned, objects = [], []
@@ -225,7 +226,7 @@ def compile_units(units, cache, jobs, compiler_identity):
         temporary = obj.with_name(f'.{obj.name}.{os.getpid()}.tmp')
         started = time.time()
         # cwd: the flags keep their relative -Iruntime (part of the object keys).
-        result = subprocess.run(['clang', '-c', *flags, str(source), '-o', str(temporary)],
+        result = subprocess.run([*compiler, '-c', *flags, str(source), '-o', str(temporary)],
                                 capture_output=True, text=True, cwd=ROOT)
         if result.returncode:
             temporary.unlink(missing_ok=True)
@@ -334,7 +335,9 @@ def main():
     unimplemented = sorted({imports[a] for a in manifest['used_imports']} - lift.SHIMS)
     if unimplemented:
         print('Runtime traps for unimplemented imports: ' + ', '.join(unimplemented))
-    identity = subprocess.run(['clang', '--version'], capture_output=True, text=True, check=True).stdout
+    compiler = localconfig.compiler(config)
+    host_cflags, host_libs = localconfig.host_flags(config=config)
+    identity = subprocess.run([*compiler, '--version'], capture_output=True, text=True, check=True).stdout
     memory = (['-DRT_FAST_MEMORY'] if args.fast_memory else []) + (['-DRT_TRACED_CALLS'] if args.traced_calls else [])
     program = layout['program']
     if program == 'vbsp_linux':
@@ -348,8 +351,8 @@ def main():
         identity += digest(args.pgo_use.read_bytes())
         profile = [f'-fprofile-instr-use={args.pgo_use.resolve()}', '-Wno-profile-instr-unprofiled',
                    '-Wno-profile-instr-out-of-date', '-Wno-profile-instr-missing']
-    runtime_flags = [f'-O{args.runtime_opt or args.opt}', '-g', *WARNINGS, *memory, *profile, '-Iruntime', *HOST_CFLAGS]
-    generated_flags = [f'-O{args.opt}', DEBUG[args.debug], *GENERATED_TUNING, *WARNINGS, *memory, *profile, '-Iruntime']
+    runtime_flags = [f'-O{args.runtime_opt or args.opt}', '-g', *WARNINGS, *memory, *profile, '-Iruntime', *host_cflags]
+    generated_flags = [f'-O{args.opt}', DEBUG[args.debug], *GENERATED_TUNING, *WARNINGS, *memory, *profile, '-Iruntime', *localconfig.target_flags(config)]
     sources = build_dir / 'gen/src'
     units = [(str(p), runtime_flags) for p in sorted(RUNTIME.glob('*.c'))]
     units.append((str(ROOT / 'src/main.c'), [*runtime_flags, f'-DRT_GAME_PROGRAM="{program}"']))
@@ -359,7 +362,7 @@ def main():
     # Objets instrumentés à part : supprimables d'un bloc une fois le profil extrait.
     cache = build_dir / ('obj-pgo-generate' if args.pgo_generate else 'obj')
     compile_started = time.time()
-    objects, compiled, cpu = compile_units(units, cache, args.jobs, identity)
+    objects, compiled, cpu = compile_units(units, cache, args.jobs, identity, compiler=compiler)
     compile_time = time.time() - compile_started
     link_started = time.time()
     response = build_dir / 'link.rsp'
@@ -367,8 +370,8 @@ def main():
     write_link_response(response, objects)
     temporary = args.out.with_name(f'.{args.out.name}.tmp')
     link_flags = (['-fprofile-instr-generate'] if args.pgo_generate else []) + \
-        ([f'-Wl,-order_file,{args.order_file}'] if args.order_file else [])
-    subprocess.run(['clang', f'@{response}', *HOST_LIBS, *link_flags, '-o', str(temporary)], check=True)
+        ([f'-Wl,{"--symbol-ordering-file=" if localconfig.target_os(config) == "linux" else "-order_file,"}{args.order_file}'] if args.order_file else [])
+    subprocess.run([*compiler, f'@{response}', *host_libs, *link_flags, '-o', str(temporary)], check=True)
     os.replace(temporary, args.out)
     link_time = time.time() - link_started
     removed = collect_garbage(cache, digest(runtime_flags, generated_flags), objects)

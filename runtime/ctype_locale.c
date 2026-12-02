@@ -24,7 +24,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <wctype.h>
+#ifdef __APPLE__
 #include <xlocale.h>
+#else
+#include <locale.h>
+#endif
 
 
 // --- Tables à un octet (bits glibc little-endian : _ISbit) -----------------

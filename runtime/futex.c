@@ -51,7 +51,13 @@ int rt_futex(CPU *c,uint32_t address,uint32_t operation,uint32_t value,uint32_t 
                     left.tv_sec=deadline.tv_sec-now.tv_sec;left.tv_nsec=deadline.tv_nsec-now.tv_nsec;
                     if(left.tv_nsec<0){--left.tv_sec;left.tv_nsec+=1000000000;}
                     if(left.tv_sec<0 || (left.tv_sec==0 && left.tv_nsec==0))error=ETIMEDOUT;
-                    else error=pthread_cond_timedwait_relative_np(&waiter.condition,&f->mutex,&left);
+                    else {
+#ifdef __APPLE__
+                        error=pthread_cond_timedwait_relative_np(&waiter.condition,&f->mutex,&left);
+#else
+                        error=pthread_cond_clockwait(&waiter.condition,&f->mutex,CLOCK_MONOTONIC,&deadline);
+#endif
+                    }
                 }
                 // Réveil compté par FUTEX_WAKE pendant l'expiration : succès, sinon
                 // ce réveil serait perdu pour les autres attendeurs.
