@@ -47,10 +47,11 @@ enum { LINUX_CC_USED = sizeof(cc_index) / sizeof(cc_index[0]) };
 
 #define LINUX_CSIZE 060u
 #define LINUX_CBAUD 010017u
+// Host speed_t through the B constants: plain bauds on Darwin, codes on Linux.
 static const struct { uint32_t code; speed_t baud; } speeds[] = {
-    {0, 0}, {1, 50}, {2, 75}, {3, 110}, {4, 134}, {5, 150}, {6, 200}, {7, 300}, {010, 600},
-    {011, 1200}, {012, 1800}, {013, 2400}, {014, 4800}, {015, 9600}, {016, 19200},
-    {017, 38400}, {010001, 57600}, {010002, 115200}, {010003, 230400},
+    {0, B0}, {1, B50}, {2, B75}, {3, B110}, {4, B134}, {5, B150}, {6, B200}, {7, B300}, {010, B600},
+    {011, B1200}, {012, B1800}, {013, B2400}, {014, B4800}, {015, B9600}, {016, B19200},
+    {017, B38400}, {010001, B57600}, {010002, B115200}, {010003, B230400},
 };
 
 static uint32_t to_linux(tcflag_t host, const Bit *table, size_t count) {
