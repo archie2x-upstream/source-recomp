@@ -19,7 +19,11 @@ int rt_trace_files(const char *path);   // libc.c
 #include <sys/file.h>
 #include <sys/mman.h>
 #include <sys/ioctl.h>
+#ifdef __APPLE__
 #include <sys/mount.h>
+#else
+#include <sys/vfs.h>
+#endif
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <sys/uio.h>
@@ -227,6 +231,7 @@ static void scandir_shim(CPU *c, int wide) {
 }
 
 // Magic Linux du système de fichiers hôte (statfs.f_type). 0 si inconnu.
+#ifdef __APPLE__
 static uint32_t linux_fs_magic(const char *type) {
     static const struct { const char *name; uint32_t magic; } table[] = {
         {"hfs", 0x482b},            // HFSPLUS_SUPER_MAGIC
@@ -249,7 +254,15 @@ static uint32_t linux_mount_flags(uint32_t flags) {
     if (flags & MNT_NOATIME) result |= 1024;
     return result;
 }
+#else
+static uint32_t linux_mount_flags(uint32_t flags) { return flags; }
+#endif
 // Disposition glibc i386 : bits/statfs.h et bits/statvfs.h.
+#ifdef __APPLE__
+#define RT_FSID_VALUES val
+#else
+#define RT_FSID_VALUES __val
+#endif
 static int write_statfs(CPU *c, uint32_t address, const struct statfs *s, int vfs, int wide) {
     uint64_t counts[] = {s->f_blocks, s->f_bfree, s->f_bavail, s->f_files, s->f_ffree, s->f_ffree};
     if (!wide) for (unsigned i = 0; i < 6; ++i) if (counts[i] > UINT32_MAX) { errno = EOVERFLOW; return -1; }
@@ -257,15 +270,21 @@ static int write_statfs(CPU *c, uint32_t address, const struct statfs *s, int vf
     memset(rt_write_span(c, address, size), 0, size);
     uint32_t bsize = s->f_bsize;
     if (vfs) { W32(at, bsize); W32(at + 4, bsize); at += 8; }
-    else { W32(at, linux_fs_magic(s->f_fstypename)); W32(at + 4, bsize); at += 8; }
+    else {
+#ifdef __APPLE__
+        W32(at, linux_fs_magic(s->f_fstypename));
+#else
+        W32(at, (uint32_t)s->f_type);
+#endif
+        W32(at + 4, bsize); at += 8; }
     for (unsigned i = 0; i < (vfs ? 6u : 5u); ++i) {
         if (wide) { W64(at, counts[i]); at += 8; } else { W32(at, (uint32_t)counts[i]); at += 4; }
     }
     if (vfs) {
-        W32(at, (uint32_t)s->f_fsid.val[0]); W32(at + 4, 0);
+        W32(at, (uint32_t)s->f_fsid.RT_FSID_VALUES[0]); W32(at + 4, 0);
         W32(at + 8, linux_mount_flags(s->f_flags)); W32(at + 12, 255);
     } else {
-        W32(at, (uint32_t)s->f_fsid.val[0]); W32(at + 4, (uint32_t)s->f_fsid.val[1]);
+        W32(at, (uint32_t)s->f_fsid.RT_FSID_VALUES[0]); W32(at + 4, (uint32_t)s->f_fsid.RT_FSID_VALUES[1]);
         W32(at + 8, 255); W32(at + 12, bsize); W32(at + 16, linux_mount_flags(s->f_flags) | 0x20); // ST_VALID
     }
     return 0;
