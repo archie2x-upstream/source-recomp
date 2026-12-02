@@ -1,8 +1,13 @@
 // SDL audio (rappel invité depuis le thread audio de SDL) et pont OpenAL.
 #include "checks.h"
 #include <SDL2/SDL.h>
+#ifdef __APPLE__
 #include <OpenAL/al.h>
 #include <OpenAL/alc.h>
+#else
+#include <AL/al.h>
+#include <AL/alc.h>
+#endif
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdio.h>

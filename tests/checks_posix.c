@@ -580,7 +580,10 @@ RT_CHECK(posix_translated_miles_plugins_are_visible) {
     put_bytes("bin/linux32/mssmp3.asi", testpe_file, testpe_file_size);  // nom non traduit ici
     put(game, "bin/linux32/engine.dll", "PE");
     assert(rt_read_path(game_path("bin/linux32/testpe.asi")));
-    assert(rt_read_path(game_path("BIN/Linux32/TESTPE.ASI")));          // volume insensible à la casse
+#ifdef _PC_CASE_SENSITIVE
+    if (pathconf(game, _PC_CASE_SENSITIVE) == 0)
+        assert(rt_read_path(game_path("BIN/Linux32/TESTPE.ASI")));      // volume insensible à la casse
+#endif
     errno = 0;
     assert(!rt_read_path(game_path("bin/testpe.asi")) && errno == ENOENT);
     assert(!rt_read_path(game_path("bin/linux32/mssmp3.asi")));
@@ -607,7 +610,11 @@ RT_CHECK(posix_translated_miles_plugins_are_visible) {
 
 RT_CHECK(posix_case_variants_of_root_and_listing_cache) {
     setup();
+#ifdef _PC_CASE_SENSITIVE
     if (pathconf(game, _PC_CASE_SENSITIVE) == 0) {
+#else
+    if (0) {   // Linux: case-sensitive roots
+#endif
         // Variante de casse de la racine (correcteur de casse de Source) : même fichier.
         char variant[PATH_MAX]; snprintf(variant, sizeof(variant), "%s/a.txt", game);
         for (char *p = variant; *p; ++p) *p = (char)tolower((unsigned char)*p);

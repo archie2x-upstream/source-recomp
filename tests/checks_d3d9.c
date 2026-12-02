@@ -316,7 +316,11 @@ RT_CHECK(d3d9_generated_tables_match_d3d9_h) {
 }
 
 RT_CHECK(d3d9_window_flags_become_metal) {
+#ifdef __APPLE__
     assert(rt_sdl_window_flags(0x10000008u) == 0x20000008u);   // launcher.so -vulkan : VULKAN | HIDDEN
+#else
+    assert(rt_sdl_window_flags(0x10000008u) == 0x10000008u);   // no Metal on Linux: unchanged
+#endif
     assert(rt_sdl_window_flags(0xau) == 0xau);                 // chemin OpenGL inchangé
 }
 
@@ -947,8 +951,10 @@ RT_CHECK(d3d9_memory_caps_precede_user_config) {
 // fenêtre (CAMetalLayer hors écran) et verrou invité tenu comme par un thread
 // du jeu. Formats FOURCC que shaderapivk.so connaît : tableau sur stderr.
 #include <dlfcn.h>
+#ifdef __APPLE__
 #include <objc/message.h>
 #include <objc/runtime.h>
+#endif
 
 enum { NATIVE_SIZE = 64 };
 static void *native_layer;
@@ -958,6 +964,7 @@ static void *native_metal_layer(void *hwnd, uint32_t *width, uint32_t *height) {
     *width = NATIVE_SIZE; *height = NATIVE_SIZE;
     return native_layer;
 }
+#ifdef __APPLE__
 static void *make_offscreen_layer(void) {
     if (!dlopen("/System/Library/Frameworks/QuartzCore.framework/QuartzCore", RTLD_NOW)) return NULL;
     Class class = objc_getClass("CAMetalLayer");
@@ -968,6 +975,9 @@ static void *make_offscreen_layer(void) {
     ((void (*)(id, SEL, double))objc_msgSend)(layer, sel_registerName("setContentsScale:"), 1.0);
     return layer;
 }
+#else
+static void *make_offscreen_layer(void) { return NULL; }   // CAMetalLayer: macOS only
+#endif
 static uint32_t fourcc(const char *code) { return (uint32_t)code[0] | (uint32_t)code[1] << 8 | (uint32_t)code[2] << 16 | (uint32_t)code[3] << 24; }
 static uint32_t guest_copy(const void *data, uint32_t size) {
     uint32_t address = rt_alloc(size);
