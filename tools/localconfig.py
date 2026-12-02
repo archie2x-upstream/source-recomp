@@ -117,8 +117,9 @@ def host_prefix(config=None):
 
 
 def target_os(config=None):
-    config = load() if config is None else config
-    target = os.environ.get('P2_TARGET_OS') or config.get('target_os') or sys.platform
+    """The host by default; P2_TARGET_OS=linux cross-builds (config keys sysroot,
+    cc and linker apply only then)."""
+    target = os.environ.get('P2_TARGET_OS') or sys.platform
     if target not in ('linux', 'darwin'):
         raise ValueError(f'unsupported host target: {target}')
     return target
@@ -126,16 +127,17 @@ def target_os(config=None):
 
 def compiler(config=None):
     config = load() if config is None else config
-    return shlex.split(os.environ.get('P2_CC') or os.environ.get('CC') or config.get('cc') or 'clang')
+    configured = config.get('cc') if target_os(config) == 'linux' else None
+    return shlex.split(os.environ.get('P2_CC') or os.environ.get('CC') or configured or 'clang')
 
 
 def target_flags(config=None):
     config = load() if config is None else config
+    if target_os(config) != 'linux':
+        return []
     sysroot = os.environ.get('P2_SYSROOT') or config.get('sysroot')
     if not sysroot:
         return []
-    if target_os(config) != 'linux':
-        raise ValueError('a Linux sysroot requires target_os=linux')
     sysroot = Path(sysroot).expanduser().resolve()
     return ['--no-default-config', '--target=aarch64-linux-gnu', f'--sysroot={sysroot}',
             f'--gcc-toolchain={sysroot}/usr']
