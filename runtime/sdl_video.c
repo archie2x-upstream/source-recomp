@@ -433,7 +433,7 @@ void rt_sdl_synthetic_click_consumed(const SDL_Event *e) {
     else if (e->type == SDL_MOUSEBUTTONUP) synthetic_down &= ~mask, synthetic_held &= ~mask;
 }
 
-#if !TARGET_OS_IPHONE
+#if RT_HOST_MACOS
 #include <objc/runtime.h>
 static IMP send_event_original, send_event_appkit;
 static SEL type_selector, click_count_selector;
@@ -750,7 +750,7 @@ static int sdl_video(CPU *c, const char *name) {
         if (flags & SDL_INIT_VIDEO) setenv("SDL_WINDOW_ACTIVATE_WHEN_RAISED", "0", 0);
 #endif
         r = (uint32_t)(!strcmp(n, "Init") ? SDL_Init(flags) : SDL_InitSubSystem(flags));
-#if !TARGET_OS_IPHONE
+#if RT_HOST_MACOS
         if ((flags & SDL_INIT_VIDEO) && r == 0) filter_synthetic_clicks();
 #endif
     } else if (!strcmp(n, "QuitSubSystem")) SDL_QuitSubSystem(rt_arg32(c, 0));
