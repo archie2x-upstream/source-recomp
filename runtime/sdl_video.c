@@ -243,7 +243,7 @@ static void diagnose_frame(SDL_Window *w) {
 // chaque image, résultats lus avec quelques images de retard), journalisé
 // toutes les 120 images avec le temps CPU entre deux échanges.
 static void gpu_timing_frame(void) {
-#if defined(__APPLE__) && !TARGET_OS_IPHONE   // gl4es : pas de GL_TIME_ELAPSED (requêtes d'occlusion seulement)
+#if RT_HOST_MACOS   // gl4es : pas de GL_TIME_ELAPSED (requêtes d'occlusion seulement)
     static int active;
     static GLuint queries[8];
     static unsigned issued, read;
@@ -284,7 +284,7 @@ static int hidden_windows(void) { return RT_ENV_FLAG("P2_HIDDEN_WINDOWS"); }
 // basculée à chaud ; tailles, positions et coordonnées de souris vues par le
 // jeu sont converties. P2_RETINA=0 désactive tout (comportement d'origine).
 #include <SDL2/SDL_syswm.h>
-#ifdef __APPLE__
+#if RT_HOST_MACOS
 #include <objc/message.h>
 #endif
 static int display_scale_value, display_scale_forced, window_scale_value = 1;
@@ -354,13 +354,12 @@ int rt_sdl_notch_height(int height, int frame_h, int visible_top, double safe_to
     return visible_top;
 }
 
-#if defined(__APPLE__) && !TARGET_OS_IPHONE
+#if RT_HOST_MACOS
 // Mesurée à la première demande pour chaque écran, barre des menus visible, puis
 // gardée : en plein écran la barre se masque et la zone visible gagne un point
 // que la fenêtre ne reçoit pas. Sans encoche (écrans externes, Mac plus anciens),
 // ou hors Cocoa (tests sur le pilote dummy) : rien ne change.
 static int fullscreen_height(int display, int height) {
-#ifdef __APPLE__
     // {hauteur de l'écran entier, hauteur annoncée} : écrite par le thread
     // principal ([1] puis [0] en release), lue par tous. Hors thread principal
     // (AppKit interdit), seule la mesure déjà faite sert.
@@ -396,10 +395,6 @@ static int fullscreen_height(int display, int height) {
         return height == bounds.h ? announced : height;
     }
     return height;
-#else
-    (void)display;
-    return height;
-#endif
 }
 #else
 static int fullscreen_height(int display, int height) { (void)display; return height; }
@@ -421,9 +416,7 @@ static void set_backing(SDL_Window *window, int scale) {
     if (scale == window_scale_value) return;
     window_scale_value = scale;
     fprintf(stderr, "[sdl] Retina: window scale %d\n", scale);
-#if !defined(__APPLE__) || TARGET_OS_IPHONE
-    (void)window;
-#else
+#if RT_HOST_MACOS
     SDL_SysWMinfo info;
     SDL_VERSION(&info.version);
     if (display_scale_forced || !SDL_GetWindowWMInfo(window, &info) || info.subsystem != SDL_SYSWM_COCOA) return;
@@ -431,6 +424,8 @@ static void set_backing(SDL_Window *window, int scale) {
     ((void (*)(id, SEL, BOOL))objc_msgSend)(view, sel_registerName("setWantsBestResolutionOpenGLSurface:"), scale > 1);
     id context = ((id (*)(id, SEL))objc_msgSend)((id)objc_getClass("NSOpenGLContext"), sel_registerName("currentContext"));
     if (context) ((void (*)(id, SEL))objc_msgSend)(context, sel_registerName("update"));
+#else
+    (void)window;
 #endif
 }
 
@@ -458,7 +453,7 @@ static void log_geometry(SDL_Window *window, const char *why) {
     SDL_GetDisplayBounds(0, &bounds);
     SDL_GetDisplayUsableBounds(0, &usable);
     double inset[4] = {0};
-#if defined(__APPLE__) && !TARGET_OS_IPHONE   // iOS : pas de fenêtre Cocoa (zone sûre gérée par ios/sdl_ios.m)
+#if RT_HOST_MACOS   // iOS : pas de fenêtre Cocoa (zone sûre gérée par ios/sdl_ios.m)
     SDL_SysWMinfo info;
     SDL_VERSION(&info.version);
     if (!display_scale_forced && SDL_GetWindowWMInfo(window, &info) && info.subsystem == SDL_SYSWM_COCOA) {
@@ -505,7 +500,7 @@ static SDL_Window *create_window(const char *title, int x, int y, int w, int h, 
 #if TARGET_OS_IPHONE
 #include "metal_ios.h"
 #endif
-#ifdef __APPLE__
+#if RT_HOST_METAL
 typedef struct MetalView { SDL_Window *window; SDL_MetalView view; struct MetalView *next; } MetalView;
 static MetalView *metal_views;
 
@@ -660,7 +655,7 @@ static int sdl_video(CPU *c, const char *name) {
     if (!strcmp(n, "Init") || !strcmp(n, "InitSubSystem")) {
         uint32_t flags = rt_arg32(c, 0);
         if (flags & SDL_INIT_VIDEO) require_main_thread(c, "SDL video must be initialized on the macOS main thread");
-#if defined(__APPLE__) && !TARGET_OS_IPHONE
+#if RT_HOST_MACOS
         // Touche maintenue : répétition, pas le menu d'accents de macOS (issue #38).
         // Lu par SDL3 avant l'enregistrement de NSApp ; une valeur déjà posée par
         // le joueur dans l'environnement est gardée.

@@ -5,6 +5,7 @@
 // Lock vers de la mémoire alloc_app adressable par l'invité, les structures
 // de disposition différente et le chemin chaud SetRenderState/Draw*.
 #include "checks.h"
+#include "host.h"
 #include "d3d9_bridge.h"
 #include "fps_overlay.h"
 void rt_d3d9_draw_overlay(void *dev);
@@ -316,7 +317,7 @@ RT_CHECK(d3d9_generated_tables_match_d3d9_h) {
 }
 
 RT_CHECK(d3d9_window_flags_become_metal) {
-#ifdef __APPLE__
+#if RT_HOST_METAL
     assert(rt_sdl_window_flags(0x10000008u) == 0x20000008u);   // launcher.so -vulkan : VULKAN | HIDDEN
 #else
     assert(rt_sdl_window_flags(0x10000008u) == 0x10000008u);   // no Metal on Linux: unchanged
@@ -934,7 +935,7 @@ RT_CHECK(d3d9_memory_caps_precede_user_config) {
 // fenêtre (CAMetalLayer hors écran) et verrou invité tenu comme par un thread
 // du jeu. Formats FOURCC que shaderapivk.so connaît : tableau sur stderr.
 #include <dlfcn.h>
-#ifdef __APPLE__
+#if RT_HOST_METAL
 #include <objc/message.h>
 #include <objc/runtime.h>
 #endif
@@ -947,7 +948,7 @@ static void *native_metal_layer(void *hwnd, uint32_t *width, uint32_t *height) {
     *width = NATIVE_SIZE; *height = NATIVE_SIZE;
     return native_layer;
 }
-#ifdef __APPLE__
+#if RT_HOST_METAL
 static void *make_offscreen_layer(void) {
     if (!dlopen("/System/Library/Frameworks/QuartzCore.framework/QuartzCore", RTLD_NOW)) return NULL;
     Class class = objc_getClass("CAMetalLayer");

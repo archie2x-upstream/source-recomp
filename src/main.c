@@ -1,5 +1,6 @@
 #include "modules.h"
 #include "game_data.h"
+#include "host.h"
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -45,9 +46,7 @@ int main(int argc, char **argv) {
     // Qualité de service d'un jeu au premier plan : sans elle (lancé depuis un
     // terminal), macOS place souvent le thread principal sur un cœur économie
     // (cadence bimodale mesurée : ~200 ou ~240 images/s selon les lancements).
-#ifdef __APPLE__
-    pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
-#endif
+    rt_host_main_thread_interactive();
     setvbuf(stdout, NULL, _IOLBF, 0);   // journal lisible même si le processus meurt
     const char *images = NULL, *game = NULL, *linux_files = NULL, *user = NULL;
     int first = 1, check_data = 0;

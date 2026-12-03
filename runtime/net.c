@@ -8,6 +8,7 @@
 // SHIMS: getpeername getsockopt shutdown inet_ntop inet_pton inet_ntoa
 // SHIMS: getaddrinfo freeaddrinfo getifaddrs freeifaddrs
 #include "posix.h"
+#include "host.h"
 #include <arpa/inet.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -40,20 +41,14 @@ static int host_address(CPU *c, uint32_t address, uint32_t length, struct sockad
     case L_AF_INET: {
         if (length < 16) return 22;
         struct sockaddr_in *v4 = (struct sockaddr_in *)out;
-        #ifdef __APPLE__
-        v4->sin_len = sizeof(*v4);
-#endif
-        v4->sin_family = AF_INET;
+        rt_host_sockaddr_set_len(v4, sizeof(*v4)); v4->sin_family = AF_INET;
         memcpy(&v4->sin_port, in + 2, 2); memcpy(&v4->sin_addr, in + 4, 4);
         *out_length = sizeof(*v4); return 0;
     }
     case L_AF_INET6: {
         if (length < 24) return 22;
         struct sockaddr_in6 *v6 = (struct sockaddr_in6 *)out;
-        #ifdef __APPLE__
-        v6->sin6_len = sizeof(*v6);
-#endif
-        v6->sin6_family = AF_INET6;
+        rt_host_sockaddr_set_len(v6, sizeof(*v6)); v6->sin6_family = AF_INET6;
         memcpy(&v6->sin6_port, in + 2, 2); memcpy(&v6->sin6_flowinfo, in + 4, 4);
         memcpy(&v6->sin6_addr, in + 8, 16);
         if (length >= 28) memcpy(&v6->sin6_scope_id, in + 24, 4);
@@ -73,10 +68,7 @@ static int host_address(CPU *c, uint32_t address, uint32_t length, struct sockad
         if (used >= sizeof(un->sun_path)) return 36;
         un->sun_family = AF_UNIX; memcpy(un->sun_path, host_path, used);
         *out_length = (socklen_t)(offsetof(struct sockaddr_un, sun_path) + used + 1);
-#ifdef __APPLE__
-        un->sun_len = *out_length;
-#endif
-        return 0;
+        rt_host_sockaddr_set_len(un, *out_length); return 0;
     }
     case L_AF_UNSPEC:
         out->ss_family = AF_UNSPEC; *out_length = 2; return 0;
@@ -143,11 +135,6 @@ static int host_message_flags(CPU *c, uint32_t flags, int receiving) {
 
 // Options entières de même forme sous Linux et Darwin : niveau et nom Linux ->
 // hôte. Renvoie 0 si l'option n'est pas de cette forme (cas particuliers).
-#ifdef __APPLE__
-#define RT_TCP_KEEPIDLE TCP_KEEPALIVE
-#else
-#define RT_TCP_KEEPIDLE TCP_KEEPIDLE
-#endif
 static int integer_option(int level, int name, int *native_level, int *native_name) {
     static const struct { int level, name, native_level, native_name; } table[] = {
         {1, 2, SOL_SOCKET, SO_REUSEADDR}, {1, 5, SOL_SOCKET, SO_DONTROUTE}, {1, 6, SOL_SOCKET, SO_BROADCAST},
@@ -155,7 +142,7 @@ static int integer_option(int level, int name, int *native_level, int *native_na
         {1, 10, SOL_SOCKET, SO_OOBINLINE}, {1, 15, SOL_SOCKET, SO_REUSEPORT}, {1, 18, SOL_SOCKET, SO_RCVLOWAT},
         {1, 19, SOL_SOCKET, SO_SNDLOWAT},
         {0, 1, IPPROTO_IP, IP_TOS}, {0, 2, IPPROTO_IP, IP_TTL},
-        {6, 1, IPPROTO_TCP, TCP_NODELAY}, {6, 4, IPPROTO_TCP, RT_TCP_KEEPIDLE},
+        {6, 1, IPPROTO_TCP, TCP_NODELAY}, {6, 4, IPPROTO_TCP, RT_HOST_TCP_KEEPIDLE},
         {6, 5, IPPROTO_TCP, TCP_KEEPINTVL}, {6, 6, IPPROTO_TCP, TCP_KEEPCNT},
         {41, 26, IPPROTO_IPV6, IPV6_V6ONLY},
     };
@@ -330,7 +317,7 @@ static int32_t linux_addrinfo_error(int error) {
     case EAI_FAIL: return -4; case EAI_FAMILY: return -6; case EAI_MEMORY: return -10;
     case EAI_NODATA: return -5; case EAI_NONAME: return -2; case EAI_SERVICE: return -8;
     case EAI_SOCKTYPE: return -7; case EAI_SYSTEM: return -11; case EAI_OVERFLOW: return -12;
-#ifdef __APPLE__
+#ifdef EAI_BADHINTS   // Darwin only
     case EAI_BADHINTS: return -1; case EAI_PROTOCOL: return -7;
 #endif
     default: return -4;
@@ -400,9 +387,7 @@ static uint32_t interface_address(CPU *c, const struct sockaddr *in, int family,
     if (!in) return 0;
     struct sockaddr_storage address = {0};
     size_t length = family == AF_INET ? sizeof(struct sockaddr_in) : sizeof(struct sockaddr_in6);
-#ifdef __APPLE__
-    if (in->sa_len) length = in->sa_len;
-#endif
+    if (rt_host_sockaddr_len(in)) length = rt_host_sockaddr_len(in);
     if (length > sizeof(address)) length = sizeof(address);
     memcpy(&address, in, length);
     address.ss_family = (sa_family_t)family;

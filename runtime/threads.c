@@ -121,10 +121,7 @@ int rt_thread_shim(CPU *c,const char *name) {
         pthread_attr_t native_attr;error=pthread_attr_init(&native_attr);
         if(!error){
             error=pthread_attr_setstacksize(&native_attr,16*1024*1024);
-            // Threads du jeu (mixage audio, travaux) : même qualité de service que le thread principal.
-#ifdef __APPLE__
-            if(!error)error=pthread_attr_set_qos_class_np(&native_attr,QOS_CLASS_USER_INTERACTIVE,0);
-#endif
+            if(!error)error=rt_host_thread_attr_interactive(&native_attr);
             if(!error)error=pthread_create(&t->native,&native_attr,thread_entry,t);
             pthread_attr_destroy(&native_attr);
         }
@@ -162,13 +159,7 @@ int rt_thread_shim(CPU *c,const char *name) {
         // d'un autre thread ne sert qu'aux outils de débogage et n'est pas appliqué.
         uint32_t length=rt_string_length(c,rt_arg32(c,1));
         if(length>15){c->eax=RT_ERANGE;return 1;}
-        if(address==rt_thread_pointer(c)) {
-#ifdef __APPLE__
-            pthread_setname_np((const char *)GPTR(rt_arg32(c,1)));
-#else
-            pthread_setname_np(pthread_self(), (const char *)GPTR(rt_arg32(c,1)));
-#endif
-        }
+        if(address==rt_thread_pointer(c))rt_host_name_thread((const char *)GPTR(rt_arg32(c,1)));
         c->eax=0;
     } else if(!strcmp(name,"pthread_setaffinity_np")) {
         // Darwin has no CPU pinning on Apple silicon. The mask is validated as

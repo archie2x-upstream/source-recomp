@@ -68,6 +68,7 @@ RT_CHECK(change_accessor_declines_unknown_code) {
 }
 
 #include "posix.h"
+#include "host.h"
 #include <ctype.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -95,11 +96,7 @@ RT_CHECK(puzzlemaker_writepath_canonicalizes_root_before_original_checks) {
     snprintf(expected_write_path, sizeof(expected_write_path), "%s/sdk_content/maps/preview.log", rt_game_root());
     char lower[PATH_MAX], canonical[PATH_MAX]; strcpy(lower, expected_write_path);
     for (char *p = lower; *p; ++p) *p = (char)tolower((unsigned char)*p);
-#ifdef _PC_CASE_SENSITIVE
-    if (pathconf(game, _PC_CASE_SENSITIVE) == 0) {
-#else
-    if (0) {   // Linux: case-sensitive roots, no canonicalization
-#endif
+    if (rt_host_case_insensitive(game)) {   // sinon (Linux) : pas de canonicalisation
         assert(rt_canonical_game_path(lower, canonical));
         assert(!strcmp(canonical, expected_write_path));
         uint32_t path = rt_alloc((uint32_t)strlen(lower) + 1), mode = rt_alloc(3);

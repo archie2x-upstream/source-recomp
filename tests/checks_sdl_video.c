@@ -1,6 +1,7 @@
 // Pont SDL2 vidéo : appels invités cdecl i386 simulés, pilote vidéo « dummy »
 // (aucune fenêtre visible, presse-papiers interne de SDL, pas celui du Mac).
 #include "checks.h"
+#include "host.h"
 #include "sdl_common.h"
 #include "frame_times.h"
 #include <limits.h>
@@ -85,7 +86,7 @@ RT_CHECK(sdl_video_displays_and_strings) {
 
 // Issue #38 : pas de menu d'accents quand une touche reste enfoncée, sans
 // écraser un choix du joueur dans l'environnement.
-#if defined(__APPLE__)
+#if RT_HOST_MACOS
 RT_CHECK(sdl_video_disables_mac_press_and_hold) {
     char *saved = getenv("SDL_MAC_PRESS_AND_HOLD") ? strdup(getenv("SDL_MAC_PRESS_AND_HOLD")) : NULL;
     unsetenv("SDL_MAC_PRESS_AND_HOLD");
