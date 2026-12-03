@@ -97,12 +97,7 @@ int rt_paths_init(const char *game,const char *linux_files,const char *user) {
     if(absolute_path(user,user_root))return -1;
     if(mkdir(user_root,0755) && errno!=EEXIST)return -1;
     const char *roots[3]={game_root,linux_root,user_root};
-#ifdef __APPLE__
-    for(int i=0;i<3;++i)insensitive[i]=pathconf(roots[i],_PC_CASE_SENSITIVE)==0;
-#else
-    (void)roots;
-    memset(insensitive, 0, sizeof(insensitive));
-#endif
+    for(int i=0;i<3;++i)insensitive[i]=rt_host_case_insensitive(roots[i]);
 #if TARGET_OS_IPHONE
     // iOS compare la casse même sur un volume insensible (bac à sable) : les
     // variantes du correcteur de casse de Source sont résolues ici et par

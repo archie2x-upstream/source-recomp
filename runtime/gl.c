@@ -446,21 +446,9 @@ static uint64_t pixel_bytes(uint32_t format, uint32_t type) {
 
 typedef struct { GLenum row_length, skip_rows, skip_pixels, alignment, image_height, skip_images, row_bytes, binding; } PixelStore;
 static const PixelStore unpack_store = {GL_UNPACK_ROW_LENGTH, GL_UNPACK_SKIP_ROWS, GL_UNPACK_SKIP_PIXELS, GL_UNPACK_ALIGNMENT,
-                                        GL_UNPACK_IMAGE_HEIGHT, GL_UNPACK_SKIP_IMAGES,
-#ifdef __APPLE__
-                                        GL_UNPACK_ROW_BYTES_APPLE,
-#else
-                                        0,
-#endif
-                                      GL_PIXEL_UNPACK_BUFFER_BINDING};
+                                        GL_UNPACK_IMAGE_HEIGHT, GL_UNPACK_SKIP_IMAGES, RT_GL_UNPACK_ROW_BYTES, GL_PIXEL_UNPACK_BUFFER_BINDING};
 static const PixelStore pack_store = {GL_PACK_ROW_LENGTH, GL_PACK_SKIP_ROWS, GL_PACK_SKIP_PIXELS, GL_PACK_ALIGNMENT,
-                                      GL_PACK_IMAGE_HEIGHT, GL_PACK_SKIP_IMAGES,
-#ifdef __APPLE__
-                                      GL_PACK_ROW_BYTES_APPLE,
-#else
-                                      0,
-#endif
-                                      GL_PIXEL_PACK_BUFFER_BINDING};
+                                      GL_PACK_IMAGE_HEIGHT, GL_PACK_SKIP_IMAGES, RT_GL_PACK_ROW_BYTES, GL_PIXEL_PACK_BUFFER_BINDING};
 
 // Taille lue/écrite par GL pour une image w×h×d (d = 0 : image 2D, sans
 // SKIP_IMAGES ni IMAGE_HEIGHT), selon l'état de stockage des pixels.
@@ -881,13 +869,12 @@ static int stream_subdata(CPU *c, uint32_t target, uint32_t name, uint32_t offse
         ++stream_unsync_writes;
         return 1;
     }
-#else
+#elif RT_HOST_MACOS
     Stream *st = stream_state(name, 0);
     if (!st || !st->known || !size || !data || offset < st->written_end || (uint64_t)offset + size > st->size) return 0;
     Mirror *m = find_mirror(current_share(), name, 0);
     if (m && m->mapped) return 0;                              // projection invitée en cours
     const void *source = rt_span(c, data, size);
-#ifdef __APPLE__
     int was_serialized = st->serialized, flush_unmap = m ? m->flush_on_unmap : 1;
     if (was_serialized) glBufferParameteriAPPLE(target, GL_BUFFER_SERIALIZED_MODIFY_APPLE, GL_FALSE);
     if (flush_unmap) glBufferParameteriAPPLE(target, GL_BUFFER_FLUSHING_UNMAP_APPLE, GL_FALSE);
@@ -908,8 +895,8 @@ static int stream_subdata(CPU *c, uint32_t target, uint32_t name, uint32_t offse
     ++stream_unsync_writes;
     return 1;
 #else
-    (void)source; return 0;
-#endif
+    // Sans APPLE_flush_buffer_range : glBufferSubData normal.
+    (void)c; (void)name; (void)offset; (void)size; (void)data; return 0;
 #endif
 }
 static int valid_usage(uint32_t usage) {

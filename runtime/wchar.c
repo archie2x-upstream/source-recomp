@@ -21,11 +21,6 @@
 #include "rt_locale.h"
 #include <errno.h>
 #include <stdlib.h>
-#ifdef __APPLE__
-#include <xlocale.h>
-#else
-#include <locale.h>
-#endif
 
 #define BAD ((uint32_t)-1)
 #define INCOMPLETE ((uint32_t)-2)
