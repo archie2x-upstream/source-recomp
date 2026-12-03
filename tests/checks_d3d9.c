@@ -5,6 +5,7 @@
 // Lock vers de la mémoire alloc_app adressable par l'invité, les structures
 // de disposition différente et le chemin chaud SetRenderState/Draw*.
 #include "checks.h"
+#include "host.h"
 #include "d3d9_bridge.h"
 #include "fps_overlay.h"
 void rt_d3d9_draw_overlay(void *dev);
@@ -317,7 +318,11 @@ RT_CHECK(d3d9_generated_tables_match_d3d9_h) {
 }
 
 RT_CHECK(d3d9_window_flags_become_metal) {
+#if RT_HOST_METAL
     assert(rt_sdl_window_flags(0x10000008u) == 0x20000008u);   // launcher.so -vulkan : VULKAN | HIDDEN
+#else
+    assert(rt_sdl_window_flags(0x10000008u) == 0x10000008u);   // no Metal on Linux: unchanged
+#endif
     assert(rt_sdl_window_flags(0xau) == 0xau);                 // chemin OpenGL inchangé
 }
 
@@ -949,8 +954,10 @@ RT_CHECK(d3d9_memory_caps_precede_user_config) {
 // NSView hors fenêtre pour l'amont) et verrou invité tenu comme par un thread
 // du jeu. Formats FOURCC que shaderapivk.so connaît : tableau sur stderr.
 #include <dlfcn.h>
+#if RT_HOST_METAL
 #include <objc/message.h>
 #include <objc/runtime.h>
+#endif
 
 enum { NATIVE_SIZE = 64 };
 static void *native_layer;
@@ -960,6 +967,7 @@ static void *native_metal_layer(void *hwnd, uint32_t *width, uint32_t *height) {
     *width = NATIVE_SIZE; *height = NATIVE_SIZE;
     return native_layer;
 }
+#if RT_HOST_METAL
 static void *make_offscreen_layer(void) {
     if (!dlopen("/System/Library/Frameworks/QuartzCore.framework/QuartzCore", RTLD_NOW)) return NULL;
     Class class = objc_getClass("CAMetalLayer");
@@ -982,6 +990,13 @@ static void *make_offscreen_view(void) {
     id view = ((id (*)(Class, SEL))objc_msgSend)(class, sel_registerName("alloc"));
     return ((id (*)(id, SEL, Rect))objc_msgSend)(view, sel_registerName("initWithFrame:"), (Rect){0, 0, NATIVE_SIZE, NATIVE_SIZE});
 }
+#else
+static void *make_offscreen_layer(void) { return NULL; }   // CAMetalLayer: macOS only
+static void *native_view;                                    // NSView: macOS only
+static void *native_view_of(void *window) { (void)window; return NULL; }
+static void *native_window_of(void *view) { (void)view; return NULL; }
+static void *make_offscreen_view(void) { return NULL; }
+#endif
 static uint32_t fourcc(const char *code) { return (uint32_t)code[0] | (uint32_t)code[1] << 8 | (uint32_t)code[2] << 16 | (uint32_t)code[3] << 24; }
 static uint32_t guest_copy(const void *data, uint32_t size) {
     uint32_t address = rt_alloc(size);

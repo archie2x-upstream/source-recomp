@@ -1,6 +1,7 @@
 // Pont SDL2 vidéo : appels invités cdecl i386 simulés, pilote vidéo « dummy »
 // (aucune fenêtre visible, presse-papiers interne de SDL, pas celui du Mac).
 #include "checks.h"
+#include "host.h"
 #include "sdl_common.h"
 #include "frame_times.h"
 #include <limits.h>
@@ -8,8 +9,10 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_syswm.h>
 #include <dlfcn.h>
+#if RT_HOST_MACOS
 #include <objc/message.h>
 #include <objc/runtime.h>
+#endif
 #include <pthread.h>
 #include <signal.h>
 #include <stdarg.h>
@@ -88,6 +91,7 @@ RT_CHECK(sdl_video_displays_and_strings) {
 
 // Issue #38 : pas de menu d'accents quand une touche reste enfoncée, sans
 // écraser un choix du joueur dans l'environnement.
+#if RT_HOST_MACOS
 RT_CHECK(sdl_video_disables_mac_press_and_hold) {
     char *saved = getenv("SDL_MAC_PRESS_AND_HOLD") ? strdup(getenv("SDL_MAC_PRESS_AND_HOLD")) : NULL;
     unsetenv("SDL_MAC_PRESS_AND_HOLD");
@@ -119,6 +123,7 @@ RT_CHECK(sdl_video_raise_does_not_activate) {
     if (saved) { setenv(name, saved, 1); free(saved); }
     else unsetenv(name);
 }
+#endif
 
 RT_CHECK(sdl_video_window_lifecycle) {
     int dummy = start_dummy_video();
@@ -362,6 +367,7 @@ RT_CHECK(sdl_video_notch_height) {
 // real right-button one can have a clickCount of 0) go to SDL. Test classes that
 // count their -sendEvent: calls stand in for NSApplication and SDL3Application.
 // A press SDL pushes during the AppKit call counts as synthetic.
+#if RT_HOST_MACOS
 static unsigned events_sent, appkit_sent, appkit_saw_synthetic_press;
 static void count_send_event(id self, SEL selector, id event) { (void)self; (void)selector; (void)event; ++events_sent; }
 static void count_appkit_send_event(id self, SEL selector, id event) {
@@ -378,11 +384,13 @@ static id mouse_event(unsigned long type, long clicks) {
         sel_registerName("mouseEventWithType:location:modifierFlags:timestamp:windowNumber:context:eventNumber:clickCount:pressure:"),
         type, (Point){10, 10}, 0, 0.0, 0, (id)0, 0, clicks, 1.0f);
 }
+#endif
 RT_CHECK(sdl_video_ignores_synthetic_focus_clicks) {
     assert(rt_sdl_synthetic_focus_click(1, 0) && rt_sdl_synthetic_focus_click(3, 0) && rt_sdl_synthetic_focus_click(25, 0));
     assert(!rt_sdl_synthetic_focus_click(1, 1) && !rt_sdl_synthetic_focus_click(3, 2));
     assert(!rt_sdl_synthetic_focus_click(2, 0) && !rt_sdl_synthetic_focus_click(4, 0) && !rt_sdl_synthetic_focus_click(5, 0));
 
+#if RT_HOST_MACOS   // the AppKit -sendEvent: wrapper
     if (!objc_getClass("NSEvent")) dlopen("/System/Library/Frameworks/AppKit.framework/AppKit", RTLD_LAZY);
     assert(objc_getClass("NSEvent"));
     Class appkit = objc_allocateClassPair(objc_getClass("NSObject"), "P2CheckAppKit", 0);
@@ -414,6 +422,7 @@ RT_CHECK(sdl_video_ignores_synthetic_focus_clicks) {
     SDL_Event pressed = {.type = SDL_MOUSEBUTTONDOWN};
     pressed.button.button = SDL_BUTTON_LEFT;
     assert(!rt_sdl_from_synthetic_click(&pressed));   // outside the AppKit call: not synthetic
+#endif
 
     // Left button pressed in SDL by the click: its press, then its release (once
     // each), and its state are hidden; nothing else is.

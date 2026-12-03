@@ -30,7 +30,8 @@ static uint32_t gstr(uint32_t at, const char *s) { memcpy(GPTR(at), s, strlen(s)
 static const char *test_font(void) {
     static const char *candidates[] = {"/System/Library/Fonts/Supplemental/Arial.ttf",
                                        "/System/Library/Fonts/Supplemental/Verdana.ttf",
-                                       "/System/Library/Fonts/Geneva.ttf"};
+                                       "/System/Library/Fonts/Geneva.ttf",
+                                       "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"};
     for (unsigned i = 0; i < sizeof(candidates) / sizeof(*candidates); ++i) {
         FILE *f = fopen(candidates[i], "rb");
         if (f) { fclose(f); return candidates[i]; }
