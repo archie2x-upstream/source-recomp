@@ -4,7 +4,7 @@
 #include "rt.h"
 #include <pthread.h>
 #include <sched.h>
-#include <mach/mach_time.h>
+#include "host.h"
 #include <stdio.h>
 #include <stdatomic.h>
 #include <stdlib.h>
@@ -17,8 +17,8 @@ _Atomic unsigned rt_guest_waiting;
 // Diagnostic P2_GATE_TIMING=1 : temps d'attente du verrou par le thread principal.
 static uint64_t main_wait_ticks, main_waits, report_last, report_start;
 static void gate_report(uint64_t now) {
-    static mach_timebase_info_data_t base;
-    if(!base.denom)mach_timebase_info(&base);
+    static RtHostTimebase base;
+    if(!base.denom)rt_host_timebase(&base);
     if(!report_start){report_start=report_last=now;return;}
     if((now-report_last)*base.numer/base.denom<5000000000ull)return;
     report_last=now;
@@ -33,12 +33,12 @@ static void acquire(void) {
     static _Atomic int timing=-1;
     int enabled=atomic_load_explicit(&timing,memory_order_relaxed);
     if(enabled<0){enabled=getenv("P2_GATE_TIMING")!=NULL;atomic_store_explicit(&timing,enabled,memory_order_relaxed);}
-    int measure=enabled && pthread_main_np();
-    uint64_t start=measure?mach_absolute_time():0;
+    int measure=enabled && rt_host_is_main_thread();
+    uint64_t start=measure?rt_host_ticks():0;
     ++rt_guest_waiting;
     if(pthread_mutex_lock(&gate))abort();
     --rt_guest_waiting;
-    if(measure){uint64_t now=mach_absolute_time();main_wait_ticks+=now-start;++main_waits;gate_report(now);}
+    if(measure){uint64_t now=rt_host_ticks();main_wait_ticks+=now-start;++main_waits;gate_report(now);}
 }
 void rt_guest_enter(void) {
     if(!depth)acquire();

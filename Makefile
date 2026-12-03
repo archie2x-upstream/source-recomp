@@ -11,8 +11,16 @@ local_value = $(subst %20, ,$(patsubst $(1)=%,%,$(filter $(1)=%,$(LOCAL))))
 # Bibliothèques hôtes ARM64 des ponts natifs ; partagées avec tools/build_game.py
 # (localconfig.host_flags).
 HOST_PREFIX := $(or $(P2_HOST_PREFIX),$(call local_value,host_prefix),/opt/homebrew)
-HOST_CFLAGS = -I"$(HOST_PREFIX)/include" -I"$(HOST_PREFIX)/include/freetype2" -DGL_SILENCE_DEPRECATION -DOPENAL_DEPRECATED= -DAL_SILENCE_DEPRECATION
-HOST_LIBS = -L"$(HOST_PREFIX)/lib" -Wl,-rpath,"$(HOST_PREFIX)/lib" -lSDL2 -lfreetype -lfontconfig -liconv -framework OpenGL -framework OpenAL -lobjc
+HOST_CFLAGS = $(shell P2_TARGET_OS="$(HOST_OS)" $(PYTHON) tools/localconfig.py --flags cflags)
+HOST_LIBS = $(shell P2_TARGET_OS="$(HOST_OS)" $(PYTHON) tools/localconfig.py --flags libs)
+HOST_OS := $(or $(P2_TARGET_OS),$(shell uname -s | tr A-Z a-z))
+ifeq ($(HOST_OS),linux)
+PLUGIN_LINK = -shared -fPIC
+# checks_gl.c creates its context with CGL (macOS only).
+CHECKS := $(filter-out tests/checks_gl.c,$(CHECKS))
+else
+PLUGIN_LINK = -dynamiclib
+endif
 CFLAGS += $(HOST_CFLAGS)
 LIFT_FLAGS ?= --allow-unimplemented-imports
 # Linux binaries of the game (libtier0.so, libvstdlib.so): linux_root of
@@ -82,10 +90,10 @@ build/pe-fixture.c: tests/generate_pe_fixture.py tests/pe_fixture.py tests/pe_pl
 PLUGIN_FIXTURES := build/native-plugin-ok.dylib build/native-plugin-refuse.dylib
 build/native-plugin-ok.dylib: tests/native_plugin_fixture.c runtime/native_plugin.h
 	@mkdir -p build
-	$(CC) $(CFLAGS) -Iruntime -dynamiclib $< -o $@
+	$(CC) $(CFLAGS) -Iruntime $(PLUGIN_LINK) $< -o $@
 build/native-plugin-refuse.dylib: tests/native_plugin_fixture.c runtime/native_plugin.h
 	@mkdir -p build
-	$(CC) $(CFLAGS) -Iruntime -DREFUSE -dynamiclib $< -o $@
+	$(CC) $(CFLAGS) -Iruntime -DREFUSE $(PLUGIN_LINK) $< -o $@
 
 build/abi-smoke: $(ABI_OBJECTS) | $(PLUGIN_FIXTURES)
 	$(CC) $(CFLAGS) $^ $(HOST_LIBS) -o $@
