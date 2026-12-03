@@ -1,3 +1,4 @@
+#include "host.h"
 // Greffons PE traduits d'avance (voir rt.h, tools/lift.py generate_pe).
 //
 // libMiles charge les .asi de bin/linux32 avec son propre chargeur PE : il
@@ -204,8 +205,8 @@ int rt_pe_file_matches(const RtPeImage *image, const char *path) {
     for (unsigned i = 0; i < MAX_IMAGES; ++i)
         if (verdicts[i].image == image || (!slot && !verdicts[i].image)) slot = &verdicts[i];
     int known = slot && slot->image == image && slot->device == info.st_dev && slot->inode == info.st_ino &&
-                slot->size == info.st_size && slot->modified.tv_sec == info.st_mtimespec.tv_sec &&
-                slot->modified.tv_nsec == info.st_mtimespec.tv_nsec;
+                slot->size == info.st_size && slot->modified.tv_sec == info.RT_STAT_MTIME.tv_sec &&
+                slot->modified.tv_nsec == info.RT_STAT_MTIME.tv_nsec;
     int verdict = known ? slot->verdict : 0;
     pthread_mutex_unlock(&lock);
     if (known) { fclose(file); return verdict; }
@@ -215,7 +216,7 @@ int rt_pe_file_matches(const RtPeImage *image, const char *path) {
     free(data);
     fclose(file);
     pthread_mutex_lock(&lock);
-    if (slot) *slot = (FileVerdict){image, info.st_dev, info.st_ino, info.st_size, info.st_mtimespec, verdict};
+    if (slot) *slot = (FileVerdict){image, info.st_dev, info.st_ino, info.st_size, info.RT_STAT_MTIME, verdict};
     pthread_mutex_unlock(&lock);
     return verdict;
 }

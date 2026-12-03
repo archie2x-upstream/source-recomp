@@ -2,7 +2,7 @@
 // (mod, appid) ; tests/checks_touch_layout.c et tests/test_games.py vérifient
 // la concordance.
 #include "game_ios.h"
-#include <TargetConditionals.h>
+#include "../host.h"
 #include <stddef.h>
 #include <string.h>
 #if TARGET_OS_IPHONE

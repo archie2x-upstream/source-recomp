@@ -17,6 +17,9 @@ Each game has its own folder (games.py app_name); Portal 2's is unchanged.
 """
 import json
 import os
+import shlex
+import subprocess
+import sys
 from pathlib import Path
 
 import games
@@ -25,7 +28,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PATH = ROOT / 'config/local.json'
 APP_NAME = games.GAMES['portal2']['app_name']
 # App-owned data, outside the repository: ./uninstall.sh removes this folder.
-SUPPORT = Path.home() / 'Library/Application Support' / APP_NAME
+SUPPORT = ((Path.home() / 'Library/Application Support') if sys.platform == 'darwin' else
+           Path(os.environ.get('XDG_DATA_HOME', Path.home() / '.local/share'))) / APP_NAME
 HOMEBREW = Path('/opt/homebrew')
 
 
@@ -112,11 +116,52 @@ def host_prefix(config=None):
     return Path(config['host_prefix']).expanduser() if config.get('host_prefix') else HOMEBREW
 
 
-def host_flags(prefix=None):
-    """Compiler and linker flags for the host libraries under `prefix`. The
-    rpath lets build/portal2-native find the bundle's @rpath libraries;
-    tools/make_app.py replaces it with the app's Frameworks folder."""
-    prefix = host_prefix() if prefix is None else Path(prefix)
+def target_os(config=None):
+    """The host by default; P2_TARGET_OS=linux cross-builds (config keys sysroot,
+    cc and linker apply only then)."""
+    target = os.environ.get('P2_TARGET_OS') or sys.platform
+    if target not in ('linux', 'darwin'):
+        raise ValueError(f'unsupported host target: {target}')
+    return target
+
+
+def compiler(config=None):
+    config = load() if config is None else config
+    configured = config.get('cc') if target_os(config) == 'linux' else None
+    return shlex.split(os.environ.get('P2_CC') or os.environ.get('CC') or configured or 'clang')
+
+
+def target_flags(config=None):
+    config = load() if config is None else config
+    if target_os(config) != 'linux':
+        return []
+    sysroot = os.environ.get('P2_SYSROOT') or config.get('sysroot')
+    if not sysroot:
+        return []
+    sysroot = Path(sysroot).expanduser().resolve()
+    return ['--no-default-config', '--target=aarch64-linux-gnu', f'--sysroot={sysroot}',
+            f'--gcc-toolchain={sysroot}/usr']
+
+
+def host_flags(prefix=None, config=None):
+    """Host libraries and target flags. Cross builds use only the Linux sysroot."""
+    config = load() if config is None else config
+    if target_os(config) == 'linux':
+        flags = target_flags(config)
+        sysroot = os.environ.get('P2_SYSROOT') or config.get('sysroot')
+        if sysroot:
+            include = Path(sysroot).expanduser().resolve() / 'usr/include'
+            cflags = [*flags, f'-I{include}/freetype2']
+        else:
+            cflags = subprocess.check_output(['pkg-config', '--cflags', 'sdl2', 'freetype2',
+                                              'fontconfig', 'gl', 'openal'], text=True).split()
+        libs = [*flags, '-lSDL2', '-lfreetype', '-lfontconfig', '-lGL', '-lopenal', '-ldl', '-lm', '-pthread',
+                '-Wl,--export-dynamic', '-Wl,-z,max-page-size=65536']
+        linker = os.environ.get('P2_LINKER') or config.get('linker')
+        if linker:
+            libs.append(f'--ld-path={linker}')
+        return [*cflags, '-D_GNU_SOURCE', '-pthread'], libs
+    prefix = host_prefix(config) if prefix is None else Path(prefix)
     cflags = [f'-I{prefix}/include', f'-I{prefix}/include/freetype2', '-DGL_SILENCE_DEPRECATION',
               '-DOPENAL_DEPRECATED=', '-DAL_SILENCE_DEPRECATION']
     libs = [f'-L{prefix}/lib', f'-Wl,-rpath,{prefix}/lib', '-lSDL2', '-lfreetype', '-lfontconfig', '-liconv',
@@ -133,11 +178,15 @@ def main(argv=None):
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     games.add_argument(parser)
-    parser.add_argument('--make', nargs='+', metavar='KEY', required=True, help='keys to print as KEY=value words')
+    parser.add_argument('--flags', choices=['cflags', 'libs'])
+    parser.add_argument('--make', nargs='+', metavar='KEY', help='keys to print as KEY=value words')
     args = parser.parse_args(argv)
     config = for_game(args.game)
+    if args.flags:
+        print(shlex.join(host_flags(config=config)[args.flags == 'libs']))
+        return 0
     words = []
-    for key in args.make:
+    for key in args.make or []:
         value = str(host_prefix(config)) if key == 'host_prefix' else config.get(key)
         if value: words.append(f'{key}={str(value).replace(" ", "%20")}')
     print(' '.join(words))

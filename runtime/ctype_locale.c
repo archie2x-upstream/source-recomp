@@ -24,7 +24,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <wctype.h>
-#include <xlocale.h>
 
 
 // --- Tables à un octet (bits glibc little-endian : _ISbit) -----------------

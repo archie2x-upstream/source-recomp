@@ -44,7 +44,7 @@ class LocalConfigTests(unittest.TestCase):
             self.assertEqual(localconfig.host_prefix({'host_prefix': '/b'}), Path('/e'))
 
     def test_host_flags_name_the_prefix_and_its_rpath(self):
-        cflags, libs = localconfig.host_flags(Path('/p q'))
+        cflags, libs = localconfig.host_flags(Path('/p q'), config={})   # not the local config
         self.assertIn('-I/p q/include/freetype2', cflags)
         self.assertEqual(libs[:2], ['-L/p q/lib', '-Wl,-rpath,/p q/lib'])
     def test_each_game_has_its_own_data_folder(self):

@@ -8,7 +8,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <sys/stat.h>
-#include <sys/sysctl.h>
+#include "host.h"
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -96,6 +96,7 @@ static size_t environ_slot_count;
 
 // errno Darwin et Linux coïncident de 1 à 34 (sauf EAGAIN/EDEADLK : 11/35 inversés,
 // traités avant la table par rt_linux_errno/rt_darwin_errno).
+#ifdef __APPLE__
 static const struct { int darwin, linux_value; } errno_table[] = {
     {EINPROGRESS, 115}, {EALREADY, 114}, {ENOTSOCK, 88},
     {EDESTADDRREQ, 89}, {EMSGSIZE, 90}, {EPROTOTYPE, 91}, {ENOPROTOOPT, 92},
@@ -130,6 +131,11 @@ int rt_darwin_errno(int value) {
         if (errno_table[i].linux_value == value) return errno_table[i].darwin;
     return 0;
 }
+#else
+// Linux AArch64 and i386 use the asm-generic errno assignments.
+int rt_linux_errno(int value) { return value >= 0 && value <= 133 ? value : EIO; }
+int rt_darwin_errno(int value) { return value >= 0 && value <= 133 ? value : 0; }
+#endif
 static uint32_t errno_slot(CPU *c) {
     if (!errno_address) {
         errno_address = rt_alloc(4);
@@ -862,8 +868,8 @@ static void libc_system(CPU *c, int op) {
         case 30: result = 4096; break; // virtual i386/Linux page size
         case 83: case 84: result = (long)rt_guest_cpu_count(); break; // même topologie que CPUID et /proc
         case 85: case 86: {
-            uint64_t memory = 0; size_t size = sizeof(memory);
-            if (sysctlbyname("hw.memsize", &memory, &size, NULL, 0)) result = -1;
+            uint64_t memory = rt_host_memory();
+            if (!memory) result = -1;
             else result = (long)((memory < UINT64_C(2147483648) ? memory : UINT64_C(2147483648)) / 4096);
             break;
         }

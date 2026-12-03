@@ -12,8 +12,7 @@
 // guest takes its fallback path instead of jumping to an unbridged function.
 // All entry points are cdecl on Linux i386; ALCboolean is returned in AL.
 #include "rt.h"
-#include <OpenAL/al.h>
-#include <OpenAL/alc.h>
+#include "host_al.h"
 #include <stdlib.h>
 
 #define KIND_DEVICE 0x414c4344u   // 'ALCD'

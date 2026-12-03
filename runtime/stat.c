@@ -1,3 +1,4 @@
+#include "host.h"
 // i386 glibc stat/stat64 layouts, not Darwin's native struct stat.
 // Layout: glibc sysdeps/unix/sysv/linux/x86/bits/struct_stat.h.
 #include "rt.h"
@@ -13,9 +14,9 @@ static int write_stat(CPU *c,uint32_t address,const struct stat *value,int wide)
     // only use it as an identifier, and a failing stat left Portal Stories: Mel's
     // file size uninitialized when it opened a system font.
     if(!wide && (value->st_size>INT32_MAX || value->st_blocks>INT32_MAX)){errno=EOVERFLOW;return -1;}
-    if(value->st_atimespec.tv_sec>INT32_MAX || value->st_atimespec.tv_sec<INT32_MIN ||
-       value->st_mtimespec.tv_sec>INT32_MAX || value->st_mtimespec.tv_sec<INT32_MIN ||
-       value->st_ctimespec.tv_sec>INT32_MAX || value->st_ctimespec.tv_sec<INT32_MIN){errno=EOVERFLOW;return -1;}
+    if(value->RT_STAT_ATIME.tv_sec>INT32_MAX || value->RT_STAT_ATIME.tv_sec<INT32_MIN ||
+       value->RT_STAT_MTIME.tv_sec>INT32_MAX || value->RT_STAT_MTIME.tv_sec<INT32_MIN ||
+       value->RT_STAT_CTIME.tv_sec>INT32_MAX || value->RT_STAT_CTIME.tv_sec<INT32_MIN){errno=EOVERFLOW;return -1;}
     memset(rt_write_span(c,address,wide?96:88),0,wide?96:88);
     W64(address,(uint64_t)value->st_dev);W32(address+12,(uint32_t)value->st_ino);
     W32(address+16,value->st_mode);W32(address+20,value->st_nlink);
@@ -23,9 +24,9 @@ static int write_stat(CPU *c,uint32_t address,const struct stat *value,int wide)
     unsigned times;
     if(wide){W64(address+44,(uint64_t)value->st_size);W32(address+52,(uint32_t)value->st_blksize);W64(address+56,(uint64_t)value->st_blocks);W64(address+88,value->st_ino);times=64;}
     else{W32(address+44,(uint32_t)value->st_size);W32(address+48,(uint32_t)value->st_blksize);W32(address+52,(uint32_t)value->st_blocks);times=56;}
-    W32(address+times,(uint32_t)value->st_atimespec.tv_sec);W32(address+times+4,(uint32_t)value->st_atimespec.tv_nsec);
-    W32(address+times+8,(uint32_t)value->st_mtimespec.tv_sec);W32(address+times+12,(uint32_t)value->st_mtimespec.tv_nsec);
-    W32(address+times+16,(uint32_t)value->st_ctimespec.tv_sec);W32(address+times+20,(uint32_t)value->st_ctimespec.tv_nsec);
+    W32(address+times,(uint32_t)value->RT_STAT_ATIME.tv_sec);W32(address+times+4,(uint32_t)value->RT_STAT_ATIME.tv_nsec);
+    W32(address+times+8,(uint32_t)value->RT_STAT_MTIME.tv_sec);W32(address+times+12,(uint32_t)value->RT_STAT_MTIME.tv_nsec);
+    W32(address+times+16,(uint32_t)value->RT_STAT_CTIME.tv_sec);W32(address+times+20,(uint32_t)value->RT_STAT_CTIME.tv_nsec);
     return 0;
 }
 int rt_stat_shim(CPU *c,const char *name) {
