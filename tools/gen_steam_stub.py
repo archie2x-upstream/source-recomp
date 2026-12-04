@@ -18,13 +18,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 APP_ID = 'steam_stub_app_id()'   # runtime/ios/steam_stub.c
-STEAM_ID = 76561197960265729   # compte individuel public valide, univers 1
+STEAM_ID = 'steam_stub_steam_id()'   # runtime/ios/steam_stub.c (P2_STEAM_ID)
 
 # Réponses explicites (corps de fonction C), par nom de fonction plate ;
 # a0 est l'objet d'interface (self), a1 le premier argument de la méthode.
 RESPONSES = {
     'SteamAPI_ISteamUser_BLoggedOn': 'return true;',
-    'SteamAPI_ISteamUser_GetSteamID': f'return {STEAM_ID}ull;',
+    'SteamAPI_ISteamUser_GetSteamID': f'return {STEAM_ID};',
     'SteamAPI_ISteamUser_GetHSteamUser': 'return 1;',
     'SteamAPI_ISteamApps_BIsSubscribed': 'return true;',
     'SteamAPI_ISteamApps_BIsSubscribedApp': f'return a1 == {APP_ID};',
@@ -32,7 +32,7 @@ RESPONSES = {
     'SteamAPI_ISteamApps_BIsDlcInstalled': 'return false;',
     'SteamAPI_ISteamApps_GetCurrentGameLanguage': 'return "english";',
     'SteamAPI_ISteamApps_GetAvailableGameLanguages': 'return "english";',
-    'SteamAPI_ISteamApps_GetAppOwner': f'return {STEAM_ID}ull;',
+    'SteamAPI_ISteamApps_GetAppOwner': f'return {STEAM_ID};',
     'SteamAPI_ISteamUtils_GetAppID': f'return {APP_ID};',
     'SteamAPI_ISteamUtils_GetIPCountry': 'return "FR";',
     'SteamAPI_ISteamUtils_GetServerRealTime': 'return (uint32_t)time(NULL);',
@@ -52,7 +52,7 @@ RESPONSES = {
     'SteamAPI_ISteamGameServer_GetAuthSessionTicket':
         'int32_t n = steam_stub_ticket(a1, a2); if (a3) *(uint32_t *)a3 = (uint32_t)n; return n > 0 ? 1u : 0u;',
     'SteamAPI_ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED':
-        f'if (a4) *(uint64_t *)a4 = {STEAM_ID}ull; return true;',
+        f'if (a4) *(uint64_t *)a4 = {STEAM_ID}; return true;',
 }
 
 
@@ -106,7 +106,7 @@ def generate():
              '#include <stdbool.h>', '#include <stdint.h>', '#include <stddef.h>', '#include <string.h>', '#include <time.h>',
              'void *steam_stub_interface(const char *version);',
              'int32_t steam_stub_ticket(void *buffer, int32_t capacity);',
-             'uint32_t steam_stub_app_id(void);']
+             'uint32_t steam_stub_app_id(void);', 'uint64_t steam_stub_steam_id(void);']
     # Tables des interfaces : réponse de la fonction plate de même nom (RESPONSES) ;
     # emplacements sans méthode connue : 0.
     lines += ['', '/* Interfaces appelées par emplacement de vtable. */',
