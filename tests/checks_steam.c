@@ -229,8 +229,9 @@ static void *fake_get_user(Fake *self, int32_t user, int32_t pipe, const char *v
     (void)self; assert(user == 3 && pipe == 4 && !strcmp(version, "SteamUser021")); return &fake_user;
 }
 
-RT_CHECK(steam_marshalling_through_official_flat_api) {
-    if (!steam_dylib_available()) { printf("skip steam marshalling: %s not loadable\n", steam_dylib_path()); return; }
+// Every method calls the vtable slot of its own interface version, never a flat
+// function of the loaded library (whose SDK may be newer): no library needed.
+RT_CHECK(steam_marshalling_through_vtable_slots) {
     user_vtable[method("SteamUser021::GetSteamID")->slot] = (void *)fake_steamid;
     user_vtable[method("SteamUser021::BLoggedOn")->slot] = (void *)fake_logged_on;
     user_vtable[method("SteamUser021::GetUserDataFolder")->slot] = (void *)fake_data_folder;
