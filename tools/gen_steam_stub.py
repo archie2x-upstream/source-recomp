@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
-"""Generate runtime/ios/steam_stub_generated.c: a host definition of every flat
-libsteam_api function the bridge (runtime/steam_generated.c) can call, for the
-Steam stub of the iOS build (runtime/ios/steam_stub.c).
+"""Generate runtime/ios/steam_stub_generated.c: for the Steam stub of the iOS
+build (runtime/ios/steam_stub.c), one vtable per interface version that the
+bridge (runtime/steam_generated.c) calls, slot by slot.
 
-By default a function returns 0, false, NULL or ""; RESPONSES gives the answers
-of a logged-in, offline user who owns the game of the build (SteamAppId, set by
-ios/main_ios.c from the game profile: 620 for Portal 2, 220 for Half-Life 2). A function returning a
-pointer from an interface version returns the stub's interface object.
-Functions already hand-written in steam_stub.c are skipped.
-
-Interfaces of the newer SDKs (Half-Life 2: SteamUser023, SteamClient021,
-STEAMUGC_INTERFACE_VERSION020...) are called by vtable slot, not through flat
-functions: for those the stub gets a vtable per version whose slots hold
-functions with the same answers (steam_stub_vtable).
+The bridge calls every Steam method through the vtable slot of its interface
+version (never a flat SteamAPI_ISteam* function), so the stub answers through
+these tables. By default a method returns 0, false, NULL or ""; RESPONSES
+gives the answers of a logged-in, offline user who owns the game of the build
+(SteamAppId, set by ios/main_ios.c from the game profile: 620 for Portal 2,
+220 for Half-Life 2). A GetISteam* accessor returns the stub's interface object.
 
     python3 tools/gen_steam_stub.py [output.c]
 """
@@ -60,16 +56,6 @@ RESPONSES = {
 }
 
 
-def signatures():
-    text = (ROOT / 'runtime/steam_generated.c').read_text()
-    found = re.findall(r'typedef ([^;]*?) \(\*F\)\(([^)]*)\);\s*static void \*cache;.*?steam_flat\(c, "([A-Za-z0-9_]+)"\)',
-                       text, re.S)
-    out = {}
-    for ret, args, name in found:
-        out.setdefault(name, (ret.strip(), [a.strip() for a in args.split(',') if a.strip()]))
-    return out
-
-
 def slot_methods():
     """{version: (class, {slot: (method, return type, parameter types)})} of the
     methods runtime/steam_generated.c calls by vtable slot."""
@@ -100,11 +86,6 @@ def function(ret, name, args, body):
     return f'{ret}{"" if ret.endswith("*") else " "}{name}({params}) {{ {unused} {body} }}'
 
 
-def handwritten():
-    text = (ROOT / 'runtime/ios/steam_stub.c').read_text()
-    return set(re.findall(r'^EXPORT [^(]*?\b([A-Za-z0-9_]+)\(', text, re.M))
-
-
 def default(ret):
     if ret == 'void':
         return ''
@@ -118,27 +99,19 @@ def default(ret):
 
 
 def generate():
-    """(source text, generated function count, hand-written function count)."""
-    skip = handwritten()
+    """(source text, generated method count, table count)."""
     lines = ['/* Généré par tools/gen_steam_stub.py depuis runtime/steam_generated.c. Ne pas modifier. */',
              '/* Stub Steam du build iOS seulement : voir runtime/ios/steam_stub.c. */',
              '#include <TargetConditionals.h>', '#if TARGET_OS_IPHONE',
              '#include <stdbool.h>', '#include <stdint.h>', '#include <stddef.h>', '#include <string.h>', '#include <time.h>',
-             '#define EXPORT __attribute__((visibility("default"), used))',
              'void *steam_stub_interface(const char *version);',
              'int32_t steam_stub_ticket(void *buffer, int32_t capacity);',
              'uint32_t steam_stub_app_id(void);']
-    count = 0
-    for name, (ret, args) in sorted(signatures().items()):
-        if name in skip:
-            continue
-        lines.append('EXPORT ' + function(ret, name, args, body_for(name, ret, args)))
-        count += 1
-    # Tables des interfaces appelées par emplacement : même réponse que la
-    # fonction plate de même nom ; emplacements sans méthode connue : 0.
-    lines += ['', '/* Interfaces appelées par emplacement de vtable (SDK récents). */',
+    # Tables des interfaces : réponse de la fonction plate de même nom (RESPONSES) ;
+    # emplacements sans méthode connue : 0.
+    lines += ['', '/* Interfaces appelées par emplacement de vtable. */',
               'static unsigned long long zero_slot(void) { return 0; }']
-    tables = []
+    tables, count = [], 0
     for version, (klass, methods) in sorted(slot_methods().items()):
         ident = re.sub(r'\W', '_', version)
         size = max(methods) + 1
@@ -153,16 +126,16 @@ def generate():
     for version, ident in tables:
         lines.append(f'    if (!strcmp(version, "{version}")) return vt_{ident};')
     lines += ['    return NULL;', '}', '#endif', '']
-    return '\n'.join(lines), count, len(skip)
+    return '\n'.join(lines), count, len(tables)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('output', nargs='?', type=Path, default=ROOT / 'runtime/ios/steam_stub_generated.c')
     out = parser.parse_args().output
-    text, count, skipped = generate()
+    text, count, tables = generate()
     out.write_text(text)
-    print(f'{count} flat functions generated ({skipped} hand-written) -> {out}')
+    print(f'{count} methods in {tables} interface tables -> {out}')
 
 
 if __name__ == '__main__':
