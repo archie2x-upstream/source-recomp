@@ -7,6 +7,9 @@
 #define RT_SDL_GLCONTEXT 0x53444c47u  /* 'SDLG' */
 #define RT_SDL_CURSOR    0x53444c43u  /* 'SDLC' */
 #define RT_SDL_RWOPS     0x53444c52u  /* 'SDLR' */
+#define RT_SDL_JOYSTICK   0x53444c4au  /* 'SDLJ' */
+#define RT_SDL_CONTROLLER 0x53444c4bu  /* 'SDLK' */
+#define RT_SDL_HAPTIC     0x53444c48u  /* 'SDLH' */
 // Tailles des structures SDL2 i386 lues/écrites en mémoire invitée.
 #define RT_SDL_RECT_SIZE 16u         /* x, y, w, h */
 #define RT_SDL_DISPLAYMODE_SIZE 20u  /* format, w, h, refresh_rate, driverdata */

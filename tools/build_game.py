@@ -352,7 +352,10 @@ def main():
         profile = [f'-fprofile-instr-use={args.pgo_use.resolve()}', '-Wno-profile-instr-unprofiled',
                    '-Wno-profile-instr-out-of-date', '-Wno-profile-instr-missing']
     runtime_flags = [f'-O{args.runtime_opt or args.opt}', '-g', *WARNINGS, *memory, *profile, '-Iruntime', *host_cflags]
-    generated_flags = [f'-O{args.opt}', DEBUG[args.debug], *GENERATED_TUNING, *WARNINGS, *memory, *profile, '-Iruntime', *localconfig.target_flags(config)]
+    # GCC has neither LLVM's tuning options nor -gline-tables-only (-g1 is its nearest).
+    clang = 'clang' in identity
+    debug = DEBUG[args.debug] if clang or args.debug != 'lines' else '-g1'
+    generated_flags = [f'-O{args.opt}', debug, *(GENERATED_TUNING if clang else []), *WARNINGS, *memory, *profile, '-Iruntime', *localconfig.target_flags(config)]
     sources = build_dir / 'gen/src'
     units = [(str(p), runtime_flags) for p in sorted(RUNTIME.glob('*.c'))]
     units.append((str(ROOT / 'src/main.c'), [*runtime_flags, f'-DRT_GAME_PROGRAM="{program}"']))
