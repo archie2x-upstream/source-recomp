@@ -13,7 +13,7 @@
 #include "sdl_common.h"
 #include "touch_shaper.h"
 #include <SDL2/SDL.h>
-#include <TargetConditionals.h>
+#include "host.h"
 #if TARGET_OS_IPHONE
 #include "ios/sdl_ios.h"   // coordonnées en pixels pour le jeu
 #endif

@@ -7,6 +7,11 @@
 // octets/points de code) sont identiques.
 #pragma once
 #include "rt.h"
+#ifdef __APPLE__
+#include <xlocale.h>   // locale_t, newlocale
+#else
+#include <locale.h>
+#endif
 
 #define RT_LC_GLOBAL_LOCALE 0xffffffffu
 

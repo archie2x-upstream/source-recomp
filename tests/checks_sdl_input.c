@@ -30,9 +30,12 @@ static int fake_watch(CPU *c, const char *name) {
     if (strcmp(name, "test_sdl_watch")) return 0;
     seen_userdata = R32(c->esp + 4);
     uint32_t event = R32(c->esp + 8);
+    c->eax = 1;
+    // SDL2 >= 2.24 (not sdl2-compat) also sends watchers the SDL_POLLSENTINEL
+    // it pushes on every pump: not one of this test's events.
+    if (R32(event) == 0x7f00) return 1;
     memcpy(seen, GPTR(event), 56);
     ++seen_calls;
-    c->eax = 1;
     return 1;
 }
 RT_SHIM_PROVIDER(fake_watch)

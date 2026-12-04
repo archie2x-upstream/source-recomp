@@ -1,8 +1,7 @@
+#include "host.h"
 #include "rt.h"
 #include "posix.h"
 #include <dlfcn.h>
-#include <mach/mach.h>
-#include <mach/mach_vm.h>
 #include <execinfo.h>
 #include <pthread.h>
 #include <signal.h>
@@ -49,7 +48,7 @@ static void host_fault(int signal, siginfo_t *info, void *context) {
     }
 #if defined(__aarch64__)
     ucontext_t *uc = context;
-    void *pc = (void *)uc->uc_mcontext->__ss.__pc;
+    void *pc = (void *)rt_host_pc(uc);
     Dl_info where;
     if (dladdr(pc, &where) && where.dli_sname) {
         n = snprintf(line, sizeof(line), "  in %s + %#lx\n", where.dli_sname,
@@ -290,15 +289,8 @@ static _Thread_local struct { uint32_t from_target, expected, actual; unsigned d
 // pour les diagnostics seulement.
 int rt_guest_readable(uint32_t address) {
     if (!M) return 0;
-    mach_vm_address_t region = (mach_vm_address_t)(uintptr_t)(M + address);
-    mach_vm_size_t size = 0;
-    vm_region_basic_info_data_64_t info;
-    mach_msg_type_number_t count = VM_REGION_BASIC_INFO_COUNT_64;
-    mach_port_t object = MACH_PORT_NULL;
-    kern_return_t kr = mach_vm_region(mach_task_self(), &region, &size, VM_REGION_BASIC_INFO_64,
-                                      (vm_region_info_t)&info, &count, &object);
-    return kr == KERN_SUCCESS && region <= (mach_vm_address_t)(uintptr_t)(M + address) &&
-           (info.protection & VM_PROT_READ);
+    uintptr_t end; int protection;
+    return !rt_host_region(M + address, &end, &protection) && (protection & PROT_READ);
 }
 
 // Débogage : P2_WATCH_CALL=0x<adresse> affiche les 4 premiers arguments (et
