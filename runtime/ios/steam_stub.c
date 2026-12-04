@@ -62,6 +62,15 @@ uint32_t steam_stub_app_id(void) {
     return value ? value : 620u;
 }
 
+// Compte connecté : P2_STEAM_ID (SteamID64 d'un compte individuel, univers
+// public), pour retrouver les sauvegardes rangées par compte (SAVE/<id>) ;
+// sinon un compte individuel public valide, fixe.
+uint64_t steam_stub_steam_id(void) {
+    const char *text = getenv("P2_STEAM_ID");
+    uint64_t value = text ? strtoull(text, NULL, 10) : 0;
+    return (value >> 32) == 0x01100001u ? value : 76561197960265729ull;
+}
+
 // ---- cycle de vie ----
 EXPORT bool SteamAPI_InitSafe(void) { fprintf(stderr, "[steam-stub] hors ligne : stub iOS, app %u\n", steam_stub_app_id()); return true; }
 // Initialisation du SDK 1.60+ (Half-Life 2) : ESteamAPIInitResult, 0 = OK.
@@ -110,7 +119,7 @@ int32_t steam_stub_ticket(void *buffer, int32_t capacity) {
     static const unsigned char magic[16] = "P2-iOS-offline";
     if (!buffer || capacity < (int32_t)sizeof(magic) + 8) return 0;
     memcpy(buffer, magic, sizeof(magic));
-    uint64_t id = 76561197960265729ull;
+    uint64_t id = steam_stub_steam_id();
     memcpy((unsigned char *)buffer + sizeof(magic), &id, sizeof(id));
     return (int32_t)sizeof(magic) + 8;
 }
