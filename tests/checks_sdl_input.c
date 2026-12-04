@@ -227,13 +227,13 @@ RT_CHECK(sdl_input_joysticks_and_struct_return) {
     // dernière fermeture ; le joystick d'un contrôleur est ce même handle.
     uint32_t j1 = call(c, "SDL_JoystickOpen", ia, 1), j2 = call(c, "SDL_JoystickOpen", ia, 1);
     assert(j1 >= RT_HANDLE_BASE && j1 == j2);
-    SDL_Joystick *hj = rt_handle_get(j1, 'SDLJ');
+    SDL_Joystick *hj = rt_handle_get(j1, RT_SDL_JOYSTICK);
     assert(hj);
     uint32_t ja[] = {j1};
     assert((int32_t)call(c, "SDL_JoystickInstanceID", ja, 1) == SDL_JoystickInstanceID(hj));
     assert((int32_t)call(c, "SDL_JoystickInstanceID", none, 1) == -1);   // NULL : erreur SDL
     uint32_t k = call(c, "SDL_GameControllerOpen", ia, 1);
-    assert(k >= RT_HANDLE_BASE && rt_handle_get(k, 'SDLK'));
+    assert(k >= RT_HANDLE_BASE && rt_handle_get(k, RT_SDL_CONTROLLER));
     uint32_t ka[] = {k};
     assert(call(c, "SDL_GameControllerGetJoystick", ka, 1) == j1);
     // Pas de moteur de vibration sur un joystick virtuel : NULL comme SDL.
@@ -245,21 +245,21 @@ RT_CHECK(sdl_input_joysticks_and_struct_return) {
         (void)call(c, "SDL_HapticRumblePlay", ha, 3);
         (void)call(c, "SDL_HapticRumbleStop", ha, 1);
         call(c, "SDL_HapticClose", ha, 1);
-        assert(!rt_handle_get(h, 'SDLH'));
+        assert(!rt_handle_get(h, RT_SDL_HAPTIC));
     }
     call(c, "SDL_GameControllerClose", ka, 1);
-    assert(!rt_handle_get(k, 'SDLK') && rt_handle_get(j1, 'SDLJ') == hj);
+    assert(!rt_handle_get(k, RT_SDL_CONTROLLER) && rt_handle_get(j1, RT_SDL_JOYSTICK) == hj);
     call(c, "SDL_JoystickClose", ja, 1);
-    assert(rt_handle_get(j1, 'SDLJ') == hj);
+    assert(rt_handle_get(j1, RT_SDL_JOYSTICK) == hj);
     call(c, "SDL_JoystickClose", ja, 1);
-    assert(!rt_handle_get(j1, 'SDLJ'));
+    assert(!rt_handle_get(j1, RT_SDL_JOYSTICK));
 
     // Contrôleur seul : son joystick emprunté disparaît avec lui.
     k = call(c, "SDL_GameControllerOpen", ia, 1); ka[0] = k;
     uint32_t borrowed = call(c, "SDL_GameControllerGetJoystick", ka, 1);
-    assert(borrowed && rt_handle_get(borrowed, 'SDLJ'));
+    assert(borrowed && rt_handle_get(borrowed, RT_SDL_JOYSTICK));
     call(c, "SDL_GameControllerClose", ka, 1);
-    assert(!rt_handle_get(borrowed, 'SDLJ') && !rt_handle_get(k, 'SDLK'));
+    assert(!rt_handle_get(borrowed, RT_SDL_JOYSTICK) && !rt_handle_get(k, RT_SDL_CONTROLLER));
 
     SDL_JoystickDetachVirtual(index);
     SDL_QuitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER | SDL_INIT_HAPTIC);
