@@ -394,17 +394,11 @@ def plan_method(flat, method, ret, params, wrapper, types, gprs, slot, structs=N
         rproto, store = 'void *', f'c->eax = steam_proxy(c, r, a{names.index("pchVersion")});'
     else:
         raise Unsupported(f'retour {ret} ({wrapper})')
-    if slot is None:
-        # Version du SDK de la dylib chargée par Portal 2 : appel de la fonction flat par son nom
-        # (le bouchon Steam d'iOS, runtime/ios/steam_stub.c, définit ces mêmes noms).
-        body = [f'typedef {rproto} (*F)({", ".join(proto)});', 'static void *cache;',
-                'void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);',
-                f'if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "{flat}"), __ATOMIC_RELAXED);', *lines]
-    else:
-        # Version d'un autre SDK : la fonction flat n'est que `ldr x8,[x0]; ldr xN,[x8,#off]; br xN`
-        # (vérifié par disassemble) avec la disposition du SDK de sa dylib. On appelle donc
-        # directement l'emplacement de la vtable de l'objet hôte, propre à la version demandée.
-        body = [f'typedef {rproto} (*F)({", ".join(proto)});', f'void *fn = steam_slot(c, self, {slot}u);', *lines]
+    # Une fonction flat n'est que `ldr x8,[x0]; ldr xN,[x8,#off]; br xN` (vérifié par
+    # disassemble) avec la disposition du SDK de sa bibliothèque, qui peut être plus récent que
+    # celui du jeu (Linux arm64 : SDK 1.63+). On appelle donc directement l'emplacement de la
+    # vtable de l'objet hôte, propre à la version demandée.
+    body = [f'typedef {rproto} (*F)({", ".join(proto)});', f'void *fn = steam_slot(c, self, {slot}u);', *lines]
     body.append(f'{"" if rproto == "void" else rproto + " r = "}((F)fn)({", ".join(call)});')
     body.extend(post)
     if store:
@@ -419,10 +413,10 @@ def generate(sources, guest_sources=()):
     methods, interfaces, stats = [], [], {}
     for pkg, dylib, versions in sources:
         wanted = {k: v for k, v in versions.items() if v not in {i[0] for i in interfaces}}
-        generate_source(pkg, dylib, wanted, methods, interfaces, stats, direct=bool(interfaces))
+        generate_source(pkg, dylib, wanted, methods, interfaces, stats)
     for pkg, slots, versions in guest_sources:
         wanted = {k: v for k, v in versions.items() if v not in {i[0] for i in interfaces}}
-        generate_source(pkg, None, wanted, methods, interfaces, stats, direct=True, guest_slots=slots)
+        generate_source(pkg, None, wanted, methods, interfaces, stats, guest_slots=slots)
     return emit(methods, interfaces), stats, methods
 
 
@@ -453,7 +447,7 @@ def read_slots(path):
     return {name: tuple(value) for name, value in json.loads(path.read_text())['functions'].items()}
 
 
-def generate_source(pkg, dylib, versions, methods, interfaces, stats, direct, guest_slots=None):
+def generate_source(pkg, dylib, versions, methods, interfaces, stats, guest_slots=None):
     files = sdk_files(pkg)
     types = typedefs(files)
     structs = struct_sizes(files, types)
@@ -485,7 +479,8 @@ def generate_source(pkg, dylib, versions, methods, interfaces, stats, direct, gu
             seen[slot] = method
             entry = dict(name=f'{version}::{method}', iface=len(interfaces) - 1, slot=slot, flat=flat)
             if flat in MANUAL:
-                entry['fn'] = MANUAL[flat]
+                # Hand-written in runtime/steam.c, given the slot of this version.
+                entry['body'], entry['sret'] = [f'{MANUAL[flat]}(c, self, args, {slot}u);'], False
                 methods.append(entry)
                 continue
             try:
@@ -508,7 +503,7 @@ def generate_source(pkg, dylib, versions, methods, interfaces, stats, direct, gu
                         raise Unsupported(f'signature C# ({expected} mots de pile) != libsteam_api.so ({found})')
                     gprs = 1 + sum(1 for kind, _ in params
                                    if (SCALARS.get(types.get(kind, kind)) or ('',))[0] not in ('float', 'double'))
-                entry['body'], entry['sret'] = plan_method(flat, method, ret, params, wrappers.get(flat), types, gprs, slot if direct else None, structs)
+                entry['body'], entry['sret'] = plan_method(flat, method, ret, params, wrappers.get(flat), types, gprs, slot, structs)
             except Unsupported as exc:
                 entry['why'] = str(exc)
             methods.append(entry)
@@ -522,7 +517,7 @@ def emit(methods, interfaces):
            ' * et Steamworks.NET 20.1.0, 2024.8.0, 2025.161.0 (MIT). Ne pas modifier : relancer',
            ' * le générateur. */',
            '#include "steam.h"', '']
-    out.extend(f'void {fn}(CPU *c, void *self, uint32_t args, uint32_t sret);' for fn in sorted(set(MANUAL.values())))
+    out.extend(f'void {fn}(CPU *c, void *self, uint32_t args, uint32_t slot);' for fn in sorted(set(MANUAL.values())))
     for index, m in enumerate(methods):
         if 'body' in m:
             m['fn'] = f'm{index}'

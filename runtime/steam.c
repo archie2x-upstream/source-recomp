@@ -998,18 +998,19 @@ void steam_deliver_warnings(CPU *c) {
         free(pending[i].text);
     }
 }
-static void set_warning_hook(CPU *c, void *self, uint32_t args, const char *symbol) {
+static void set_warning_hook(CPU *c, void *self, uint32_t args, uint32_t slot) {
     typedef void (*Hook)(int, const char *);
     typedef void (*F)(void *, Hook);
     uint32_t fn = R32(args);
     __atomic_store_n(&warning_hook, fn, __ATOMIC_RELEASE);
-    ((F)steam_flat(c, symbol))(self, fn ? host_warning_hook : NULL);
+    ((F)steam_slot(c, self, slot))(self, fn ? host_warning_hook : NULL);
 }
-void steam_manual_client_warning_hook(CPU *c, void *self, uint32_t args, uint32_t sret) {
-    (void)sret; set_warning_hook(c, self, args, "SteamAPI_ISteamClient_SetWarningMessageHook");
+// Generated per interface version with that version's vtable slot (tools/gen_steam.py).
+void steam_manual_client_warning_hook(CPU *c, void *self, uint32_t args, uint32_t slot) {
+    set_warning_hook(c, self, args, slot);
 }
-void steam_manual_utils_warning_hook(CPU *c, void *self, uint32_t args, uint32_t sret) {
-    (void)sret; set_warning_hook(c, self, args, "SteamAPI_ISteamUtils_SetWarningMessageHook");
+void steam_manual_utils_warning_hook(CPU *c, void *self, uint32_t args, uint32_t slot) {
+    set_warning_hook(c, self, args, slot);
 }
 
 // Tests : déclenche le crochet hôte comme le ferait Steam.

@@ -4,15 +4,13 @@
  * le générateur. */
 #include "steam.h"
 
-void steam_manual_client_warning_hook(CPU *c, void *self, uint32_t args, uint32_t sret);
-void steam_manual_utils_warning_hook(CPU *c, void *self, uint32_t args, uint32_t sret);
+void steam_manual_client_warning_hook(CPU *c, void *self, uint32_t args, uint32_t slot);
+void steam_manual_utils_warning_hook(CPU *c, void *self, uint32_t args, uint32_t slot);
 /* STEAMAPPLIST_INTERFACE_VERSION001::GetAppBuildId */
 static void m0(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamAppList_GetAppBuildId"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -21,9 +19,7 @@ static void m0(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint32_t, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamAppList_GetAppInstallDir"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -34,9 +30,7 @@ static void m1(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m2(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint32_t, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamAppList_GetAppName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -47,9 +41,7 @@ static void m2(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m3(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamAppList_GetInstalledApps"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 4u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     uint32_t r = ((F)fn)(self, a0, a1);
@@ -59,9 +51,7 @@ static void m3(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m4(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamAppList_GetNumInstalledApps"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -69,9 +59,7 @@ static void m4(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m5(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t, void *, void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_BGetDLCDataByIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     int32_t a0 = (int32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     void *a2 = steam_out(c, R32(args + 8u), 1u);
@@ -84,9 +72,7 @@ static void m5(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m6(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_BIsAppInstalled"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -95,9 +81,7 @@ static void m6(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m7(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_BIsCybercafe"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -105,9 +89,7 @@ static void m7(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m8(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_BIsDlcInstalled"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -116,9 +98,7 @@ static void m8(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m9(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_BIsLowViolence"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -126,9 +106,7 @@ static void m9(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m10(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_BIsSubscribed"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -136,9 +114,7 @@ static void m10(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m11(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_BIsSubscribedApp"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -147,9 +123,7 @@ static void m11(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m12(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_BIsSubscribedFromFamilySharing"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -157,9 +131,7 @@ static void m12(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m13(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_BIsSubscribedFromFreeWeekend"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -167,9 +139,7 @@ static void m13(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m14(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_BIsTimedTrial"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -179,9 +149,7 @@ static void m14(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m15(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_BIsVACBanned"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -189,9 +157,7 @@ static void m15(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m16(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetAppBuildId"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -199,9 +165,7 @@ static void m16(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m17(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, uint32_t, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetAppInstallDir"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -212,9 +176,7 @@ static void m17(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m18(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetAppOwner"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     uint64_t r = ((F)fn)(self);
     steam_ret_sret(c, sret, r);
 }
@@ -222,9 +184,7 @@ static void m18(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m19(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetAvailableGameLanguages"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     const char * r = ((F)fn)(self);
     c->eax = steam_guest_string(c, r);
 }
@@ -232,9 +192,7 @@ static void m19(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m20(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetCurrentBetaName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     int32_t a1 = (int32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -244,9 +202,7 @@ static void m20(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m21(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetCurrentGameLanguage"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     const char * r = ((F)fn)(self);
     c->eax = steam_guest_string(c, r);
 }
@@ -254,9 +210,7 @@ static void m21(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m22(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetDLCCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -264,9 +218,7 @@ static void m22(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m23(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetDlcDownloadProgress"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 8u);
     void *a2 = steam_out(c, R32(args + 8u), 8u);
@@ -277,9 +229,7 @@ static void m23(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m24(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetEarliestPurchaseUnixTime"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -288,9 +238,7 @@ static void m24(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m25(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetFileDetails"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -299,9 +247,7 @@ static void m25(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m26(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, uint32_t, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetInstalledDepots"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 4u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -312,9 +258,7 @@ static void m26(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m27(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetLaunchCommandLine"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -324,9 +268,7 @@ static void m27(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m28(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_GetLaunchQueryParam"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -335,9 +277,7 @@ static void m28(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m29(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_InstallDLC"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -345,9 +285,7 @@ static void m29(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m30(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_MarkContentCorrupt"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -356,18 +294,14 @@ static void m30(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m31(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_RequestAllProofOfPurchaseKeys"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     ((F)fn)(self);
 }
 /* STEAMAPPS_INTERFACE_VERSION008::RequestAppProofOfPurchaseKey */
 static void m32(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_RequestAppProofOfPurchaseKey"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -375,9 +309,7 @@ static void m32(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m33(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamApps_UninstallDLC"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -385,9 +317,7 @@ static void m33(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m34(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_AddHeader"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -397,9 +327,7 @@ static void m34(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m35(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_AllowStartRequest"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 36u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool a1 = (R8(args + 4u) != 0);
     ((F)fn)(self, a0, a1);
@@ -408,9 +336,7 @@ static void m35(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m36(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_CopyToClipboard"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -418,9 +344,7 @@ static void m36(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m37(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_CreateBrowser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     const char *a1 = steam_in_string(c, R32(args + 4u));
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -430,9 +354,7 @@ static void m37(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m38(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_ExecuteJavascript"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     ((F)fn)(self, a0, a1);
@@ -441,9 +363,7 @@ static void m38(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m40(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, const char *, bool, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_Find"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     bool a2 = (R8(args + 8u) != 0);
@@ -454,9 +374,7 @@ static void m40(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m41(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_GetLinkAtPosition"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -466,9 +384,7 @@ static void m41(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m42(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_GoBack"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -476,9 +392,7 @@ static void m42(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m43(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_GoForward"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -486,9 +400,7 @@ static void m43(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m44(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_Init"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -496,9 +408,7 @@ static void m44(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m45(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_JSDialogResponse"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 37u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool a1 = (R8(args + 4u) != 0);
     ((F)fn)(self, a0, a1);
@@ -507,9 +417,7 @@ static void m45(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m46(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, uint32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_KeyChar"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -519,9 +427,7 @@ static void m46(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m47(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, uint32_t, int32_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_KeyDown"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -532,9 +438,7 @@ static void m47(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m48(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, uint32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_KeyUp"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -544,9 +448,7 @@ static void m48(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m49(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_LoadURL"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -556,9 +458,7 @@ static void m49(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m50(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_MouseDoubleClick"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -567,9 +467,7 @@ static void m50(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m51(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_MouseDown"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -578,9 +476,7 @@ static void m51(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m52(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_MouseMove"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -590,9 +486,7 @@ static void m52(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m53(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_MouseUp"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -601,9 +495,7 @@ static void m53(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m54(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_MouseWheel"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -612,9 +504,7 @@ static void m54(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m55(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_OpenDeveloperTools"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 35u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -622,9 +512,7 @@ static void m55(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m56(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_PasteFromClipboard"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -632,9 +520,7 @@ static void m56(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m57(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_Reload"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -642,9 +528,7 @@ static void m57(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m58(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_RemoveBrowser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -652,9 +536,7 @@ static void m58(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m59(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_SetBackgroundMode"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 33u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool a1 = (R8(args + 4u) != 0);
     ((F)fn)(self, a0, a1);
@@ -663,9 +545,7 @@ static void m59(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m60(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *, const char *, const char *, const char *, uint32_t, bool, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_SetCookie"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     const char *a1 = steam_in_string(c, R32(args + 4u));
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -679,9 +559,7 @@ static void m60(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m61(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, float);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_SetDPIScalingFactor"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 34u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     float a1 = RF(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -690,9 +568,7 @@ static void m61(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m62(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_SetHorizontalScroll"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -701,9 +577,7 @@ static void m62(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m63(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_SetKeyFocus"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool a1 = (R8(args + 4u) != 0);
     ((F)fn)(self, a0, a1);
@@ -712,9 +586,7 @@ static void m63(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m64(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, float, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_SetPageScaleFactor"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 32u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     float a1 = RF(args + 4u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -725,9 +597,7 @@ static void m64(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m65(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_SetSize"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -737,9 +607,7 @@ static void m65(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m66(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_SetVerticalScroll"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -748,9 +616,7 @@ static void m66(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m67(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_Shutdown"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -758,9 +624,7 @@ static void m67(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m68(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_StopFind"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -768,9 +632,7 @@ static void m68(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m69(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_StopLoad"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -778,9 +640,7 @@ static void m69(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m70(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTMLSurface_ViewSource"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -1033,9 +893,7 @@ static void m95(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m96(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_CreateCookieContainer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     bool a0 = (R8(args + 0u) != 0);
     uint32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -1044,9 +902,7 @@ static void m96(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m97(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_CreateHTTPRequest"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     int32_t a0 = (int32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     uint32_t r = ((F)fn)(self, a0, a1);
@@ -1056,9 +912,7 @@ static void m97(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m98(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_DeferHTTPRequest"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1067,9 +921,7 @@ static void m98(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m99(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_GetHTTPDownloadProgressPct"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1079,9 +931,7 @@ static void m99(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m100(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_GetHTTPRequestWasTimedOut"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 1u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1091,9 +941,7 @@ static void m100(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m101(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_GetHTTPResponseBodyData"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -1104,9 +952,7 @@ static void m101(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m102(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_GetHTTPResponseBodySize"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1116,9 +962,7 @@ static void m102(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m103(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_GetHTTPResponseHeaderSize"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -1129,9 +973,7 @@ static void m103(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m104(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, const char *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_GetHTTPResponseHeaderValue"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     void *a2 = steam_out_buffer(c, R32(args + 8u), (int64_t)(int32_t)R32(args + 12u), 1u);
@@ -1143,9 +985,7 @@ static void m104(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m105(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, uint32_t, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_GetHTTPStreamingResponseBodyData"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     void *a2 = steam_out_buffer(c, R32(args + 8u), (int64_t)(int32_t)R32(args + 12u), 1u);
@@ -1157,9 +997,7 @@ static void m105(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m106(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_PrioritizeHTTPRequest"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1168,9 +1006,7 @@ static void m106(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m107(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_ReleaseCookieContainer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1179,9 +1015,7 @@ static void m107(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m108(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_ReleaseHTTPRequest"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1190,9 +1024,7 @@ static void m108(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m109(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_SendHTTPRequest"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1202,9 +1034,7 @@ static void m109(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m110(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_SendHTTPRequestAndStreamResponse"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1214,9 +1044,7 @@ static void m110(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m111(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, const char *, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_SetCookie"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -1228,9 +1056,7 @@ static void m111(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m112(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1240,9 +1066,7 @@ static void m112(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m113(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_SetHTTPRequestContextValue"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1252,9 +1076,7 @@ static void m113(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m114(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_SetHTTPRequestCookieContainer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1264,9 +1086,7 @@ static void m114(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m115(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_SetHTTPRequestGetOrPostParameter"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -1277,9 +1097,7 @@ static void m115(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m116(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_SetHTTPRequestHeaderValue"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -1290,9 +1108,7 @@ static void m116(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m117(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_SetHTTPRequestNetworkActivityTimeout"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1302,9 +1118,7 @@ static void m117(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m119(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool a1 = (R8(args + 4u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -1314,9 +1128,7 @@ static void m119(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m120(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamHTTP_SetHTTPRequestUserAgentInfo"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     bool r = ((F)fn)(self, a0, a1);
@@ -1326,9 +1138,7 @@ static void m120(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m121(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_AddPromoItem"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     int32_t a1 = (int32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1338,9 +1148,7 @@ static void m121(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m123(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_CheckResultSteamID"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     int32_t a0 = (int32_t)R32(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1350,9 +1158,7 @@ static void m123(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m124(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_ConsumeItem"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     uint64_t a1 = (uint64_t)R64(args + 4u);
     uint32_t a2 = (uint32_t)R32(args + 12u);
@@ -1363,9 +1169,7 @@ static void m124(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m125(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, void *, uint32_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_DeserializeResult"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     void *a1 = steam_in_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -1377,9 +1181,7 @@ static void m125(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m126(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_DestroyResult"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     int32_t a0 = (int32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -1387,9 +1189,7 @@ static void m126(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m129(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_GetAllItems"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1398,9 +1198,7 @@ static void m129(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m133(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_GetItemPrice"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     int32_t a0 = (int32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 8u);
     void *a2 = steam_out(c, R32(args + 8u), 8u);
@@ -1411,9 +1209,7 @@ static void m133(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m134(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_GetItemsByID"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     void *a1 = steam_in_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 8u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -1424,9 +1220,7 @@ static void m134(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m136(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_GetNumItemsWithPrices"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -1434,9 +1228,7 @@ static void m136(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m139(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_GetResultStatus"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -1445,9 +1237,7 @@ static void m139(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m140(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_GetResultTimestamp"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     int32_t a0 = (int32_t)R32(args + 0u);
     uint32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -1456,9 +1246,7 @@ static void m140(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m141(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_GrantPromoItems"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1467,9 +1255,7 @@ static void m141(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m142(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_InspectItem"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 37u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     bool r = ((F)fn)(self, a0, a1);
@@ -1479,9 +1265,7 @@ static void m142(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m143(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_LoadItemDefinitions"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -1489,9 +1273,7 @@ static void m143(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m144(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_RemoveProperty"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     const char *a2 = steam_in_string(c, R32(args + 16u));
@@ -1502,9 +1284,7 @@ static void m144(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m145(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_RequestEligiblePromoItemDefinitionsIDs"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -1513,9 +1293,7 @@ static void m145(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m146(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_RequestPrices"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     uint64_t r = ((F)fn)(self);
     steam_ret64(c, (uint64_t)r);
 }
@@ -1523,18 +1301,14 @@ static void m146(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m147(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_SendItemDropHeartbeat"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     ((F)fn)(self);
 }
 /* STEAMINVENTORY_INTERFACE_V003::SetPropertyBool */
 static void m149(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint64_t, const char *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_SetPropertyBool"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 33u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     const char *a2 = steam_in_string(c, R32(args + 16u));
@@ -1546,9 +1320,7 @@ static void m149(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m150(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint64_t, const char *, float);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_SetPropertyFloat"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 35u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     const char *a2 = steam_in_string(c, R32(args + 16u));
@@ -1560,9 +1332,7 @@ static void m150(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m151(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint64_t, const char *, int64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_SetPropertyInt64"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 34u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     const char *a2 = steam_in_string(c, R32(args + 16u));
@@ -1574,9 +1344,7 @@ static void m151(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m152(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint64_t, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_SetPropertyString"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 32u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     const char *a2 = steam_in_string(c, R32(args + 16u));
@@ -1588,9 +1356,7 @@ static void m152(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m154(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_StartUpdateProperties"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     uint64_t r = ((F)fn)(self);
     steam_ret64(c, (uint64_t)r);
 }
@@ -1598,9 +1364,7 @@ static void m154(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m155(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_SubmitUpdateProperties"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 36u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out(c, R32(args + 8u), 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1610,9 +1374,7 @@ static void m155(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m156(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, uint64_t, uint32_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_TransferItemQuantity"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     uint64_t a1 = (uint64_t)R64(args + 4u);
     uint32_t a2 = (uint32_t)R32(args + 12u);
@@ -1624,9 +1386,7 @@ static void m156(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m157(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInventory_TriggerItemDrop"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     int32_t a1 = (int32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1636,9 +1396,7 @@ static void m157(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m158(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_BActivationSuccess"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1647,9 +1405,7 @@ static void m158(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m159(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_BIsCurrentMusicRemote"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -1657,9 +1413,7 @@ static void m159(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m160(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_CurrentEntryDidChange"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -1667,9 +1421,7 @@ static void m160(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m161(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_CurrentEntryIsAvailable"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1678,9 +1430,7 @@ static void m161(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m162(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_CurrentEntryWillChange"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -1688,9 +1438,7 @@ static void m162(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m163(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_DeregisterSteamMusicRemote"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -1698,9 +1446,7 @@ static void m163(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m164(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_EnableLooped"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1709,9 +1455,7 @@ static void m164(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m165(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_EnablePlayNext"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1720,9 +1464,7 @@ static void m165(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m166(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_EnablePlayPrevious"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1731,9 +1473,7 @@ static void m166(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m167(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_EnablePlaylists"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1742,9 +1482,7 @@ static void m167(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m168(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_EnableQueue"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1753,9 +1491,7 @@ static void m168(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m169(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_EnableShuffled"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1764,9 +1500,7 @@ static void m169(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m170(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_PlaylistDidChange"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -1774,9 +1508,7 @@ static void m170(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m171(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_PlaylistWillChange"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -1784,9 +1516,7 @@ static void m171(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m172(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_QueueDidChange"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -1794,9 +1524,7 @@ static void m172(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m173(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_QueueWillChange"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -1804,9 +1532,7 @@ static void m173(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m174(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_RegisterSteamMusicRemote"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1815,9 +1541,7 @@ static void m174(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m175(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_ResetPlaylistEntries"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -1825,9 +1549,7 @@ static void m175(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m176(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_ResetQueueEntries"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -1835,9 +1557,7 @@ static void m176(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m177(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_SetCurrentPlaylistEntry"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     int32_t a0 = (int32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1846,9 +1566,7 @@ static void m177(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m178(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_SetCurrentQueueEntry"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     int32_t a0 = (int32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1857,9 +1575,7 @@ static void m178(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m179(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_SetDisplayName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1868,9 +1584,7 @@ static void m179(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m180(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_SetPNGIcon_64x64"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     void *a0 = steam_in_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1880,9 +1594,7 @@ static void m180(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m181(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_SetPlaylistEntry"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -1893,9 +1605,7 @@ static void m181(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m182(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_SetQueueEntry"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -1906,9 +1616,7 @@ static void m182(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m183(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_UpdateCurrentEntryCoverArt"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     void *a0 = steam_in_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -1918,9 +1626,7 @@ static void m183(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m184(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_UpdateCurrentEntryElapsedSeconds"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     int32_t a0 = (int32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1929,9 +1635,7 @@ static void m184(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m185(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_UpdateCurrentEntryText"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1940,9 +1644,7 @@ static void m185(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m186(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_UpdateLooped"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1951,9 +1653,7 @@ static void m186(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m187(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_UpdatePlaybackStatus"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     int32_t a0 = (int32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1962,9 +1662,7 @@ static void m187(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m188(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_UpdateShuffled"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1973,9 +1671,7 @@ static void m188(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m189(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, float);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusicRemote_UpdateVolume"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     float a0 = RF(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -1984,9 +1680,7 @@ static void m189(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m190(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusic_BIsEnabled"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -1994,9 +1688,7 @@ static void m190(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m191(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusic_BIsPlaying"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -2004,9 +1696,7 @@ static void m191(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m192(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusic_GetPlaybackStatus"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -2014,9 +1704,7 @@ static void m192(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m193(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef float (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusic_GetVolume"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     float r = ((F)fn)(self);
     rt_return_st0(c, r);
 }
@@ -2024,45 +1712,35 @@ static void m193(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m194(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusic_Pause"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     ((F)fn)(self);
 }
 /* STEAMMUSIC_INTERFACE_VERSION001::Play */
 static void m195(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusic_Play"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     ((F)fn)(self);
 }
 /* STEAMMUSIC_INTERFACE_VERSION001::PlayNext */
 static void m196(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusic_PlayNext"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     ((F)fn)(self);
 }
 /* STEAMMUSIC_INTERFACE_VERSION001::PlayPrevious */
 static void m197(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusic_PlayPrevious"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     ((F)fn)(self);
 }
 /* STEAMMUSIC_INTERFACE_VERSION001::SetVolume */
 static void m198(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, float);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMusic_SetVolume"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     float a0 = RF(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -2070,9 +1748,7 @@ static void m198(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m199(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamParentalSettings_BIsAppBlocked"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -2081,9 +1757,7 @@ static void m199(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m200(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamParentalSettings_BIsAppInBlockList"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -2092,9 +1766,7 @@ static void m200(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m201(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamParentalSettings_BIsFeatureBlocked"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     int32_t a0 = (int32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -2103,9 +1775,7 @@ static void m201(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m202(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamParentalSettings_BIsFeatureInBlockList"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     int32_t a0 = (int32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -2114,9 +1784,7 @@ static void m202(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m203(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamParentalSettings_BIsParentalLockEnabled"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -2124,9 +1792,7 @@ static void m203(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m204(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamParentalSettings_BIsParentalLockLocked"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -2692,9 +2358,7 @@ static void m267(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m268(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_BeginFileWriteBatch"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 57u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -2702,9 +2366,7 @@ static void m268(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m269(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_CommitPublishedFileUpdate"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 38u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -2713,9 +2375,7 @@ static void m269(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m270(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_CreatePublishedFileUpdateRequest"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -2724,9 +2384,7 @@ static void m270(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m271(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_DeletePublishedFile"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 40u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -2735,9 +2393,7 @@ static void m271(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m272(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_EndFileWriteBatch"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 58u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -2745,9 +2401,7 @@ static void m272(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m273(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, int32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_EnumeratePublishedFilesByUserAction"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 52u);
     int32_t a0 = (int32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -2757,9 +2411,7 @@ static void m273(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m275(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_EnumerateUserPublishedFiles"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 41u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -2768,9 +2420,7 @@ static void m275(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m277(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_EnumerateUserSubscribedFiles"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 43u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -2779,9 +2429,7 @@ static void m277(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m278(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileDelete"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -2790,9 +2438,7 @@ static void m278(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m279(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileExists"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -2801,9 +2447,7 @@ static void m279(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m280(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileForget"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -2812,9 +2456,7 @@ static void m280(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m281(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FilePersisted"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -2823,9 +2465,7 @@ static void m281(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m282(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, const char *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileRead"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_out_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -2836,9 +2476,7 @@ static void m282(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m283(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileReadAsync"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint32_t a1 = (uint32_t)R32(args + 4u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -2849,9 +2487,7 @@ static void m283(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m284(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileReadAsyncComplete"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 8u), (int64_t)(int32_t)R32(args + 12u), 1u);
     uint32_t a2 = (uint32_t)R32(args + 12u);
@@ -2862,9 +2498,7 @@ static void m284(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m285(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileShare"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -2873,9 +2507,7 @@ static void m285(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m286(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileWrite"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_in_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -2886,9 +2518,7 @@ static void m286(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m287(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileWriteAsync"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_in_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -2899,9 +2529,7 @@ static void m287(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m288(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileWriteStreamCancel"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -2910,9 +2538,7 @@ static void m288(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m289(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileWriteStreamClose"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -2921,9 +2547,7 @@ static void m289(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m290(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileWriteStreamOpen"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -2932,9 +2556,7 @@ static void m290(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m291(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_FileWriteStreamWriteChunk"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_in_buffer(c, R32(args + 8u), (int64_t)(int32_t)R32(args + 12u), 1u);
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -2945,9 +2567,7 @@ static void m291(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m292(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetCachedUGCCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -2955,9 +2575,7 @@ static void m292(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m293(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetCachedUGCHandle"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     int32_t a0 = (int32_t)R32(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -2966,9 +2584,7 @@ static void m293(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m294(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetFileCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -2976,9 +2592,7 @@ static void m294(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m295(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetFileNameAndSize"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     int32_t a0 = (int32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     const char * r = ((F)fn)(self, a0, a1);
@@ -2988,9 +2602,7 @@ static void m295(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m296(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetFileSize"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -2999,9 +2611,7 @@ static void m296(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m297(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetFileTimestamp"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     int64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -3010,9 +2620,7 @@ static void m297(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m298(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int32_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetLocalFileChange"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 56u);
     int32_t a0 = (int32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -3023,9 +2631,7 @@ static void m298(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m299(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetLocalFileChangeCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 55u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -3033,9 +2639,7 @@ static void m299(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m300(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetPublishedFileDetails"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 39u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -3045,9 +2649,7 @@ static void m300(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m301(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetPublishedItemVoteDetails"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 46u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -3056,9 +2658,7 @@ static void m301(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m302(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetQuota"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     void *a0 = steam_out(c, R32(args + 0u), 8u);
     void *a1 = steam_out(c, R32(args + 4u), 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -3068,9 +2668,7 @@ static void m302(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m303(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetSyncPlatforms"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -3079,9 +2677,7 @@ static void m303(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m304(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, const char **, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetUGCDetails"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out(c, R32(args + 8u), 4u);
     void *a2_slot = steam_out(c, R32(args + 12u), 4u); const char *a2_text = NULL;
@@ -3096,9 +2692,7 @@ static void m304(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m305(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetUGCDownloadProgress"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out(c, R32(args + 8u), 4u);
     void *a2 = steam_out(c, R32(args + 12u), 4u);
@@ -3109,9 +2703,7 @@ static void m305(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m306(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_GetUserPublishedItemVoteDetails"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 48u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -3120,9 +2712,7 @@ static void m306(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m307(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_IsCloudEnabledForAccount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -3130,9 +2720,7 @@ static void m307(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m308(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_IsCloudEnabledForApp"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -3140,9 +2728,7 @@ static void m308(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m309(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_SetCloudEnabledForApp"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     bool a0 = (R8(args + 0u) != 0);
     ((F)fn)(self, a0);
 }
@@ -3150,9 +2736,7 @@ static void m309(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m310(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_SetSyncPlatforms"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     int32_t a1 = (int32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -3162,9 +2746,7 @@ static void m310(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m311(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_SetUserPublishedFileAction"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 51u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -3174,9 +2756,7 @@ static void m311(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m312(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_SubscribePublishedFile"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 42u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -3185,9 +2765,7 @@ static void m312(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m313(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_UGCDownload"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -3197,9 +2775,7 @@ static void m313(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m314(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, const char *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_UGCDownloadToLocation"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 54u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     uint32_t a2 = (uint32_t)R32(args + 12u);
@@ -3210,9 +2786,7 @@ static void m314(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m315(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, void *, int32_t, uint32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_UGCRead"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 8u), (int64_t)(int32_t)R32(args + 12u), 1u);
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -3225,9 +2799,7 @@ static void m315(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m316(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_UnsubscribePublishedFile"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 44u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -3236,9 +2808,7 @@ static void m316(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m317(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_UpdatePublishedFileDescription"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 35u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -3248,9 +2818,7 @@ static void m317(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m318(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_UpdatePublishedFileFile"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 32u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -3260,9 +2828,7 @@ static void m318(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m319(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_UpdatePublishedFilePreviewFile"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 33u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -3272,9 +2838,7 @@ static void m319(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m320(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 45u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -3284,9 +2848,7 @@ static void m320(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m322(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_UpdatePublishedFileTitle"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 34u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -3296,9 +2858,7 @@ static void m322(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m323(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_UpdatePublishedFileVisibility"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 36u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -3308,9 +2868,7 @@ static void m323(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m324(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamRemoteStorage_UpdateUserPublishedItemVote"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 47u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -3320,9 +2878,7 @@ static void m324(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m325(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, const char *, const char *, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamScreenshots_AddScreenshotToLibrary"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     const char *a1 = steam_in_string(c, R32(args + 4u));
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -3334,9 +2890,7 @@ static void m325(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m326(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, int32_t, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamScreenshots_AddVRScreenshotToLibrary"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     int32_t a0 = (int32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -3347,9 +2901,7 @@ static void m326(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m327(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamScreenshots_HookScreenshots"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     bool a0 = (R8(args + 0u) != 0);
     ((F)fn)(self, a0);
 }
@@ -3357,9 +2909,7 @@ static void m327(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m328(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamScreenshots_IsScreenshotsHooked"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -3367,9 +2917,7 @@ static void m328(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m329(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamScreenshots_SetLocation"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     bool r = ((F)fn)(self, a0, a1);
@@ -3379,9 +2927,7 @@ static void m329(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m330(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamScreenshots_TagPublishedFile"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -3391,9 +2937,7 @@ static void m330(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m331(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamScreenshots_TagUser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -3403,18 +2947,14 @@ static void m331(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m332(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamScreenshots_TriggerScreenshot"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     ((F)fn)(self);
 }
 /* STEAMSCREENSHOTS_INTERFACE_VERSION003::WriteScreenshot */
 static void m333(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, void *, uint32_t, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamScreenshots_WriteScreenshot"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     void *a0 = steam_in_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -4355,9 +3895,7 @@ static void m425(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m426(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_AddAppDependency"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 80u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -4367,9 +3905,7 @@ static void m426(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m427(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_AddDependency"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 78u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -4379,9 +3915,7 @@ static void m427(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m428(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_AddExcludedTag"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -4391,9 +3925,7 @@ static void m428(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m429(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_AddItemKeyValueTag"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 53u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     const char *a2 = steam_in_string(c, R32(args + 12u));
@@ -4404,9 +3936,7 @@ static void m429(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m430(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_AddItemPreviewFile"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 54u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -4417,9 +3947,7 @@ static void m430(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m431(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_AddItemPreviewVideo"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 55u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -4429,9 +3957,7 @@ static void m431(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m432(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint32_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_AddItemToFavorites"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 63u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 4u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -4441,9 +3967,7 @@ static void m432(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m433(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_AddRequiredKeyValueTag"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 38u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     const char *a2 = steam_in_string(c, R32(args + 12u));
@@ -4454,9 +3978,7 @@ static void m433(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m434(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_AddRequiredTag"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -4466,9 +3988,7 @@ static void m434(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m436(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_BInitWorkshopForGameServer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 73u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     bool r = ((F)fn)(self, a0, a1);
@@ -4478,9 +3998,7 @@ static void m436(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m437(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_CreateItem"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 40u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -4490,9 +4008,7 @@ static void m437(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m438(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, int32_t, int32_t, uint32_t, uint32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_CreateQueryAllUGCRequestCursor"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -4505,9 +4021,7 @@ static void m438(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m439(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, int32_t, int32_t, uint32_t, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_CreateQueryAllUGCRequestPage"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -4520,9 +4034,7 @@ static void m439(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m440(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_CreateQueryUGCDetailsRequest"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     void *a0 = steam_in_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 8u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -4532,9 +4044,7 @@ static void m440(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m441(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint32_t, int32_t, int32_t, int32_t, uint32_t, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_CreateQueryUserUGCRequest"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -4549,9 +4059,7 @@ static void m441(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m442(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_DeleteItem"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 83u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -4560,9 +4068,7 @@ static void m442(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m443(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_DownloadItem"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 72u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -4572,9 +4078,7 @@ static void m443(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m444(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetAppDependencies"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 82u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -4583,9 +4087,7 @@ static void m444(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m445(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetItemDownloadInfo"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 71u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out(c, R32(args + 8u), 8u);
     void *a2 = steam_out(c, R32(args + 12u), 8u);
@@ -4596,9 +4098,7 @@ static void m445(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m446(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, void *, uint32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetItemInstallInfo"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 70u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out(c, R32(args + 8u), 8u);
     void *a2 = steam_out_buffer(c, R32(args + 12u), (int64_t)(int32_t)R32(args + 16u), 1u);
@@ -4611,9 +4111,7 @@ static void m446(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m447(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetItemState"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 69u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -4622,9 +4120,7 @@ static void m447(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m448(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetItemUpdateProgress"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 60u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out(c, R32(args + 8u), 8u);
     void *a2 = steam_out(c, R32(args + 12u), 8u);
@@ -4635,9 +4131,7 @@ static void m448(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m449(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetNumSubscribedItems"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 67u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -4645,9 +4139,7 @@ static void m449(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m450(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, const char *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetQueryFirstUGCKeyValueTag"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     const char *a2 = steam_in_string(c, R32(args + 12u));
@@ -4660,9 +4152,7 @@ static void m450(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m451(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetQueryUGCChildren"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     void *a2 = steam_out_buffer(c, R32(args + 12u), (int64_t)(int32_t)R32(args + 16u), 8u);
@@ -4674,9 +4164,7 @@ static void m451(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m452(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, uint32_t, void *, uint32_t, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetQueryUGCKeyValueTag"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint32_t a2 = (uint32_t)R32(args + 12u);
@@ -4691,9 +4179,7 @@ static void m452(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m453(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetQueryUGCMetadata"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     void *a2 = steam_out_buffer(c, R32(args + 12u), (int64_t)(int32_t)R32(args + 16u), 1u);
@@ -4705,9 +4191,7 @@ static void m453(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m454(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetQueryUGCNumAdditionalPreviews"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint32_t r = ((F)fn)(self, a0, a1);
@@ -4717,9 +4201,7 @@ static void m454(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m455(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetQueryUGCNumKeyValueTags"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint32_t r = ((F)fn)(self, a0, a1);
@@ -4729,9 +4211,7 @@ static void m455(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m456(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetQueryUGCNumTags"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint32_t r = ((F)fn)(self, a0, a1);
@@ -4741,9 +4221,7 @@ static void m456(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m457(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetQueryUGCPreviewURL"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     void *a2 = steam_out_buffer(c, R32(args + 12u), (int64_t)(int32_t)R32(args + 16u), 1u);
@@ -4755,9 +4233,7 @@ static void m457(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m458(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetQueryUGCResult"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     void *a2 = steam_out(c, R32(args + 12u), 9764u);
@@ -4768,9 +4244,7 @@ static void m458(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m459(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, int32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetQueryUGCStatistic"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -4782,9 +4256,7 @@ static void m459(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m460(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, uint32_t, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetQueryUGCTag"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint32_t a2 = (uint32_t)R32(args + 12u);
@@ -4797,9 +4269,7 @@ static void m460(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m461(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, uint32_t, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetQueryUGCTagDisplayName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint32_t a2 = (uint32_t)R32(args + 12u);
@@ -4812,9 +4282,7 @@ static void m461(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m462(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetSubscribedItems"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 68u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 8u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     uint32_t r = ((F)fn)(self, a0, a1);
@@ -4824,9 +4292,7 @@ static void m462(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m463(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetUserItemVote"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 62u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -4835,9 +4301,7 @@ static void m463(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m464(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_GetWorkshopEULAStatus"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 85u);
     uint64_t r = ((F)fn)(self);
     steam_ret64(c, (uint64_t)r);
 }
@@ -4845,9 +4309,7 @@ static void m464(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m465(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_ReleaseQueryUGCRequest"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -4856,9 +4318,7 @@ static void m465(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m466(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_RemoveAllItemKeyValueTags"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 51u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -4867,9 +4327,7 @@ static void m466(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m467(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_RemoveAppDependency"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 81u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -4879,9 +4337,7 @@ static void m467(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m468(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_RemoveDependency"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 79u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -4891,9 +4347,7 @@ static void m468(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m469(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint32_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_RemoveItemFromFavorites"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 64u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 4u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -4903,9 +4357,7 @@ static void m469(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m470(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_RemoveItemKeyValueTags"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 52u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -4915,9 +4367,7 @@ static void m470(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m471(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_RemoveItemPreview"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 58u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -4927,9 +4377,7 @@ static void m471(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m472(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_RequestUGCDetails"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 39u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -4939,9 +4387,7 @@ static void m472(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m473(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SendQueryUGCRequest"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -4950,9 +4396,7 @@ static void m473(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m474(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetAllowCachedResponse"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -4962,9 +4406,7 @@ static void m474(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m475(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetAllowLegacyUpload"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 50u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -4974,9 +4416,7 @@ static void m475(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m476(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetCloudFileNameFilter"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 32u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -4986,9 +4426,7 @@ static void m476(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m477(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetItemContent"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 48u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -4998,9 +4436,7 @@ static void m477(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m478(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetItemDescription"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 43u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -5010,9 +4446,7 @@ static void m478(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m479(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetItemMetadata"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 45u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -5022,9 +4456,7 @@ static void m479(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m480(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetItemPreview"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 49u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -5034,9 +4466,7 @@ static void m480(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m482(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetItemTitle"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 42u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -5046,9 +4476,7 @@ static void m482(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m483(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetItemUpdateLanguage"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 44u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -5058,9 +4486,7 @@ static void m483(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m484(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetItemVisibility"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 46u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -5070,9 +4496,7 @@ static void m484(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m485(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetLanguage"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -5082,9 +4506,7 @@ static void m485(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m486(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetMatchAnyTag"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 33u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -5094,9 +4516,7 @@ static void m486(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m487(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetRankedByTrendDays"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 35u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -5106,9 +4526,7 @@ static void m487(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m488(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetReturnAdditionalPreviews"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -5118,9 +4536,7 @@ static void m488(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m489(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetReturnChildren"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -5130,9 +4546,7 @@ static void m489(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m490(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetReturnKeyValueTags"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -5142,9 +4556,7 @@ static void m490(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m491(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetReturnLongDescription"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -5154,9 +4566,7 @@ static void m491(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m492(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetReturnMetadata"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -5166,9 +4576,7 @@ static void m492(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m493(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetReturnOnlyIDs"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -5178,9 +4586,7 @@ static void m493(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m494(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetReturnPlaytimeStats"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -5190,9 +4596,7 @@ static void m494(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m495(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetReturnTotalOnly"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -5202,9 +4606,7 @@ static void m495(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m496(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetSearchText"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 34u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -5214,9 +4616,7 @@ static void m496(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m497(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetTimeCreatedDateRange"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 36u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint32_t a2 = (uint32_t)R32(args + 12u);
@@ -5227,9 +4627,7 @@ static void m497(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m498(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetTimeUpdatedDateRange"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 37u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint32_t a2 = (uint32_t)R32(args + 12u);
@@ -5240,9 +4638,7 @@ static void m498(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m499(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SetUserItemVote"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 61u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -5252,9 +4648,7 @@ static void m499(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m500(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_ShowWorkshopEULA"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 84u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -5262,9 +4656,7 @@ static void m500(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m501(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint32_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_StartItemUpdate"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 41u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 4u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -5274,9 +4666,7 @@ static void m501(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m502(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_StartPlaytimeTracking"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 75u);
     void *a0 = steam_in_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 8u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -5286,9 +4676,7 @@ static void m502(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m503(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_StopPlaytimeTracking"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 76u);
     void *a0 = steam_in_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 8u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -5298,9 +4686,7 @@ static void m503(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m504(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_StopPlaytimeTrackingForAllItems"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 77u);
     uint64_t r = ((F)fn)(self);
     steam_ret64(c, (uint64_t)r);
 }
@@ -5308,9 +4694,7 @@ static void m504(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m505(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SubmitItemUpdate"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 59u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -5320,9 +4704,7 @@ static void m505(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m506(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SubscribeItem"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 65u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -5331,9 +4713,7 @@ static void m506(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m507(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_SuspendDownloads"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 74u);
     bool a0 = (R8(args + 0u) != 0);
     ((F)fn)(self, a0);
 }
@@ -5341,9 +4721,7 @@ static void m507(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m508(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_UnsubscribeItem"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 66u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -5352,9 +4730,7 @@ static void m508(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m509(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_UpdateItemPreviewFile"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 56u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     const char *a2 = steam_in_string(c, R32(args + 12u));
@@ -5365,9 +4741,7 @@ static void m509(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m510(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUGC_UpdateItemPreviewVideo"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 57u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     const char *a2 = steam_in_string(c, R32(args + 12u));
@@ -6716,9 +6090,7 @@ static void m646(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m647(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_AttachLeaderboardUGC"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 32u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -6728,9 +6100,7 @@ static void m647(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m648(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_ClearAchievement"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -6739,9 +6109,7 @@ static void m648(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m649(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, int32_t, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_DownloadLeaderboardEntries"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -6753,9 +6121,7 @@ static void m649(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m650(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_DownloadLeaderboardEntriesForUsers"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_in_buffer(c, R32(args + 8u), (int64_t)(int32_t)R32(args + 12u), 8u);
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -6766,9 +6132,7 @@ static void m650(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m651(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_FindLeaderboard"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -6777,9 +6141,7 @@ static void m651(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m652(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_FindOrCreateLeaderboard"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -6790,9 +6152,7 @@ static void m652(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m653(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetAchievement"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_out(c, R32(args + 4u), 1u);
     bool r = ((F)fn)(self, a0, a1);
@@ -6802,9 +6162,7 @@ static void m653(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m654(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetAchievementAchievedPercent"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 37u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -6814,9 +6172,7 @@ static void m654(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m655(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetAchievementAndUnlockTime"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_out(c, R32(args + 4u), 1u);
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -6827,9 +6183,7 @@ static void m655(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m656(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetAchievementDisplayAttribute"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     const char *a1 = steam_in_string(c, R32(args + 4u));
     const char * r = ((F)fn)(self, a0, a1);
@@ -6839,9 +6193,7 @@ static void m656(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m657(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetAchievementIcon"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -6850,9 +6202,7 @@ static void m657(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m658(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetAchievementName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -6861,9 +6211,7 @@ static void m658(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m659(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetAchievementProgressLimitsFloat"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 44u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -6874,9 +6222,7 @@ static void m659(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m660(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetAchievementProgressLimitsInt32"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 43u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -6887,9 +6233,7 @@ static void m660(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m661(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, int32_t, void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetDownloadedLeaderboardEntry"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     void *a2 = steam_out(c, R32(args + 12u), 28u);
@@ -6902,9 +6246,7 @@ static void m661(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m662(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetGlobalStatDouble"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 40u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_out(c, R32(args + 4u), 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -6914,9 +6256,7 @@ static void m662(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m663(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, const char *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetGlobalStatHistoryDouble"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 42u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_out_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 8u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -6927,9 +6267,7 @@ static void m663(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m664(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, const char *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetGlobalStatHistoryInt64"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 41u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_out_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 8u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -6940,9 +6278,7 @@ static void m664(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m665(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetGlobalStatInt64"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 39u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_out(c, R32(args + 4u), 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -6952,9 +6288,7 @@ static void m665(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m666(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetLeaderboardDisplayType"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -6963,9 +6297,7 @@ static void m666(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m667(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetLeaderboardEntryCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -6974,9 +6306,7 @@ static void m667(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m668(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetLeaderboardName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -6985,9 +6315,7 @@ static void m668(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m669(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetLeaderboardSortMethod"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -6996,9 +6324,7 @@ static void m669(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m672(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetNumAchievements"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -7006,9 +6332,7 @@ static void m672(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m673(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetNumberOfCurrentPlayers"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 33u);
     uint64_t r = ((F)fn)(self);
     steam_ret64(c, (uint64_t)r);
 }
@@ -7016,9 +6340,7 @@ static void m673(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m674(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetStatFloat"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -7028,9 +6350,7 @@ static void m674(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m675(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetStatInt32"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -7040,9 +6360,7 @@ static void m675(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m676(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetUserAchievement"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     void *a2 = steam_out(c, R32(args + 12u), 1u);
@@ -7053,9 +6371,7 @@ static void m676(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m677(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetUserAchievementAndUnlockTime"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     void *a2 = steam_out(c, R32(args + 12u), 1u);
@@ -7067,9 +6383,7 @@ static void m677(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m678(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetUserStatFloat"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     void *a2 = steam_out(c, R32(args + 12u), 4u);
@@ -7080,9 +6394,7 @@ static void m678(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m679(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_GetUserStatInt32"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     void *a2 = steam_out(c, R32(args + 12u), 4u);
@@ -7093,9 +6405,7 @@ static void m679(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m680(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_IndicateAchievementProgress"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint32_t a1 = (uint32_t)R32(args + 4u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -7106,9 +6416,7 @@ static void m680(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m681(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_RequestCurrentStats"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -7116,9 +6424,7 @@ static void m681(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m682(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_RequestGlobalAchievementPercentages"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 34u);
     uint64_t r = ((F)fn)(self);
     steam_ret64(c, (uint64_t)r);
 }
@@ -7126,9 +6432,7 @@ static void m682(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m683(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_RequestGlobalStats"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 38u);
     int32_t a0 = (int32_t)R32(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -7137,9 +6441,7 @@ static void m683(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m684(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_RequestUserStats"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -7148,9 +6450,7 @@ static void m684(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m685(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_ResetAllStats"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -7159,9 +6459,7 @@ static void m685(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m686(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_SetAchievement"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -7170,9 +6468,7 @@ static void m686(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m687(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, float);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_SetStatFloat"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     float a1 = RF(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -7182,9 +6478,7 @@ static void m687(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m688(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_SetStatInt32"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     int32_t a1 = (int32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -7194,9 +6488,7 @@ static void m688(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m689(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_StoreStats"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -7204,9 +6496,7 @@ static void m689(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m690(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, float, double);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_UpdateAvgRateStat"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     float a1 = RF(args + 4u);
     double a2 = RD(args + 8u);
@@ -7217,9 +6507,7 @@ static void m690(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m691(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, int32_t, int32_t, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUserStats_UploadLeaderboardScore"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -7232,9 +6520,7 @@ static void m691(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m692(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamVideo_GetOPFSettings"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -7242,9 +6528,7 @@ static void m692(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m694(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamVideo_GetVideoURL"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -7252,9 +6536,7 @@ static void m694(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m695(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamVideo_IsBroadcasting"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -7597,13 +6879,16 @@ static void m730(CPU *c, void *self, uint32_t args, uint32_t sret) {
     int32_t a1 = (int32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
 }
+/* SteamClient017::SetWarningMessageHook */
+static void m732(CPU *c, void *self, uint32_t args, uint32_t sret) {
+    (void)args; (void)sret;
+    steam_manual_client_warning_hook(c, self, args, 21u);
+}
 /* SteamClient020::BReleaseSteamPipe */
 static void m733(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_BReleaseSteamPipe"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     int32_t a0 = (int32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -7612,9 +6897,7 @@ static void m733(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m734(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_BShutdownIfAllPipesClosed"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -7622,9 +6905,7 @@ static void m734(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m735(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_ConnectToGlobalUser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -7633,9 +6914,7 @@ static void m735(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m736(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_CreateLocalUser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -7645,9 +6924,7 @@ static void m736(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m737(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_CreateSteamPipe"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -7655,9 +6932,7 @@ static void m737(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m738(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetIPCCallCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -7665,9 +6940,7 @@ static void m738(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m739(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamAppList"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7678,9 +6951,7 @@ static void m739(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m740(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamApps"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7691,9 +6962,7 @@ static void m740(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m741(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamController"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7704,9 +6973,7 @@ static void m741(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m742(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamFriends"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7717,9 +6984,7 @@ static void m742(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m743(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamGameSearch"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7730,9 +6995,7 @@ static void m743(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m744(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamGameServer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7743,9 +7006,7 @@ static void m744(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m745(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamGameServerStats"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7756,9 +7017,7 @@ static void m745(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m746(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamGenericInterface"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7769,9 +7028,7 @@ static void m746(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m747(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamHTMLSurface"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7782,9 +7039,7 @@ static void m747(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m748(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamHTTP"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7795,9 +7050,7 @@ static void m748(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m749(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamInput"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 38u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7808,9 +7061,7 @@ static void m749(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m750(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamInventory"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 35u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7821,9 +7072,7 @@ static void m750(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m751(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamMatchmaking"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7834,9 +7083,7 @@ static void m751(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m752(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamMatchmakingServers"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7847,9 +7094,7 @@ static void m752(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m753(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamMusic"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7860,9 +7105,7 @@ static void m753(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m754(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamMusicRemote"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7873,9 +7116,7 @@ static void m754(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m755(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamNetworking"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7886,9 +7127,7 @@ static void m755(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m756(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamParentalSettings"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 37u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7899,9 +7138,7 @@ static void m756(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m757(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamParties"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 39u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7912,9 +7149,7 @@ static void m757(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m758(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamRemotePlay"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 40u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7925,9 +7160,7 @@ static void m758(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m759(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamRemoteStorage"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7938,9 +7171,7 @@ static void m759(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m760(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamScreenshots"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7951,9 +7182,7 @@ static void m760(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m761(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamUGC"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7964,9 +7193,7 @@ static void m761(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m762(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamUser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7977,9 +7204,7 @@ static void m762(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m763(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamUserStats"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -7990,9 +7215,7 @@ static void m763(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m764(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamUtils"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     int32_t a0 = (int32_t)R32(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 4u));
     void * r = ((F)fn)(self, a0, a1);
@@ -8002,9 +7225,7 @@ static void m764(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m765(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void * (*F)(void *, int32_t, int32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_GetISteamVideo"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 36u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -8015,12 +7236,15 @@ static void m765(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m766(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamClient_ReleaseUser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
+}
+/* SteamClient020::SetWarningMessageHook */
+static void m768(CPU *c, void *self, uint32_t args, uint32_t sret) {
+    (void)args; (void)sret;
+    steam_manual_client_warning_hook(c, self, args, 22u);
 }
 /* SteamClient021::BReleaseSteamPipe */
 static void m769(CPU *c, void *self, uint32_t args, uint32_t sret) {
@@ -8368,6 +7592,11 @@ static void m801(CPU *c, void *self, uint32_t args, uint32_t sret) {
     int32_t a1 = (int32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
 }
+/* SteamClient021::SetWarningMessageHook */
+static void m803(CPU *c, void *self, uint32_t args, uint32_t sret) {
+    (void)args; (void)sret;
+    steam_manual_client_warning_hook(c, self, args, 22u);
+}
 /* SteamController005::ActivateActionSet */
 static void m804(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
@@ -8572,9 +7801,7 @@ static void m829(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m830(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_ActivateActionSet"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     ((F)fn)(self, a0, a1);
@@ -8583,9 +7810,7 @@ static void m830(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m831(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_ActivateActionSetLayer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     ((F)fn)(self, a0, a1);
@@ -8594,9 +7819,7 @@ static void m831(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m832(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_DeactivateActionSetLayer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     ((F)fn)(self, a0, a1);
@@ -8605,9 +7828,7 @@ static void m832(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m833(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_DeactivateAllActionSetLayers"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -8615,9 +7836,7 @@ static void m833(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m834(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetActionOriginFromXboxOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -8627,9 +7846,7 @@ static void m834(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m835(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetActionSetHandle"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -8638,9 +7855,7 @@ static void m835(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m836(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetActiveActionSetLayers"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 8u), 16, 8u);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -8650,9 +7865,7 @@ static void m836(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m837(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetAnalogActionHandle"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -8661,9 +7874,7 @@ static void m837(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m838(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, uint64_t, uint64_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetAnalogActionOrigins"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     uint64_t a2 = (uint64_t)R64(args + 16u);
@@ -8675,9 +7886,7 @@ static void m838(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m839(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetConnectedControllers"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), 16, 8u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -8686,9 +7895,7 @@ static void m839(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m840(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetControllerBindingRevision"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 33u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out(c, R32(args + 8u), 4u);
     void *a2 = steam_out(c, R32(args + 12u), 4u);
@@ -8699,9 +7906,7 @@ static void m840(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m841(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetControllerForGamepadIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     int32_t a0 = (int32_t)R32(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -8710,9 +7915,7 @@ static void m841(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m842(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetCurrentActionSet"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -8721,9 +7924,7 @@ static void m842(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m843(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetDigitalActionHandle"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -8732,9 +7933,7 @@ static void m843(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m844(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, uint64_t, uint64_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetDigitalActionOrigins"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     uint64_t a2 = (uint64_t)R64(args + 16u);
@@ -8746,9 +7945,7 @@ static void m844(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m845(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetGamepadIndexForController"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -8757,9 +7954,7 @@ static void m845(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m846(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetGlyphForActionOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     int32_t a0 = (int32_t)R32(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -8768,9 +7963,7 @@ static void m846(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m847(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetGlyphForXboxOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     int32_t a0 = (int32_t)R32(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -8779,9 +7972,7 @@ static void m847(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m848(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetInputTypeForHandle"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -8790,9 +7981,7 @@ static void m848(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m849(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetStringForActionOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     int32_t a0 = (int32_t)R32(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -8801,9 +7990,7 @@ static void m849(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m850(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_GetStringForXboxOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     int32_t a0 = (int32_t)R32(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -8812,9 +7999,7 @@ static void m850(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m851(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_Init"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -8822,18 +8007,14 @@ static void m851(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m852(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_RunFrame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     ((F)fn)(self);
 }
 /* SteamController008::SetLEDColor */
 static void m853(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint8_t, uint8_t, uint8_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_SetLEDColor"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint8_t a1 = (uint8_t)R32(args + 8u);
     uint8_t a2 = (uint8_t)R32(args + 12u);
@@ -8845,9 +8026,7 @@ static void m853(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m854(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_ShowBindingPanel"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -8856,9 +8035,7 @@ static void m854(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m855(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_Shutdown"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -8866,9 +8043,7 @@ static void m855(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m856(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_StopAnalogActionMomentum"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     ((F)fn)(self, a0, a1);
@@ -8877,9 +8052,7 @@ static void m856(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m857(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_TranslateActionOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 32u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -8889,9 +8062,7 @@ static void m857(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m858(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, int32_t, uint16_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_TriggerHapticPulse"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     uint16_t a2 = (uint16_t)R32(args + 12u);
@@ -8901,9 +8072,7 @@ static void m858(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m859(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, int32_t, uint16_t, uint16_t, uint16_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_TriggerRepeatedHapticPulse"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     uint16_t a2 = (uint16_t)R32(args + 12u);
@@ -8916,9 +8085,7 @@ static void m859(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m860(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint16_t, uint16_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamController_TriggerVibration"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint16_t a1 = (uint16_t)R32(args + 8u);
     uint16_t a2 = (uint16_t)R32(args + 12u);
@@ -9575,9 +8742,7 @@ static void m930(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m931(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_ActivateGameOverlay"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     ((F)fn)(self, a0);
 }
@@ -9585,9 +8750,7 @@ static void m931(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m932(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_ActivateGameOverlayInviteDialog"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 33u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -9595,9 +8758,7 @@ static void m932(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m933(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_ActivateGameOverlayInviteDialogConnectString"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 75u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     ((F)fn)(self, a0);
 }
@@ -9605,9 +8766,7 @@ static void m933(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m934(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_ActivateGameOverlayRemotePlayTogetherInviteDialog"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 73u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -9615,9 +8774,7 @@ static void m934(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m935(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_ActivateGameOverlayToStore"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -9626,9 +8783,7 @@ static void m935(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m936(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_ActivateGameOverlayToUser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t a1 = (uint64_t)R64(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -9637,9 +8792,7 @@ static void m936(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m937(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_ActivateGameOverlayToWebPage"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     int32_t a1 = (int32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -9648,18 +8801,14 @@ static void m937(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m938(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_ClearRichPresence"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 44u);
     ((F)fn)(self);
 }
 /* SteamFriends017::CloseClanChatWindowInSteam */
 static void m939(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_CloseClanChatWindowInSteam"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 63u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -9668,9 +8817,7 @@ static void m939(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m940(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_DownloadClanActivityCounts"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     void *a0 = steam_in_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 8u);
     int32_t a1 = (int32_t)R32(args + 4u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -9680,9 +8827,7 @@ static void m940(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m941(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_EnumerateFollowingList"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 69u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -9691,9 +8836,7 @@ static void m941(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m942(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetChatMemberByIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 57u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -9703,9 +8846,7 @@ static void m942(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m943(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetClanActivityCounts"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out(c, R32(args + 8u), 4u);
     void *a2 = steam_out(c, R32(args + 12u), 4u);
@@ -9717,9 +8858,7 @@ static void m943(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m944(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetClanByIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     int32_t a0 = (int32_t)R32(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret_sret(c, sret, r);
@@ -9728,9 +8867,7 @@ static void m944(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m945(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetClanChatMemberCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 56u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -9739,9 +8876,7 @@ static void m945(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m946(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, int32_t, void *, int32_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetClanChatMessage"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 59u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     void *a2 = steam_out_buffer(c, R32(args + 12u), (int64_t)(int32_t)R32(args + 16u), 1u);
@@ -9755,9 +8890,7 @@ static void m946(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m947(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetClanCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -9765,9 +8898,7 @@ static void m947(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m948(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetClanName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -9776,9 +8907,7 @@ static void m948(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m949(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetClanOfficerByIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 41u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -9788,9 +8917,7 @@ static void m949(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m950(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetClanOfficerCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 40u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -9799,9 +8926,7 @@ static void m950(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m951(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetClanOwner"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 39u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret_sret(c, sret, r);
@@ -9810,9 +8935,7 @@ static void m951(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m952(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetClanTag"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -9821,9 +8944,7 @@ static void m952(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m953(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetCoplayFriend"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 51u);
     int32_t a0 = (int32_t)R32(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret_sret(c, sret, r);
@@ -9832,9 +8953,7 @@ static void m953(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m954(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetCoplayFriendCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 50u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -9842,9 +8961,7 @@ static void m954(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m955(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFollowerCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 67u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -9853,9 +8970,7 @@ static void m955(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m956(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendByIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -9865,9 +8980,7 @@ static void m956(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m957(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendCoplayGame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 53u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -9876,9 +8989,7 @@ static void m957(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m958(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendCoplayTime"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 52u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -9887,9 +8998,7 @@ static void m958(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m959(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -9898,9 +9007,7 @@ static void m959(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m960(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendCountFromSource"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -9909,9 +9016,7 @@ static void m960(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m961(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendFromSourceByIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -9921,9 +9026,7 @@ static void m961(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m962(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendGamePlayed"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out(c, R32(args + 8u), 24u);
     bool r = ((F)fn)(self, a0, a1);
@@ -9933,9 +9036,7 @@ static void m962(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m963(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, int32_t, void *, int32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendMessage"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 66u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     void *a2 = steam_out_buffer(c, R32(args + 12u), (int64_t)(int32_t)R32(args + 16u), 1u);
@@ -9948,9 +9049,7 @@ static void m963(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m964(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendPersonaName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -9959,9 +9058,7 @@ static void m964(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m965(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendPersonaNameHistory"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     const char * r = ((F)fn)(self, a0, a1);
@@ -9971,9 +9068,7 @@ static void m965(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m966(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendPersonaState"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -9982,9 +9077,7 @@ static void m966(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m967(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendRelationship"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -9993,9 +9086,7 @@ static void m967(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m968(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendRichPresence"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 45u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     const char * r = ((F)fn)(self, a0, a1);
@@ -10005,9 +9096,7 @@ static void m968(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m969(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendRichPresenceKeyByIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 47u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     const char * r = ((F)fn)(self, a0, a1);
@@ -10017,9 +9106,7 @@ static void m969(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m970(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendRichPresenceKeyCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 46u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -10028,9 +9115,7 @@ static void m970(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m971(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendSteamLevel"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -10039,9 +9124,7 @@ static void m971(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m972(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendsGroupCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -10049,9 +9132,7 @@ static void m972(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m973(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int16_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendsGroupIDByIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int16_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -10060,9 +9141,7 @@ static void m973(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m974(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, int16_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendsGroupMembersCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     int16_t a0 = (int16_t)R32(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -10071,9 +9150,7 @@ static void m974(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m975(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, int16_t, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendsGroupMembersList"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     int16_t a0 = (int16_t)R32(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 8u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -10083,9 +9160,7 @@ static void m975(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m976(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int16_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetFriendsGroupName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     int16_t a0 = (int16_t)R32(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -10094,9 +9169,7 @@ static void m976(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m977(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetLargeFriendAvatar"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 36u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -10105,9 +9178,7 @@ static void m977(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m978(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetMediumFriendAvatar"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 35u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -10116,9 +9187,7 @@ static void m978(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m979(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetNumChatsWithUnreadPriorityMessages"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 72u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -10126,9 +9195,7 @@ static void m979(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m980(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetPersonaName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     const char * r = ((F)fn)(self);
     c->eax = steam_guest_string(c, r);
 }
@@ -10136,9 +9203,7 @@ static void m980(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m981(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetPersonaState"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -10146,9 +9211,7 @@ static void m981(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m982(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetPlayerNickname"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -10157,9 +9220,7 @@ static void m982(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m983(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetSmallFriendAvatar"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 34u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -10168,9 +9229,7 @@ static void m983(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m984(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_GetUserRestrictions"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 42u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -10178,9 +9237,7 @@ static void m984(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m985(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_HasFriend"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -10190,9 +9247,7 @@ static void m985(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m986(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_InviteUserToGame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 49u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -10202,9 +9257,7 @@ static void m986(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m987(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_IsClanChatAdmin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 60u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -10214,9 +9267,7 @@ static void m987(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m988(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_IsClanChatWindowOpenInSteam"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 61u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -10225,9 +9276,7 @@ static void m988(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m989(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_IsClanOfficialGameGroup"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 71u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -10236,9 +9285,7 @@ static void m989(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m990(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_IsClanPublic"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 70u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -10247,9 +9294,7 @@ static void m990(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m991(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_IsFollowing"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 68u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -10258,9 +9303,7 @@ static void m991(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m992(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_IsUserInSource"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -10270,9 +9313,7 @@ static void m992(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m993(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_JoinClanChatRoom"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 54u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -10281,9 +9322,7 @@ static void m993(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m994(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_LeaveClanChatRoom"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 55u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -10292,9 +9331,7 @@ static void m994(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m995(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_OpenClanChatWindowInSteam"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 62u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -10303,9 +9340,7 @@ static void m995(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m996(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_RegisterProtocolInOverlayBrowser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 74u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -10314,9 +9349,7 @@ static void m996(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m997(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_ReplyToFriendMessage"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 65u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -10326,9 +9359,7 @@ static void m997(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m998(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_RequestClanOfficerList"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 38u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -10337,9 +9368,7 @@ static void m998(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m999(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_RequestFriendRichPresence"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 48u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -10347,9 +9376,7 @@ static void m999(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1000(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_RequestUserInformation"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 37u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -10359,9 +9386,7 @@ static void m1000(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1001(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_SendClanChatMessage"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 58u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -10371,9 +9396,7 @@ static void m1001(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1002(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_SetInGameVoiceSpeaking"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     ((F)fn)(self, a0, a1);
@@ -10382,9 +9405,7 @@ static void m1002(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1003(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_SetListenForFriendsMessages"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 64u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -10393,9 +9414,7 @@ static void m1003(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1004(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_SetPersonaName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -10404,9 +9423,7 @@ static void m1004(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1005(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_SetPlayedWith"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 32u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -10414,9 +9431,7 @@ static void m1005(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1006(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamFriends_SetRichPresence"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 43u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     const char *a1 = steam_in_string(c, R32(args + 4u));
     bool r = ((F)fn)(self, a0, a1);
@@ -10770,9 +9785,7 @@ static void m1050(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1051(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_AssociateWithClan"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 36u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -10781,9 +9794,7 @@ static void m1051(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1052(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_BLoggedOn"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -10791,9 +9802,7 @@ static void m1052(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1053(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_BSecure"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -10801,9 +9810,7 @@ static void m1053(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1054(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_BUpdateUserData"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 41u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     uint32_t a2 = (uint32_t)R32(args + 12u);
@@ -10814,9 +9821,7 @@ static void m1054(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1055(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, void *, int32_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_BeginAuthSession"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     void *a0 = steam_in_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     int32_t a1 = (int32_t)R32(args + 4u);
     uint64_t a2 = (uint64_t)R64(args + 8u);
@@ -10827,9 +9832,7 @@ static void m1055(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1056(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_CancelAuthTicket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -10837,18 +9840,14 @@ static void m1056(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1057(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_ClearAllKeyValues"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     ((F)fn)(self);
 }
 /* SteamGameServer014::ComputeNewPlayerCompatibility */
 static void m1058(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_ComputeNewPlayerCompatibility"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 37u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -10857,9 +9856,7 @@ static void m1058(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1059(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_CreateUnauthenticatedUserConnection"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 39u);
     uint64_t r = ((F)fn)(self);
     steam_ret_sret(c, sret, r);
 }
@@ -10867,9 +9864,7 @@ static void m1059(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1060(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_EndAuthSession"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -10877,9 +9872,7 @@ static void m1060(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1061(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, void *, int32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_GetAuthSessionTicket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     int32_t a1 = (int32_t)R32(args + 4u);
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -10890,18 +9883,14 @@ static void m1061(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1062(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_GetGameplayStats"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     ((F)fn)(self);
 }
 /* SteamGameServer014::GetNextOutgoingPacket */
 static void m1063(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, void *, int32_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_GetNextOutgoingPacket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 35u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     int32_t a1 = (int32_t)R32(args + 4u);
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -10913,9 +9902,7 @@ static void m1063(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1064(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_GetServerReputation"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 32u);
     uint64_t r = ((F)fn)(self);
     steam_ret64(c, (uint64_t)r);
 }
@@ -10923,9 +9910,7 @@ static void m1064(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1065(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_GetSteamID"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     uint64_t r = ((F)fn)(self);
     steam_ret_sret(c, sret, r);
 }
@@ -10933,9 +9918,7 @@ static void m1065(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1066(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, int32_t, uint32_t, uint16_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_HandleIncomingPacket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 34u);
     void *a0 = steam_in_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     int32_t a1 = (int32_t)R32(args + 4u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -10947,18 +9930,14 @@ static void m1066(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1067(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_LogOff"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     ((F)fn)(self);
 }
 /* SteamGameServer014::LogOn */
 static void m1068(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_LogOn"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     ((F)fn)(self, a0);
 }
@@ -10966,18 +9945,14 @@ static void m1068(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1069(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_LogOnAnonymous"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     ((F)fn)(self);
 }
 /* SteamGameServer014::RequestUserGroupStatus */
 static void m1070(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_RequestUserGroupStatus"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -10987,9 +9962,7 @@ static void m1070(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1071(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *, uint32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 38u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_in_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -11001,9 +9974,7 @@ static void m1071(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1072(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SendUserDisconnect_DEPRECATED"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 40u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -11011,9 +9982,7 @@ static void m1072(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1073(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetAdvertiseServerActive"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     bool a0 = (R8(args + 0u) != 0);
     ((F)fn)(self, a0);
 }
@@ -11021,9 +9990,7 @@ static void m1073(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1074(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetBotPlayerCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     int32_t a0 = (int32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -11031,9 +9998,7 @@ static void m1074(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1075(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetDedicatedServer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     bool a0 = (R8(args + 0u) != 0);
     ((F)fn)(self, a0);
 }
@@ -11041,9 +10006,7 @@ static void m1075(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1076(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetGameData"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     ((F)fn)(self, a0);
 }
@@ -11051,9 +10014,7 @@ static void m1076(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1077(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetGameDescription"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     ((F)fn)(self, a0);
 }
@@ -11061,9 +10022,7 @@ static void m1077(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1078(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetGameTags"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     ((F)fn)(self, a0);
 }
@@ -11071,9 +10030,7 @@ static void m1078(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1079(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetKeyValue"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     const char *a1 = steam_in_string(c, R32(args + 4u));
     ((F)fn)(self, a0, a1);
@@ -11082,9 +10039,7 @@ static void m1079(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1080(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetMapName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     ((F)fn)(self, a0);
 }
@@ -11092,9 +10047,7 @@ static void m1080(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1081(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetMaxPlayerCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     int32_t a0 = (int32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -11102,9 +10055,7 @@ static void m1081(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1082(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetModDir"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     ((F)fn)(self, a0);
 }
@@ -11112,9 +10063,7 @@ static void m1082(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1083(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetPasswordProtected"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     bool a0 = (R8(args + 0u) != 0);
     ((F)fn)(self, a0);
 }
@@ -11122,9 +10071,7 @@ static void m1083(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1084(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetProduct"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     ((F)fn)(self, a0);
 }
@@ -11132,9 +10079,7 @@ static void m1084(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1085(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetRegion"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     ((F)fn)(self, a0);
 }
@@ -11142,9 +10087,7 @@ static void m1085(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1086(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetServerName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     ((F)fn)(self, a0);
 }
@@ -11152,9 +10095,7 @@ static void m1086(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1087(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint16_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetSpectatorPort"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     uint16_t a0 = (uint16_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -11162,9 +10103,7 @@ static void m1087(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1088(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_SetSpectatorServerName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     ((F)fn)(self, a0);
 }
@@ -11172,9 +10111,7 @@ static void m1088(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1089(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_UserHasLicenseForApp"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -11184,9 +10121,7 @@ static void m1089(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1090(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServer_WasRestartRequested"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -11527,9 +10462,7 @@ static void m1130(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1131(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServerStats_ClearUserAchievement"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -11539,9 +10472,7 @@ static void m1131(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1132(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServerStats_GetUserAchievement"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     void *a2 = steam_out(c, R32(args + 12u), 1u);
@@ -11552,9 +10483,7 @@ static void m1132(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1133(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServerStats_GetUserStatFloat"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     void *a2 = steam_out(c, R32(args + 12u), 4u);
@@ -11565,9 +10494,7 @@ static void m1133(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1134(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServerStats_GetUserStatInt32"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     void *a2 = steam_out(c, R32(args + 12u), 4u);
@@ -11578,9 +10505,7 @@ static void m1134(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1135(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServerStats_RequestUserStats"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -11589,9 +10514,7 @@ static void m1135(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1136(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServerStats_SetUserAchievement"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -11601,9 +10524,7 @@ static void m1136(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1137(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, float);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServerStats_SetUserStatFloat"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     float a2 = RF(args + 12u);
@@ -11614,9 +10535,7 @@ static void m1137(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1138(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServerStats_SetUserStatInt32"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -11627,9 +10546,7 @@ static void m1138(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1139(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServerStats_StoreUserStats"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -11638,9 +10555,7 @@ static void m1139(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1140(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, float, double);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameServerStats_UpdateUserAvgRateStat"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     float a2 = RF(args + 12u);
@@ -11652,9 +10567,7 @@ static void m1140(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1141(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_ActivateActionSet"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     ((F)fn)(self, a0, a1);
@@ -11663,9 +10576,7 @@ static void m1141(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1142(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_ActivateActionSetLayer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     ((F)fn)(self, a0, a1);
@@ -11674,9 +10585,7 @@ static void m1142(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1143(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_BNewDataAvailable"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -11684,9 +10593,7 @@ static void m1143(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1144(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_BWaitForData"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     bool a0 = (R8(args + 0u) != 0);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -11696,9 +10603,7 @@ static void m1144(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1145(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_DeactivateActionSetLayer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     ((F)fn)(self, a0, a1);
@@ -11707,9 +10612,7 @@ static void m1145(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1146(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_DeactivateAllActionSetLayers"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -11717,18 +10620,14 @@ static void m1146(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1148(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_EnableDeviceCallbacks"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     ((F)fn)(self);
 }
 /* SteamInput006::GetActionOriginFromXboxOrigin */
 static void m1149(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetActionOriginFromXboxOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 42u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -11738,9 +10637,7 @@ static void m1149(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1150(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetActionSetHandle"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -11749,9 +10646,7 @@ static void m1150(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1151(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetActiveActionSetLayers"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 8u), 16, 8u);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -11761,9 +10656,7 @@ static void m1151(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1152(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetAnalogActionHandle"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -11772,9 +10665,7 @@ static void m1152(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1153(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, uint64_t, uint64_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetAnalogActionOrigins"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     uint64_t a2 = (uint64_t)R64(args + 16u);
@@ -11786,9 +10677,7 @@ static void m1153(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1154(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetConnectedControllers"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), 16, 8u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -11797,9 +10686,7 @@ static void m1154(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1155(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetControllerForGamepadIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 38u);
     int32_t a0 = (int32_t)R32(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -11808,9 +10695,7 @@ static void m1155(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1156(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetCurrentActionSet"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -11819,9 +10704,7 @@ static void m1156(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1157(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetDeviceBindingRevision"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 44u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out(c, R32(args + 8u), 4u);
     void *a2 = steam_out(c, R32(args + 12u), 4u);
@@ -11832,9 +10715,7 @@ static void m1157(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1158(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetDigitalActionHandle"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -11843,9 +10724,7 @@ static void m1158(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1159(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, uint64_t, uint64_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetDigitalActionOrigins"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     uint64_t a2 = (uint64_t)R64(args + 16u);
@@ -11857,9 +10736,7 @@ static void m1159(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1160(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetGamepadIndexForController"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 39u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -11868,9 +10745,7 @@ static void m1160(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1161(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetGlyphForActionOrigin_Legacy"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     int32_t a0 = (int32_t)R32(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -11879,9 +10754,7 @@ static void m1161(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1162(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetGlyphForXboxOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 41u);
     int32_t a0 = (int32_t)R32(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -11890,9 +10763,7 @@ static void m1162(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1163(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int32_t, int32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetGlyphPNGForActionOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -11903,9 +10774,7 @@ static void m1163(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1164(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetGlyphSVGForActionOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     int32_t a0 = (int32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     const char * r = ((F)fn)(self, a0, a1);
@@ -11915,9 +10784,7 @@ static void m1164(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1165(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetInputTypeForHandle"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 37u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -11926,9 +10793,7 @@ static void m1165(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1166(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetRemotePlaySessionID"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 45u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -11937,9 +10802,7 @@ static void m1166(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1167(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint16_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetSessionInputConfigurationSettings"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 46u);
     uint16_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -11947,9 +10810,7 @@ static void m1167(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1168(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetStringForActionOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     int32_t a0 = (int32_t)R32(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -11958,9 +10819,7 @@ static void m1168(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1169(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetStringForAnalogActionName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -11969,9 +10828,7 @@ static void m1169(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1170(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetStringForDigitalActionName"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -11980,9 +10837,7 @@ static void m1170(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1171(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_GetStringForXboxOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 40u);
     int32_t a0 = (int32_t)R32(args + 0u);
     const char * r = ((F)fn)(self, a0);
     c->eax = steam_guest_string(c, r);
@@ -11991,9 +10846,7 @@ static void m1171(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1172(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_Init"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -12002,9 +10855,7 @@ static void m1172(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1173(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, int32_t, uint16_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_Legacy_TriggerHapticPulse"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 34u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     uint16_t a2 = (uint16_t)R32(args + 12u);
@@ -12014,9 +10865,7 @@ static void m1173(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1174(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, int32_t, uint16_t, uint16_t, uint16_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_Legacy_TriggerRepeatedHapticPulse"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 35u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     uint16_t a2 = (uint16_t)R32(args + 12u);
@@ -12029,9 +10878,7 @@ static void m1174(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1175(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_RunFrame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     bool a0 = (R8(args + 0u) != 0);
     ((F)fn)(self, a0);
 }
@@ -12039,9 +10886,7 @@ static void m1175(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1176(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_SetInputActionManifestFilePath"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -12050,9 +10895,7 @@ static void m1176(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1177(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint8_t, uint8_t, uint8_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_SetLEDColor"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 33u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint8_t a1 = (uint8_t)R32(args + 8u);
     uint8_t a2 = (uint8_t)R32(args + 12u);
@@ -12064,9 +10907,7 @@ static void m1177(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1178(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_ShowBindingPanel"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 36u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -12075,9 +10916,7 @@ static void m1178(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1179(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_Shutdown"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -12085,9 +10924,7 @@ static void m1179(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1180(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_StopAnalogActionMomentum"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     ((F)fn)(self, a0, a1);
@@ -12096,9 +10933,7 @@ static void m1180(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1181(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_TranslateActionOrigin"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 43u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -12108,9 +10943,7 @@ static void m1181(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1183(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint16_t, uint16_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_TriggerVibration"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint16_t a1 = (uint16_t)R32(args + 8u);
     uint16_t a2 = (uint16_t)R32(args + 12u);
@@ -12120,9 +10953,7 @@ static void m1183(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1184(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint16_t, uint16_t, uint16_t, uint16_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamInput_TriggerVibrationExtended"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint16_t a1 = (uint16_t)R32(args + 8u);
     uint16_t a2 = (uint16_t)R32(args + 12u);
@@ -12134,9 +10965,7 @@ static void m1184(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1185(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_AcceptGame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -12144,9 +10973,7 @@ static void m1185(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1186(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_AddGameSearchParams"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     const char *a1 = steam_in_string(c, R32(args + 4u));
     int32_t r = ((F)fn)(self, a0, a1);
@@ -12156,9 +10983,7 @@ static void m1186(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1187(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_CancelRequestPlayersForGame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -12166,9 +10991,7 @@ static void m1187(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1188(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_DeclineGame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -12176,9 +10999,7 @@ static void m1188(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1189(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_EndGame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -12187,9 +11008,7 @@ static void m1189(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1190(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_EndGameSearch"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -12197,9 +11016,7 @@ static void m1190(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1191(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_HostConfirmGameStart"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -12208,9 +11025,7 @@ static void m1191(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1192(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, int32_t, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_RequestPlayersForGame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -12221,9 +11036,7 @@ static void m1192(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1193(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_RetrieveConnectionDetails"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 8u), (int64_t)(int32_t)R32(args + 12u), 1u);
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -12234,9 +11047,7 @@ static void m1193(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1194(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_SearchForGameSolo"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -12246,9 +11057,7 @@ static void m1194(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1195(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_SearchForGameWithLobby"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -12259,9 +11068,7 @@ static void m1195(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1196(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, const char *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_SetConnectionDetails"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -12271,9 +11078,7 @@ static void m1196(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1197(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_SetGameHostParams"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     const char *a1 = steam_in_string(c, R32(args + 4u));
     int32_t r = ((F)fn)(self, a0, a1);
@@ -12283,9 +11088,7 @@ static void m1197(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1198(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamGameSearch_SubmitPlayerResult"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     int32_t a2 = (int32_t)R32(args + 16u);
@@ -12296,9 +11099,7 @@ static void m1198(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1199(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint32_t, uint32_t, uint16_t, uint16_t, uint32_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_AddFavoriteGame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     uint16_t a2 = (uint16_t)R32(args + 8u);
@@ -12312,9 +11113,7 @@ static void m1199(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1200(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_AddRequestLobbyListCompatibleMembersFilter"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -12322,9 +11121,7 @@ static void m1200(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1201(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_AddRequestLobbyListDistanceFilter"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     int32_t a0 = (int32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -12332,9 +11129,7 @@ static void m1201(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1202(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_AddRequestLobbyListFilterSlotsAvailable"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     int32_t a0 = (int32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -12342,9 +11137,7 @@ static void m1202(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1203(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_AddRequestLobbyListNearValueFilter"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     int32_t a1 = (int32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -12353,9 +11146,7 @@ static void m1203(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1204(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_AddRequestLobbyListNumericalFilter"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -12365,9 +11156,7 @@ static void m1204(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1205(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_AddRequestLobbyListResultCountFilter"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     int32_t a0 = (int32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -12375,9 +11164,7 @@ static void m1205(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1206(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, const char *, const char *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_AddRequestLobbyListStringFilter"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     const char *a1 = steam_in_string(c, R32(args + 4u));
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -12387,9 +11174,7 @@ static void m1206(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1207(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_CreateLobby"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -12399,9 +11184,7 @@ static void m1207(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1208(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_DeleteLobbyData"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     bool r = ((F)fn)(self, a0, a1);
@@ -12411,9 +11194,7 @@ static void m1208(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1209(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t, void *, void *, void *, void *, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetFavoriteGame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     int32_t a0 = (int32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -12428,9 +11209,7 @@ static void m1209(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1210(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetFavoriteGameCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -12438,9 +11217,7 @@ static void m1210(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1211(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetLobbyByIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     int32_t a0 = (int32_t)R32(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret_sret(c, sret, r);
@@ -12449,9 +11226,7 @@ static void m1211(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1212(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, int32_t, void *, void *, int32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetLobbyChatEntry"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     void *a2 = steam_out(c, R32(args + 12u), 8u);
@@ -12465,9 +11240,7 @@ static void m1212(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1213(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetLobbyData"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     const char * r = ((F)fn)(self, a0, a1);
@@ -12477,9 +11250,7 @@ static void m1213(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1214(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, int32_t, void *, int32_t, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetLobbyDataByIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     void *a2 = steam_out_buffer(c, R32(args + 12u), (int64_t)(int32_t)R32(args + 16u), 1u);
@@ -12493,9 +11264,7 @@ static void m1214(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1215(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetLobbyDataCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -12504,9 +11273,7 @@ static void m1215(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1216(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetLobbyGameServer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out(c, R32(args + 8u), 4u);
     void *a2 = steam_out(c, R32(args + 12u), 2u);
@@ -12518,9 +11285,7 @@ static void m1216(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1217(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetLobbyMemberByIndex"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -12530,9 +11295,7 @@ static void m1217(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1218(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *, uint64_t, uint64_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetLobbyMemberData"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     const char *a2 = steam_in_string(c, R32(args + 16u));
@@ -12543,9 +11306,7 @@ static void m1218(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1219(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetLobbyMemberLimit"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 32u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -12554,9 +11315,7 @@ static void m1219(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1220(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetLobbyOwner"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 35u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret_sret(c, sret, r);
@@ -12565,9 +11324,7 @@ static void m1220(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1221(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_GetNumLobbyMembers"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -12576,9 +11333,7 @@ static void m1221(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1222(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_InviteUserToLobby"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -12588,9 +11343,7 @@ static void m1222(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1223(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_JoinLobby"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -12599,9 +11352,7 @@ static void m1223(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1224(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_LeaveLobby"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -12609,9 +11360,7 @@ static void m1224(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1225(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, uint32_t, uint16_t, uint16_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_RemoveFavoriteGame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     uint16_t a2 = (uint16_t)R32(args + 8u);
@@ -12624,9 +11373,7 @@ static void m1225(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1226(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_RequestLobbyData"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -12635,9 +11382,7 @@ static void m1226(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1227(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_RequestLobbyList"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     uint64_t r = ((F)fn)(self);
     steam_ret64(c, (uint64_t)r);
 }
@@ -12645,9 +11390,7 @@ static void m1227(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1228(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_SendLobbyChatMsg"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_in_buffer(c, R32(args + 8u), (int64_t)(int32_t)R32(args + 12u), 1u);
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -12658,9 +11401,7 @@ static void m1228(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1229(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_SetLinkedLobby"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 37u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -12670,9 +11411,7 @@ static void m1229(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1230(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_SetLobbyData"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     const char *a2 = steam_in_string(c, R32(args + 12u));
@@ -12683,9 +11422,7 @@ static void m1230(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1231(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint32_t, uint16_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_SetLobbyGameServer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint16_t a2 = (uint16_t)R32(args + 12u);
@@ -12696,9 +11433,7 @@ static void m1231(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1232(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_SetLobbyJoinable"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 34u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool a1 = (R8(args + 8u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -12708,9 +11443,7 @@ static void m1232(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1233(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, const char *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_SetLobbyMemberData"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     const char *a1 = steam_in_string(c, R32(args + 8u));
     const char *a2 = steam_in_string(c, R32(args + 12u));
@@ -12720,9 +11453,7 @@ static void m1233(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1234(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_SetLobbyMemberLimit"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -12732,9 +11463,7 @@ static void m1234(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1235(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_SetLobbyOwner"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 36u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -12744,9 +11473,7 @@ static void m1235(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1236(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmaking_SetLobbyType"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 33u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -12756,9 +11483,7 @@ static void m1236(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1237(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmakingServers_CancelQuery"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     if (R32(args + 0u)) rt_trap(c, c->eip, "Steam: server list requests are not bridged");
     void *a0 = NULL;
     ((F)fn)(self, a0);
@@ -12767,9 +11492,7 @@ static void m1237(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1238(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmakingServers_CancelServerQuery"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     int32_t a0 = (int32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -12777,9 +11500,7 @@ static void m1238(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1239(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmakingServers_GetServerCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     if (R32(args + 0u)) rt_trap(c, c->eip, "Steam: server list requests are not bridged");
     void *a0 = NULL;
     int32_t r = ((F)fn)(self, a0);
@@ -12789,9 +11510,7 @@ static void m1239(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1241(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmakingServers_IsRefreshing"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     if (R32(args + 0u)) rt_trap(c, c->eip, "Steam: server list requests are not bridged");
     void *a0 = NULL;
     bool r = ((F)fn)(self, a0);
@@ -12801,9 +11520,7 @@ static void m1241(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1244(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmakingServers_RefreshQuery"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     if (R32(args + 0u)) rt_trap(c, c->eip, "Steam: server list requests are not bridged");
     void *a0 = NULL;
     ((F)fn)(self, a0);
@@ -12812,9 +11529,7 @@ static void m1244(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1245(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmakingServers_RefreshServer"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     if (R32(args + 0u)) rt_trap(c, c->eip, "Steam: server list requests are not bridged");
     void *a0 = NULL;
     int32_t a1 = (int32_t)R32(args + 4u);
@@ -12824,9 +11539,7 @@ static void m1245(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1246(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamMatchmakingServers_ReleaseRequest"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     if (R32(args + 0u)) rt_trap(c, c->eip, "Steam: server list requests are not bridged");
     void *a0 = NULL;
     ((F)fn)(self, a0);
@@ -13016,9 +11729,7 @@ static void m1275(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1276(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_AcceptP2PSessionWithUser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -13027,9 +11738,7 @@ static void m1276(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1277(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_AllowP2PPacketRelay"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     bool a0 = (R8(args + 0u) != 0);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -13038,9 +11747,7 @@ static void m1277(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1278(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_CloseP2PChannelWithUser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     bool r = ((F)fn)(self, a0, a1);
@@ -13050,9 +11757,7 @@ static void m1278(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1279(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_CloseP2PSessionWithUser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -13061,9 +11766,7 @@ static void m1279(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1280(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, uint64_t, int32_t, int32_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_CreateP2PConnectionSocket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t a1 = (int32_t)R32(args + 8u);
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -13075,9 +11778,7 @@ static void m1280(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1281(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_DestroyListenSocket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool a1 = (R8(args + 4u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -13087,9 +11788,7 @@ static void m1281(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1282(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_DestroySocket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool a1 = (R8(args + 4u) != 0);
     bool r = ((F)fn)(self, a0, a1);
@@ -13099,9 +11798,7 @@ static void m1282(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1284(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_GetMaxPacketSize"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -13110,9 +11807,7 @@ static void m1284(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1286(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_GetSocketConnectionType"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -13121,9 +11816,7 @@ static void m1286(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1288(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_IsDataAvailable"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -13134,9 +11827,7 @@ static void m1288(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1289(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_IsDataAvailableOnSocket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -13146,9 +11837,7 @@ static void m1289(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1290(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_IsP2PPacketAvailable"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     void *a0 = steam_out(c, R32(args + 0u), 4u);
     int32_t a1 = (int32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -13158,9 +11847,7 @@ static void m1290(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1291(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, uint32_t, void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_ReadP2PPacket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -13173,9 +11860,7 @@ static void m1291(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1292(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *, uint32_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_RetrieveData"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -13188,9 +11873,7 @@ static void m1292(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1293(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *, uint32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_RetrieveDataFromSocket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -13202,9 +11885,7 @@ static void m1293(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1294(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t, void *, uint32_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_SendDataOnSocket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     void *a1 = steam_in_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     uint32_t a2 = (uint32_t)R32(args + 8u);
@@ -13216,9 +11897,7 @@ static void m1294(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1295(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, uint32_t, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamNetworking_SendP2PPacket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_in_buffer(c, R32(args + 8u), (int64_t)(int32_t)R32(args + 12u), 1u);
     uint32_t a2 = (uint32_t)R32(args + 12u);
@@ -13853,9 +12532,7 @@ static void m1411(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1412(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t, uint32_t, uint16_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_AdvertiseGame"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     uint16_t a2 = (uint16_t)R32(args + 12u);
@@ -13865,9 +12542,7 @@ static void m1412(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1413(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_BIsBehindNAT"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -13875,9 +12550,7 @@ static void m1413(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1414(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_BIsPhoneIdentifying"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -13885,9 +12558,7 @@ static void m1414(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1415(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_BIsPhoneRequiringVerification"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -13895,9 +12566,7 @@ static void m1415(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1416(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_BIsPhoneVerified"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -13905,9 +12574,7 @@ static void m1416(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1417(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_BIsTwoFactorEnabled"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -13915,9 +12582,7 @@ static void m1417(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1418(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_BLoggedOn"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -13925,9 +12590,7 @@ static void m1418(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1419(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_BSetDurationControlOnlineState"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     int32_t a0 = (int32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -13936,9 +12599,7 @@ static void m1419(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1420(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, void *, int32_t, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_BeginAuthSession"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 14u);
     void *a0 = steam_in_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     int32_t a1 = (int32_t)R32(args + 4u);
     uint64_t a2 = (uint64_t)R64(args + 8u);
@@ -13949,9 +12610,7 @@ static void m1420(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1421(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_CancelAuthTicket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 16u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -13959,9 +12618,7 @@ static void m1421(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1422(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, void *, uint32_t, void *, uint32_t, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_DecompressVoice"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     void *a0 = steam_in_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     void *a2 = steam_out_buffer(c, R32(args + 8u), (int64_t)(int32_t)R32(args + 12u), 1u);
@@ -13975,9 +12632,7 @@ static void m1422(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1423(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_EndAuthSession"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -13985,9 +12640,7 @@ static void m1423(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1424(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *, void *, int32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_GetAuthSessionTicket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     int32_t a1 = (int32_t)R32(args + 4u);
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -13998,9 +12651,7 @@ static void m1424(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1426(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_GetDurationControl"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     uint64_t r = ((F)fn)(self);
     steam_ret64(c, (uint64_t)r);
 }
@@ -14008,9 +12659,7 @@ static void m1426(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1427(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, int32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_GetEncryptedAppTicket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     int32_t a1 = (int32_t)R32(args + 4u);
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -14021,9 +12670,7 @@ static void m1427(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1428(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, int32_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_GetGameBadgeLevel"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     int32_t a0 = (int32_t)R32(args + 0u);
     bool a1 = (R8(args + 4u) != 0);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -14033,9 +12680,7 @@ static void m1428(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1429(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_GetHSteamUser"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -14043,9 +12688,7 @@ static void m1429(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1430(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_GetMarketEligibility"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     uint64_t r = ((F)fn)(self);
     steam_ret64(c, (uint64_t)r);
 }
@@ -14053,9 +12696,7 @@ static void m1430(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1431(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_GetPlayerSteamLevel"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -14063,9 +12704,7 @@ static void m1431(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1432(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_GetSteamID"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     uint64_t r = ((F)fn)(self);
     steam_ret_sret(c, sret, r);
 }
@@ -14073,9 +12712,7 @@ static void m1432(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1433(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_GetUserDataFolder"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     int32_t a1 = (int32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -14085,9 +12722,7 @@ static void m1433(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1434(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_GetVoiceOptimalSampleRate"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -14095,9 +12730,7 @@ static void m1434(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1435(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, void *, int32_t, uint64_t, uint32_t, uint16_t, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_InitiateGameConnection_DEPRECATED"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     int32_t a1 = (int32_t)R32(args + 4u);
     uint64_t a2 = (uint64_t)R64(args + 8u);
@@ -14111,9 +12744,7 @@ static void m1435(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1436(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_RequestEncryptedAppTicket"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     void *a0 = steam_in_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     int32_t a1 = (int32_t)R32(args + 4u);
     uint64_t r = ((F)fn)(self, a0, a1);
@@ -14123,9 +12754,7 @@ static void m1436(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1437(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_RequestStoreAuthURL"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -14134,27 +12763,21 @@ static void m1437(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1438(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_StartVoiceRecording"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 7u);
     ((F)fn)(self);
 }
 /* SteamUser021::StopVoiceRecording */
 static void m1439(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_StopVoiceRecording"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     ((F)fn)(self);
 }
 /* SteamUser021::TerminateGameConnection_DEPRECATED */
 static void m1440(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, uint32_t, uint16_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_TerminateGameConnection_DEPRECATED"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     uint16_t a1 = (uint16_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -14163,9 +12786,7 @@ static void m1440(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1441(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUser_UserHasLicenseForApp"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     uint32_t a1 = (uint32_t)R32(args + 8u);
     int32_t r = ((F)fn)(self, a0, a1);
@@ -14651,6 +13272,11 @@ static void m1498(CPU *c, void *self, uint32_t args, uint32_t sret) {
     bool a0 = (R8(args + 0u) != 0);
     ((F)fn)(self, a0);
 }
+/* SteamUtils009::SetWarningMessageHook */
+static void m1499(CPU *c, void *self, uint32_t args, uint32_t sret) {
+    (void)args; (void)sret;
+    steam_manual_utils_warning_hook(c, self, args, 16u);
+}
 /* SteamUtils009::ShowGamepadTextInput */
 static void m1500(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
@@ -14675,9 +13301,7 @@ static void m1501(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1502(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_BOverlayNeedsPresent"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 18u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -14685,9 +13309,7 @@ static void m1502(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1503(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint64_t (*F)(void *, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_CheckFileSignature"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 19u);
     const char *a0 = steam_in_string(c, R32(args + 0u));
     uint64_t r = ((F)fn)(self, a0);
     steam_ret64(c, (uint64_t)r);
@@ -14696,9 +13318,7 @@ static void m1503(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1504(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_DismissFloatingGamepadTextInput"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 37u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -14706,9 +13326,7 @@ static void m1504(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1505(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, int32_t, uint64_t, const char *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_FilterText"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 32u);
     int32_t a0 = (int32_t)R32(args + 0u);
     uint64_t a1 = (uint64_t)R64(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 12u));
@@ -14721,9 +13339,7 @@ static void m1505(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1506(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, uint64_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetAPICallFailureReason"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 12u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -14732,9 +13348,7 @@ static void m1506(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1507(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *, int32_t, int32_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetAPICallResult"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 13u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 8u), (int64_t)(int32_t)R32(args + 12u), 1u);
     int32_t a2 = (int32_t)R32(args + 12u);
@@ -14747,9 +13361,7 @@ static void m1507(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1508(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetAppID"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 9u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -14757,9 +13369,7 @@ static void m1508(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1509(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetConnectedUniverse"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 2u);
     int32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -14767,9 +13377,7 @@ static void m1509(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1510(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint8_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetCurrentBatteryPower"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 8u);
     uint8_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -14777,9 +13385,7 @@ static void m1510(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1511(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetEnteredGamepadTextInput"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 22u);
     void *a0 = steam_out_buffer(c, R32(args + 0u), (int64_t)(int32_t)R32(args + 4u), 1u);
     uint32_t a1 = (uint32_t)R32(args + 4u);
     bool r = ((F)fn)(self, a0, a1);
@@ -14789,9 +13395,7 @@ static void m1511(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1512(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetEnteredGamepadTextLength"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 21u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -14799,9 +13403,7 @@ static void m1512(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1513(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetIPCCallCount"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 15u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -14809,9 +13411,7 @@ static void m1513(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1514(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetIPCountry"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 4u);
     const char * r = ((F)fn)(self);
     c->eax = steam_guest_string(c, r);
 }
@@ -14819,9 +13419,7 @@ static void m1514(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1515(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef int32_t (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetIPv6ConnectivityState"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 33u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t r = ((F)fn)(self, a0);
     c->eax = (uint32_t)r;
@@ -14830,9 +13428,7 @@ static void m1515(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1516(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t, void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetImageRGBA"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 6u);
     int32_t a0 = (int32_t)R32(args + 0u);
     void *a1 = steam_out_buffer(c, R32(args + 4u), (int64_t)(int32_t)R32(args + 8u), 1u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -14843,9 +13439,7 @@ static void m1516(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1517(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t, void *, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetImageSize"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 5u);
     int32_t a0 = (int32_t)R32(args + 0u);
     void *a1 = steam_out(c, R32(args + 4u), 4u);
     void *a2 = steam_out(c, R32(args + 8u), 4u);
@@ -14856,9 +13450,7 @@ static void m1517(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1518(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetSecondsSinceAppActive"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 0u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -14866,9 +13458,7 @@ static void m1518(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1519(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetSecondsSinceComputerActive"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 1u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -14876,9 +13466,7 @@ static void m1519(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1520(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef uint32_t (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetServerRealTime"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 3u);
     uint32_t r = ((F)fn)(self);
     c->eax = (uint32_t)r;
 }
@@ -14886,9 +13474,7 @@ static void m1520(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1521(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef const char * (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_GetSteamUILanguage"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 23u);
     const char * r = ((F)fn)(self);
     c->eax = steam_guest_string(c, r);
 }
@@ -14896,9 +13482,7 @@ static void m1521(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1522(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_InitFilterText"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 31u);
     uint32_t a0 = (uint32_t)R32(args + 0u);
     bool r = ((F)fn)(self, a0);
     c->eax = r ? 1u : 0u;
@@ -14907,9 +13491,7 @@ static void m1522(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1523(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, uint64_t, void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_IsAPICallCompleted"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 11u);
     uint64_t a0 = (uint64_t)R64(args + 0u);
     void *a1 = steam_out(c, R32(args + 8u), 1u);
     bool r = ((F)fn)(self, a0, a1);
@@ -14919,9 +13501,7 @@ static void m1523(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1524(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_IsOverlayEnabled"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 17u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -14929,9 +13509,7 @@ static void m1524(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1525(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_IsSteamChinaLauncher"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 30u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -14939,9 +13517,7 @@ static void m1525(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1526(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_IsSteamInBigPictureMode"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 26u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -14949,9 +13525,7 @@ static void m1526(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1527(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_IsSteamRunningInVR"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 24u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -14959,9 +13533,7 @@ static void m1527(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1528(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_IsSteamRunningOnSteamDeck"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 34u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -14969,9 +13541,7 @@ static void m1528(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1529(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_IsVRHeadsetStreamingEnabled"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 28u);
     bool r = ((F)fn)(self);
     c->eax = r ? 1u : 0u;
 }
@@ -14979,9 +13549,7 @@ static void m1529(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1530(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_SetGameLauncherMode"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 36u);
     bool a0 = (R8(args + 0u) != 0);
     ((F)fn)(self, a0);
 }
@@ -14989,9 +13557,7 @@ static void m1530(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1531(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_SetOverlayNotificationInset"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 25u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     ((F)fn)(self, a0, a1);
@@ -15000,9 +13566,7 @@ static void m1531(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1532(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_SetOverlayNotificationPosition"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 10u);
     int32_t a0 = (int32_t)R32(args + 0u);
     ((F)fn)(self, a0);
 }
@@ -15010,19 +13574,20 @@ static void m1532(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1533(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *, bool);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_SetVRHeadsetStreamingEnabled"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 29u);
     bool a0 = (R8(args + 0u) != 0);
     ((F)fn)(self, a0);
+}
+/* SteamUtils010::SetWarningMessageHook */
+static void m1534(CPU *c, void *self, uint32_t args, uint32_t sret) {
+    (void)args; (void)sret;
+    steam_manual_utils_warning_hook(c, self, args, 16u);
 }
 /* SteamUtils010::ShowFloatingGamepadTextInput */
 static void m1535(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t, int32_t, int32_t, int32_t, int32_t);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_ShowFloatingGamepadTextInput"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 35u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     int32_t a2 = (int32_t)R32(args + 8u);
@@ -15035,9 +13600,7 @@ static void m1535(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1536(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef bool (*F)(void *, int32_t, int32_t, const char *, uint32_t, const char *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_ShowGamepadTextInput"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 20u);
     int32_t a0 = (int32_t)R32(args + 0u);
     int32_t a1 = (int32_t)R32(args + 4u);
     const char *a2 = steam_in_string(c, R32(args + 8u));
@@ -15050,9 +13613,7 @@ static void m1536(CPU *c, void *self, uint32_t args, uint32_t sret) {
 static void m1537(CPU *c, void *self, uint32_t args, uint32_t sret) {
     (void)args; (void)sret;
     typedef void (*F)(void *);
-    static void *cache;
-    void *fn = __atomic_load_n(&cache, __ATOMIC_RELAXED);
-    if (!fn) __atomic_store_n(&cache, fn = steam_flat(c, "SteamAPI_ISteamUtils_StartVRDashboard"), __ATOMIC_RELAXED);
+    void *fn = steam_slot(c, self, 27u);
     ((F)fn)(self);
 }
 const SteamInterfaceInfo steam_interfaces[] = {
@@ -15838,7 +14399,7 @@ const SteamMethodInfo steam_methods[] = {
     {"SteamClient017::GetISteamVideo", 36u, 35u, 0, m729, NULL},
     {"SteamClient017::ReleaseUser", 36u, 4u, 0, m730, NULL},
     {"SteamClient017::SetLocalIPBinding", 36u, 7u, 0, NULL, "param\u00e8tre ref SteamIPAddress_t unIP"},
-    {"SteamClient017::SetWarningMessageHook", 36u, 21u, 0, steam_manual_client_warning_hook, NULL},
+    {"SteamClient017::SetWarningMessageHook", 36u, 21u, 0, m732, NULL},
     {"SteamClient020::BReleaseSteamPipe", 0u, 1u, 0, m733, NULL},
     {"SteamClient020::BShutdownIfAllPipesClosed", 0u, 23u, 0, m734, NULL},
     {"SteamClient020::ConnectToGlobalUser", 0u, 2u, 0, m735, NULL},
@@ -15874,7 +14435,7 @@ const SteamMethodInfo steam_methods[] = {
     {"SteamClient020::GetISteamVideo", 0u, 36u, 0, m765, NULL},
     {"SteamClient020::ReleaseUser", 0u, 4u, 0, m766, NULL},
     {"SteamClient020::SetLocalIPBinding", 0u, 7u, 0, NULL, "param\u00e8tre ref SteamIPAddress_t unIP"},
-    {"SteamClient020::SetWarningMessageHook", 0u, 22u, 0, steam_manual_client_warning_hook, NULL},
+    {"SteamClient020::SetWarningMessageHook", 0u, 22u, 0, m768, NULL},
     {"SteamClient021::BReleaseSteamPipe", 25u, 1u, 0, m769, NULL},
     {"SteamClient021::BShutdownIfAllPipesClosed", 25u, 23u, 0, m770, NULL},
     {"SteamClient021::ConnectToGlobalUser", 25u, 2u, 0, m771, NULL},
@@ -15909,7 +14470,7 @@ const SteamMethodInfo steam_methods[] = {
     {"SteamClient021::GetISteamVideo", 25u, 34u, 0, m800, NULL},
     {"SteamClient021::ReleaseUser", 25u, 4u, 0, m801, NULL},
     {"SteamClient021::SetLocalIPBinding", 25u, 7u, 0, NULL, "param\u00e8tre ref SteamIPAddress_t unIP"},
-    {"SteamClient021::SetWarningMessageHook", 25u, 22u, 0, steam_manual_client_warning_hook, NULL},
+    {"SteamClient021::SetWarningMessageHook", 25u, 22u, 0, m803, NULL},
     {"SteamController005::ActivateActionSet", 44u, 6u, 0, m804, NULL},
     {"SteamController005::GetActionSetHandle", 44u, 5u, 0, m805, NULL},
     {"SteamController005::GetAnalogActionData", 44u, 12u, 0, NULL, "signature C# (5 mots de pile) != libsteam_api.so (6)"},
@@ -16605,7 +15166,7 @@ const SteamMethodInfo steam_methods[] = {
     {"SteamUtils009::SetOverlayNotificationInset", 39u, 25u, 0, m1496, NULL},
     {"SteamUtils009::SetOverlayNotificationPosition", 39u, 10u, 0, m1497, NULL},
     {"SteamUtils009::SetVRHeadsetStreamingEnabled", 39u, 29u, 0, m1498, NULL},
-    {"SteamUtils009::SetWarningMessageHook", 39u, 16u, 0, steam_manual_utils_warning_hook, NULL},
+    {"SteamUtils009::SetWarningMessageHook", 39u, 16u, 0, m1499, NULL},
     {"SteamUtils009::ShowGamepadTextInput", 39u, 20u, 0, m1500, NULL},
     {"SteamUtils009::StartVRDashboard", 39u, 27u, 0, m1501, NULL},
     {"SteamUtils010::BOverlayNeedsPresent", 3u, 18u, 0, m1502, NULL},
@@ -16640,7 +15201,7 @@ const SteamMethodInfo steam_methods[] = {
     {"SteamUtils010::SetOverlayNotificationInset", 3u, 25u, 0, m1531, NULL},
     {"SteamUtils010::SetOverlayNotificationPosition", 3u, 10u, 0, m1532, NULL},
     {"SteamUtils010::SetVRHeadsetStreamingEnabled", 3u, 29u, 0, m1533, NULL},
-    {"SteamUtils010::SetWarningMessageHook", 3u, 16u, 0, steam_manual_utils_warning_hook, NULL},
+    {"SteamUtils010::SetWarningMessageHook", 3u, 16u, 0, m1534, NULL},
     {"SteamUtils010::ShowFloatingGamepadTextInput", 3u, 35u, 0, m1535, NULL},
     {"SteamUtils010::ShowGamepadTextInput", 3u, 20u, 0, m1536, NULL},
     {"SteamUtils010::StartVRDashboard", 3u, 27u, 0, m1537, NULL},
