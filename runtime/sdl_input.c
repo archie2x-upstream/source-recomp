@@ -21,9 +21,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define KIND_JOYSTICK 'SDLJ'
-#define KIND_CONTROLLER 'SDLK'
-#define KIND_HAPTIC 'SDLH'
 #define GUEST_EVENT_SIZE 56u
 
 // Disposition i386 des événements qui diffèrent de l'ARM64 (mesurée avec
@@ -529,36 +526,36 @@ static int sdl_input_shim(CPU *c, const char *name) {
     } else if (!strcmp(n, "JoystickNameForIndex")) {
         c->eax = rt_intern_string(c, SDL_JoystickNameForIndex((int)rt_arg32(c, 0)));
     } else if (!strcmp(n, "JoystickOpen")) {
-        c->eax = ref_acquire(c, SDL_JoystickOpen((int)rt_arg32(c, 0)), KIND_JOYSTICK, 1);
+        c->eax = ref_acquire(c, SDL_JoystickOpen((int)rt_arg32(c, 0)), RT_SDL_JOYSTICK, 1);
         if (rt_input_logging()) fprintf(stderr, "[input] joystick open %u: %s\n", rt_arg32(c, 0), c->eax ? "ok" : SDL_GetError());
     } else if (!strcmp(n, "JoystickClose")) {
         uint32_t handle = rt_arg32(c, 0);
-        SDL_JoystickClose(ref_host(c, handle, KIND_JOYSTICK));
-        ref_release(handle, KIND_JOYSTICK);
+        SDL_JoystickClose(ref_host(c, handle, RT_SDL_JOYSTICK));
+        ref_release(handle, RT_SDL_JOYSTICK);
     } else if (!strcmp(n, "JoystickInstanceID")) {
-        c->eax = (uint32_t)SDL_JoystickInstanceID(ref_host(c, rt_arg32(c, 0), KIND_JOYSTICK));
+        c->eax = (uint32_t)SDL_JoystickInstanceID(ref_host(c, rt_arg32(c, 0), RT_SDL_JOYSTICK));
     } else if (!strcmp(n, "GameControllerOpen")) {
-        c->eax = ref_acquire(c, SDL_GameControllerOpen((int)rt_arg32(c, 0)), KIND_CONTROLLER, 1);
-        if (c->eax && rt_input_logging()) diagnostic_controller = ref_host(c, c->eax, KIND_CONTROLLER);
+        c->eax = ref_acquire(c, SDL_GameControllerOpen((int)rt_arg32(c, 0)), RT_SDL_CONTROLLER, 1);
+        if (c->eax && rt_input_logging()) diagnostic_controller = ref_host(c, c->eax, RT_SDL_CONTROLLER);
         if (rt_input_logging()) fprintf(stderr, "[input] controller open %u: %s; name=%s joystick-events=%d controller-events=%d background=%s\n",
                                      rt_arg32(c, 0), c->eax ? "ok" : SDL_GetError(),
                                      SDL_JoystickNameForIndex((int)rt_arg32(c, 0)), SDL_JoystickEventState(SDL_QUERY),
                                      SDL_GameControllerEventState(SDL_QUERY), SDL_GetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS) ?: "unset");
     } else if (!strcmp(n, "GameControllerClose")) {
         uint32_t handle = rt_arg32(c, 0);
-        SDL_GameController *controller = ref_host(c, handle, KIND_CONTROLLER);
+        SDL_GameController *controller = ref_host(c, handle, RT_SDL_CONTROLLER);
         if (controller == diagnostic_controller) diagnostic_controller = NULL;
-        Ref *r = ref_find(handle, KIND_CONTROLLER);
+        Ref *r = ref_find(handle, RT_SDL_CONTROLLER);
         int last = r && r->refs == 1;
         SDL_Joystick *joystick = last ? SDL_GameControllerGetJoystick(controller) : NULL;
         SDL_GameControllerClose(controller);
-        ref_release(handle, KIND_CONTROLLER);
+        ref_release(handle, RT_SDL_CONTROLLER);
         // Joystick seulement emprunté via ce contrôleur (jamais ouvert par l'invité).
         if (joystick) for (Ref *j = refs; j; j = j->next)
-            if (j->kind == KIND_JOYSTICK && j->host == joystick && !j->refs) { ref_drop(j); break; }
+            if (j->kind == RT_SDL_JOYSTICK && j->host == joystick && !j->refs) { ref_drop(j); break; }
     } else if (!strcmp(n, "GameControllerGetJoystick")) {
-        SDL_Joystick *joystick = SDL_GameControllerGetJoystick(ref_host(c, rt_arg32(c, 0), KIND_CONTROLLER));
-        c->eax = ref_acquire(c, joystick, KIND_JOYSTICK, 0);
+        SDL_Joystick *joystick = SDL_GameControllerGetJoystick(ref_host(c, rt_arg32(c, 0), RT_SDL_CONTROLLER));
+        c->eax = ref_acquire(c, joystick, RT_SDL_JOYSTICK, 0);
     } else if (!strcmp(n, "JoystickGetDeviceGUID")) {
         // Retour de structure i386 : pointeur caché en premier argument (rt_return_sret).
         uint32_t result = rt_arg32(c, 0);
@@ -578,18 +575,18 @@ static int sdl_input_shim(CPU *c, const char *name) {
             memcpy(rt_write_span(c, out, length), text, length);
         } else SDL_JoystickGetGUIDString(guid, NULL, 0);   // même erreur SDL
     } else if (!strcmp(n, "HapticOpenFromJoystick")) {
-        c->eax = ref_acquire(c, SDL_HapticOpenFromJoystick(ref_host(c, rt_arg32(c, 0), KIND_JOYSTICK)), KIND_HAPTIC, 1);
+        c->eax = ref_acquire(c, SDL_HapticOpenFromJoystick(ref_host(c, rt_arg32(c, 0), RT_SDL_JOYSTICK)), RT_SDL_HAPTIC, 1);
     } else if (!strcmp(n, "HapticClose")) {
         uint32_t handle = rt_arg32(c, 0);
-        SDL_HapticClose(ref_host(c, handle, KIND_HAPTIC));
-        ref_release(handle, KIND_HAPTIC);
+        SDL_HapticClose(ref_host(c, handle, RT_SDL_HAPTIC));
+        ref_release(handle, RT_SDL_HAPTIC);
     } else if (!strcmp(n, "HapticRumbleInit")) {
-        c->eax = (uint32_t)SDL_HapticRumbleInit(ref_host(c, rt_arg32(c, 0), KIND_HAPTIC));
+        c->eax = (uint32_t)SDL_HapticRumbleInit(ref_host(c, rt_arg32(c, 0), RT_SDL_HAPTIC));
     } else if (!strcmp(n, "HapticRumbleStop")) {
-        c->eax = (uint32_t)SDL_HapticRumbleStop(ref_host(c, rt_arg32(c, 0), KIND_HAPTIC));
+        c->eax = (uint32_t)SDL_HapticRumbleStop(ref_host(c, rt_arg32(c, 0), RT_SDL_HAPTIC));
     } else if (!strcmp(n, "HapticRumblePlay")) {
         float strength = rt_arg_f32(c, 4);
-        c->eax = (uint32_t)SDL_HapticRumblePlay(ref_host(c, rt_arg32(c, 0), KIND_HAPTIC), strength, rt_arg32(c, 2));
+        c->eax = (uint32_t)SDL_HapticRumblePlay(ref_host(c, rt_arg32(c, 0), RT_SDL_HAPTIC), strength, rt_arg32(c, 2));
     } else return 0;
     return 1;
 }
