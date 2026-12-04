@@ -10,6 +10,7 @@
 void *steam_stub_interface(const char *version);
 int32_t steam_stub_ticket(void *buffer, int32_t capacity);
 uint32_t steam_stub_app_id(void);
+uint64_t steam_stub_steam_id(void);
 
 /* Interfaces appelées par emplacement de vtable. */
 static unsigned long long zero_slot(void) { return 0; }
@@ -39,7 +40,7 @@ static bool v_STEAMAPPS_INTERFACE_VERSION008_16(void *a0, bool a1) { (void)a0; (
 static uint32_t v_STEAMAPPS_INTERFACE_VERSION008_17(void *a0, uint32_t a1, void *a2, uint32_t a3) { (void)a0; (void)a1; (void)a2; (void)a3; return 0; }
 static uint32_t v_STEAMAPPS_INTERFACE_VERSION008_18(void *a0, uint32_t a1, void *a2, uint32_t a3) { (void)a0; (void)a1; (void)a2; (void)a3; return 0; }
 static bool v_STEAMAPPS_INTERFACE_VERSION008_19(void *a0, uint32_t a1) { (void)a0; (void)a1; return a1 == steam_stub_app_id(); }
-static uint64_t v_STEAMAPPS_INTERFACE_VERSION008_20(void *a0) { (void)a0; return 76561197960265729ull; }
+static uint64_t v_STEAMAPPS_INTERFACE_VERSION008_20(void *a0) { (void)a0; return steam_stub_steam_id(); }
 static const char *v_STEAMAPPS_INTERFACE_VERSION008_21(void *a0, const char *a1) { (void)a0; (void)a1; return ""; }
 static bool v_STEAMAPPS_INTERFACE_VERSION008_22(void *a0, uint32_t a1, void *a2, void *a3) { (void)a0; (void)a1; (void)a2; (void)a3; return false; }
 static int32_t v_STEAMAPPS_INTERFACE_VERSION008_23(void *a0) { (void)a0; return 0; }
@@ -1079,7 +1080,7 @@ static bool v_SteamGameServer014_34(void *a0, void *a1, int32_t a2, uint32_t a3,
 static int32_t v_SteamGameServer014_35(void *a0, void *a1, int32_t a2, void *a3, void *a4) { (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; return 0; }
 static uint64_t v_SteamGameServer014_36(void *a0, uint64_t a1) { (void)a0; (void)a1; return 0; }
 static uint64_t v_SteamGameServer014_37(void *a0, uint64_t a1) { (void)a0; (void)a1; return 0; }
-static bool v_SteamGameServer014_38(void *a0, uint32_t a1, void *a2, uint32_t a3, void *a4) { (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; if (a4) *(uint64_t *)a4 = 76561197960265729ull; return true; }
+static bool v_SteamGameServer014_38(void *a0, uint32_t a1, void *a2, uint32_t a3, void *a4) { (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; if (a4) *(uint64_t *)a4 = steam_stub_steam_id(); return true; }
 static uint64_t v_SteamGameServer014_39(void *a0) { (void)a0; return 0; }
 static void v_SteamGameServer014_40(void *a0, uint64_t a1) { (void)a0; (void)a1;  }
 static bool v_SteamGameServer014_41(void *a0, uint64_t a1, const char *a2, uint32_t a3) { (void)a0; (void)a1; (void)a2; (void)a3; return false; }
@@ -1119,7 +1120,7 @@ static bool v_SteamGameServer015_34(void *a0, void *a1, int32_t a2, uint32_t a3,
 static int32_t v_SteamGameServer015_35(void *a0, void *a1, int32_t a2, void *a3, void *a4) { (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; return 0; }
 static uint64_t v_SteamGameServer015_36(void *a0, uint64_t a1) { (void)a0; (void)a1; return 0; }
 static uint64_t v_SteamGameServer015_37(void *a0, uint64_t a1) { (void)a0; (void)a1; return 0; }
-static bool v_SteamGameServer015_38(void *a0, uint32_t a1, void *a2, uint32_t a3, void *a4) { (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; if (a4) *(uint64_t *)a4 = 76561197960265729ull; return true; }
+static bool v_SteamGameServer015_38(void *a0, uint32_t a1, void *a2, uint32_t a3, void *a4) { (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; if (a4) *(uint64_t *)a4 = steam_stub_steam_id(); return true; }
 static uint64_t v_SteamGameServer015_39(void *a0) { (void)a0; return 0; }
 static void v_SteamGameServer015_40(void *a0, uint64_t a1) { (void)a0; (void)a1;  }
 static bool v_SteamGameServer015_41(void *a0, uint64_t a1, const char *a2, uint32_t a3) { (void)a0; (void)a1; (void)a2; (void)a3; return false; }
@@ -1321,7 +1322,7 @@ static bool v_SteamParties002_10(void *a0, uint64_t a1) { (void)a0; (void)a1; re
 static void *vt_SteamParties002[11] = {(void *)v_SteamParties002_0, (void *)v_SteamParties002_1, (void *)zero_slot, (void *)v_SteamParties002_3, (void *)v_SteamParties002_4, (void *)zero_slot, (void *)zero_slot, (void *)v_SteamParties002_7, (void *)v_SteamParties002_8, (void *)v_SteamParties002_9, (void *)v_SteamParties002_10};
 static int32_t v_SteamUser019_0(void *a0) { (void)a0; return 1; }
 static bool v_SteamUser019_1(void *a0) { (void)a0; return true; }
-static uint64_t v_SteamUser019_2(void *a0) { (void)a0; return 76561197960265729ull; }
+static uint64_t v_SteamUser019_2(void *a0) { (void)a0; return steam_stub_steam_id(); }
 static int32_t v_SteamUser019_3(void *a0, void *a1, int32_t a2, uint64_t a3, uint32_t a4, uint16_t a5, bool a6) { (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; return 0; }
 static void v_SteamUser019_4(void *a0, uint32_t a1, uint16_t a2) { (void)a0; (void)a1; (void)a2;  }
 static void v_SteamUser019_5(void *a0, uint64_t a1, int32_t a2, const char *a3) { (void)a0; (void)a1; (void)a2; (void)a3;  }
@@ -1349,7 +1350,7 @@ static bool v_SteamUser019_28(void *a0) { (void)a0; return false; }
 static void *vt_SteamUser019[29] = {(void *)v_SteamUser019_0, (void *)v_SteamUser019_1, (void *)v_SteamUser019_2, (void *)v_SteamUser019_3, (void *)v_SteamUser019_4, (void *)v_SteamUser019_5, (void *)v_SteamUser019_6, (void *)v_SteamUser019_7, (void *)v_SteamUser019_8, (void *)zero_slot, (void *)zero_slot, (void *)v_SteamUser019_11, (void *)v_SteamUser019_12, (void *)v_SteamUser019_13, (void *)v_SteamUser019_14, (void *)v_SteamUser019_15, (void *)v_SteamUser019_16, (void *)v_SteamUser019_17, (void *)v_SteamUser019_18, (void *)v_SteamUser019_19, (void *)v_SteamUser019_20, (void *)v_SteamUser019_21, (void *)v_SteamUser019_22, (void *)v_SteamUser019_23, (void *)v_SteamUser019_24, (void *)v_SteamUser019_25, (void *)v_SteamUser019_26, (void *)v_SteamUser019_27, (void *)v_SteamUser019_28};
 static int32_t v_SteamUser021_0(void *a0) { (void)a0; return 1; }
 static bool v_SteamUser021_1(void *a0) { (void)a0; return true; }
-static uint64_t v_SteamUser021_2(void *a0) { (void)a0; return 76561197960265729ull; }
+static uint64_t v_SteamUser021_2(void *a0) { (void)a0; return steam_stub_steam_id(); }
 static int32_t v_SteamUser021_3(void *a0, void *a1, int32_t a2, uint64_t a3, uint32_t a4, uint16_t a5, bool a6) { (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; return steam_stub_ticket(a1, a2); }
 static void v_SteamUser021_4(void *a0, uint32_t a1, uint16_t a2) { (void)a0; (void)a1; (void)a2;  }
 static bool v_SteamUser021_6(void *a0, void *a1, int32_t a2) { (void)a0; (void)a1; (void)a2; return false; }
@@ -1379,7 +1380,7 @@ static bool v_SteamUser021_31(void *a0, int32_t a1) { (void)a0; (void)a1; return
 static void *vt_SteamUser021[32] = {(void *)v_SteamUser021_0, (void *)v_SteamUser021_1, (void *)v_SteamUser021_2, (void *)v_SteamUser021_3, (void *)v_SteamUser021_4, (void *)zero_slot, (void *)v_SteamUser021_6, (void *)v_SteamUser021_7, (void *)v_SteamUser021_8, (void *)zero_slot, (void *)zero_slot, (void *)v_SteamUser021_11, (void *)v_SteamUser021_12, (void *)v_SteamUser021_13, (void *)v_SteamUser021_14, (void *)v_SteamUser021_15, (void *)v_SteamUser021_16, (void *)v_SteamUser021_17, (void *)v_SteamUser021_18, (void *)v_SteamUser021_19, (void *)v_SteamUser021_20, (void *)v_SteamUser021_21, (void *)v_SteamUser021_22, (void *)v_SteamUser021_23, (void *)v_SteamUser021_24, (void *)v_SteamUser021_25, (void *)v_SteamUser021_26, (void *)v_SteamUser021_27, (void *)v_SteamUser021_28, (void *)v_SteamUser021_29, (void *)v_SteamUser021_30, (void *)v_SteamUser021_31};
 static int32_t v_SteamUser023_0(void *a0) { (void)a0; return 1; }
 static bool v_SteamUser023_1(void *a0) { (void)a0; return true; }
-static uint64_t v_SteamUser023_2(void *a0) { (void)a0; return 76561197960265729ull; }
+static uint64_t v_SteamUser023_2(void *a0) { (void)a0; return steam_stub_steam_id(); }
 static int32_t v_SteamUser023_3(void *a0, void *a1, int32_t a2, uint64_t a3, uint32_t a4, uint16_t a5, bool a6) { (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; return steam_stub_ticket(a1, a2); }
 static void v_SteamUser023_4(void *a0, uint32_t a1, uint16_t a2) { (void)a0; (void)a1; (void)a2;  }
 static bool v_SteamUser023_6(void *a0, void *a1, int32_t a2) { (void)a0; (void)a1; (void)a2; return false; }
