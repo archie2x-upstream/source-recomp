@@ -133,9 +133,13 @@ class GamePrepTests(unittest.TestCase):
                 (prep / 'plan.json').write_text(json.dumps([dict(entry, sha256=sha)]))
                 self.assertIsNone(gameprep.prep_problem(config, prep))
                 (prep / 'plan.json').write_text(json.dumps([dict(entry, sha256='0' * 64)]))
+                # The prepared files may come from another folder than linux_root today:
+                # the error names the preparation and gameprep.py, not the current depot.
                 problem = gameprep.prep_problem(config, prep)
-                self.assertIn('download_depot 620 661 123', problem)
-                self.assertIn(f'engine.so [sha256 00000000, expected {sha[:8]}]', problem)
+                self.assertIn(f'{prep} was prepared from Linux binaries', problem)
+                self.assertIn('changed: engine.so', problem)
+                self.assertIn('tools/gameprep.py --game portal2 again', problem)
+                self.assertNotIn('state_620_661.patch', problem)
                 environ['P2_ANY_DEPOT'] = '1'
                 self.assertIsNone(gameprep.prep_problem(config, prep))
             self.assertIsNone(gameprep.prep_problem({'linux_root': str(root), 'game': 'hl2'}, prep))

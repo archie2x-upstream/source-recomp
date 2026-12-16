@@ -549,6 +549,7 @@ struct GameRow: View {
                         model.choose("Choose the depot_\(game.linuxDepot) folder of the Linux binaries",
                                      expected: game.linuxFiles[0], valid: game.isLinuxDepot) { model.setLinux(game, $0) }
                     }
+                    .disabled(model.phase == .installing)   // setup.sh already has its folder
                 }
                 if game.mapCompiler != nil, s.ready {
                     let available = game.hasMapCompiler(s.linux)

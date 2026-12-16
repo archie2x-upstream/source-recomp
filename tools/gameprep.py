@@ -142,7 +142,14 @@ def prep_problem(config, prep_dir):
                 f'run python3 tools/gameprep.py --game {games.profile(config)["name"]} first\n')
     hashes = {e['depot_path']: e['sha256'] for e in entries if 'depot_path' in e}
     problems, pinned = depot_mismatch(config, hashes, entries[0].get('tool'))
-    return depot_message(config, problems, pinned, hashes, entries[0].get('tool')) if problems else None
+    if not problems:
+        return None
+    # The hashes are those of the files prepared then, maybe from another folder than
+    # linux_root today: name the preparation, and gameprep.py checks the current folder.
+    shown = ', '.join(Path(name).name for name in problems[:6]) + (', ...' if len(problems) > 6 else '')
+    return (f'error: {prep_dir} was prepared from Linux binaries that are not the release this checkout supports '
+            f'(changed: {shown}): run python3 tools/gameprep.py --game {games.profile(config)["name"]} again; '
+            f'it checks the binaries in {config["linux_root"]}\n')
 
 
 def main():
