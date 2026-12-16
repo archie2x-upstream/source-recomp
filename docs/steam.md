@@ -37,6 +37,17 @@ emulator. `setup.sh` downloads that dylib inside the Steamworks.NET package
   `SteamClient017::GetISteamUnifiedMessages` (slot 24, removed from
   newer SDKs) and `SteamUtils009::GetCSERIPPort` (slot 7) are handled in
   `virtual_bridge`.
+- **Linux ARM64**: Valve's arm64 `libsteam_api.so` exists only from SDK 1.63 on
+  (none of the Steamworks.NET releases above has one; the Steamworks.NET
+  repository does, e.g. at commit ea51b02), with its `steamclient.so` in
+  `~/.steam/sdkarm64` (from the arm64 Steam client's `bins_sdk_linuxarm64`
+  package; the client itself may be the x86 one under an emulator, since
+  `steamclient.so` reaches it over IPC). Its interfaces are newer than every
+  game's, which is why the table calls each version's own vtable slots (see
+  Interfaces) and takes only initialization, callbacks and accessors from the
+  library. The path is the same `P2_STEAM_API_DYLIB` variable or
+  `steam_api_dylib` key; without either, `libsteam_api.so` is looked up by the
+  dynamic loader.
 - **iPhone**: there is no Steam client. `runtime/ios/steam_stub.c` answers the
   same flat functions offline (a logged-in owner, no achievements, cloud or
   multiplayer).
@@ -77,7 +88,12 @@ without a shim, they trap if its code ever reaches them. Module addresses are un
   logged once, so that breakpad's signal handlers are not installed.
 
 **Interfaces.** Guest proxy = `[guest vtable][host handle]`; each slot is
-`rt_dynamic_import("SteamUser021::GetSteamID")`. Slots: ARM64 disassembly of the dylib's flat
+`rt_dynamic_import("SteamUser021::GetSteamID")`, and the generated method calls the same slot
+of the host object, whose layout is fixed by the interface version the game asked for. No
+method goes through a flat `SteamAPI_ISteam*` function: those apply the layout of their own
+library's SDK, which on Linux ARM64 is newer than the game's (`ISteamUserStats013` has
+dropped `RequestCurrentStats`, so `GetStatInt32` of version 012 would land on another method).
+Slots: ARM64 disassembly of the dylib's flat
 functions (`ldr x8,[x0]; ldr xN,[x8,#off]; br xN` → off/8, same Itanium ABI as i386
 GCC); N also gives the number of integer arguments, checked against the signature. Signatures:
 Steamworks.NET 20.1.0's `NativeMethods.cs` (MIT) + the return type of the C# wrappers
@@ -92,9 +108,9 @@ slot and reason. `SteamGameCoordinator001` and `SteamGameStats001` (not in the S
 flat functions: `virtual_bridge` in `steam.c` calls the host object's virtual methods directly
 (ARM64 C++ ABI) for `SendMessage`/`IsMessageAvailable`/`RetrieveMessage` and for the 13
 `ISteamGameStats` methods; the same path serves `ISteamUtils::GetCSERIPPort` (slot 7, no flat
-function) and the three `SteamInput006` methods that return a structure by value (slots 17, 21
-and 29: digital and analog action data, motion data), where i386 passes a hidden result pointer
-and ARM64 uses its own structure-return ABI. `SetWarningMessageHook` (`ISteamClient`, `ISteamUtils`) is bridged: the host hook
+function) and the three methods of `SteamInput006` (slots 17, 21 and 29) and `SteamController008`
+(slots 12, 15 and 20) that return a structure by value (digital and analog action data, motion
+data), where i386 passes a hidden result pointer and ARM64 uses its own structure-return ABI. `SetWarningMessageHook` (`ISteamClient`, `ISteamUtils`) is bridged: the host hook
 copies the message into guest memory, masks SteamIDs and calls the guest function.
 
 Puzzle Maker publishing goes through `STEAMREMOTESTORAGE_INTERFACE_VERSION016`.
@@ -126,8 +142,8 @@ is captured during `InitSafe`/`GameServer_Init` and any SteamID64 is masked (`XX
 the heuristic) finds 13 (interface, method) pairs — all translated.
 
 **Tests** (`make test`, `make sanitize`): generated table, proxies, callback
-registration, masking, and full i386 marshalling through the dylib's real flat functions
-to test host objects (CSteamID `ret 4`, `uint64` in edx:eax, strings, out parameters,
+registration, masking, and full i386 marshalling through the vtable slots of test host
+objects, with no library needed (CSteamID `ret 4`, `uint64` in edx:eax, strings, out parameters,
 `float`, returned interface). `P2_STEAM_TESTS=1 make test` (client running, otherwise "skip"):
 real `SteamAPI_InitSafe` with `SteamAppId=620`, `BLoggedOn`, `GetSteamID` (validated without
 printing it), `GetAppID`=620, `BIsSubscribedApp(620)`, `UserStatsReceived_t` callback (20 bytes)
