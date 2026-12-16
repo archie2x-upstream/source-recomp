@@ -1527,6 +1527,7 @@ static int32_t ht_unlock(HostTexture *self, uint32_t level) { (void)self; assert
 
 uint32_t rt_vm_mapped_bytes(void);   // vm.c
 RT_CHECK(d3d9_lock_aliases_host_memory) {
+    if (!RT_HOST_METAL) { fputs("d3d9: lock aliasing is macOS only (vm_remap), skipped\n", stderr); return; }
     up_setup();
     assert(rt_d3d9_available() && rt_d3d9_abi() == RT_D3D9_ABI_UPSTREAM);
     size_t page = (size_t)sysconf(_SC_PAGESIZE);
@@ -1638,6 +1639,7 @@ static void lock_last_byte(CPU *c, HostSurface *surface, const int32_t *rect, si
     rt_free(args); rt_free(locked); if (g_rect) rt_free(g_rect);
 }
 RT_CHECK(d3d9_lock_alias_sized_like_mtld3d) {
+    if (!RT_HOST_METAL) { fputs("d3d9: lock aliasing is macOS only (vm_remap), skipped\n", stderr); return; }
     up_setup();
     assert(rt_d3d9_available() && rt_d3d9_abi() == RT_D3D9_ABI_UPSTREAM);
     static void *surface_vtbl_host[17];
@@ -1684,6 +1686,7 @@ static int32_t hv_lock(HostVolume *self, D3d9HostLocked *locked, const uint32_t 
 }
 static int32_t hv_unlock(HostVolume *self) { (void)self; return 0; }
 RT_CHECK(d3d9_lock_box_alias_sized_like_mtld3d) {
+    if (!RT_HOST_METAL) { fputs("d3d9: lock aliasing is macOS only (vm_remap), skipped\n", stderr); return; }
     up_setup();
     assert(rt_d3d9_available() && rt_d3d9_abi() == RT_D3D9_ABI_UPSTREAM);
     static void *volume_vtbl_host[11];
@@ -1742,6 +1745,7 @@ static void *relock_unlocker(void *arg) {
     return NULL;
 }
 RT_CHECK(d3d9_lock_alias_survives_an_unlock_racing_a_relock) {
+    if (!RT_HOST_METAL) { fputs("d3d9: lock aliasing is macOS only (vm_remap), skipped\n", stderr); return; }
     up_setup();
     assert(rt_d3d9_available() && rt_d3d9_abi() == RT_D3D9_ABI_UPSTREAM);
     size_t page = (size_t)sysconf(_SC_PAGESIZE);
@@ -1799,6 +1803,7 @@ static int32_t up_create_texture(Fake *self, uint32_t w, uint32_t h, uint32_t le
 }
 uint32_t rt_vm_mapped_bytes(void);   // vm.c
 RT_CHECK(d3d9_lock_alias_released_with_its_group) {
+    if (!RT_HOST_METAL) { fputs("d3d9: lock aliasing is macOS only (vm_remap), skipped\n", stderr); return; }
     up_setup();
     size_t page = (size_t)sysconf(_SC_PAGESIZE);
     assert(!posix_memalign((void **)&grp_bits, page, 256 * 64));
@@ -1841,6 +1846,7 @@ static int32_t grp_tex_lock(Fake *self, uint32_t level, D3d9HostLocked *locked, 
 static int32_t grp_unlock_level(Fake *self, uint32_t level) { (void)self; assert(level == 0); return 0; }
 static int32_t grp_unlock(Fake *self) { (void)self; return 0; }
 RT_CHECK(d3d9_lock_alias_released_through_the_other_interface) {
+    if (!RT_HOST_METAL) { fputs("d3d9: lock aliasing is macOS only (vm_remap), skipped\n", stderr); return; }
     up_setup();
     size_t page = (size_t)sysconf(_SC_PAGESIZE);
     assert(!posix_memalign((void **)&grp_bits, page, 256 * 64));
@@ -1895,6 +1901,7 @@ static int32_t cm_unlock(Fake *self, uint32_t face, uint32_t level) { (void)self
 static uint32_t cm_surf_addref(Fake *self) { (void)self; return (uint32_t)++cube_many.refs; }
 static uint32_t cm_surf_release(Fake *self) { (void)self; return (uint32_t)--cube_many.refs; }
 RT_CHECK(d3d9_lock_alias_released_through_the_other_interface_many) {
+    if (!RT_HOST_METAL) { fputs("d3d9: lock aliasing is macOS only (vm_remap), skipped\n", stderr); return; }
     up_setup();
     size_t page = (size_t)sysconf(_SC_PAGESIZE);
     assert(!posix_memalign((void **)&grp_bits, page, 256 * 64));
