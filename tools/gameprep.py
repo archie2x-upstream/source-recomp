@@ -119,7 +119,7 @@ def depot_message(config, problems, pinned, hashes=None, tool=None):
             f'steam://open/console, type "{command}", wait for "Depot download complete", then build again '
             f'(./setup.sh takes linux_root from config/local.json first: pass it the downloaded {depot} '
             f'folder as its second argument). If the same files are still reported after that download, the folder '
-            f'holds a stale or damaged copy: quit Steam, move the {depot} folder and the '
+            f'probably holds a stale or damaged copy: quit Steam, move the {depot} folder and the '
             f'state_{game["steam_appid"]}_{pinned["depot_id"]}.patch file next to it out of the way, and download again. '
             f'P2_ANY_DEPOT=1 skips this check.\n')
 
