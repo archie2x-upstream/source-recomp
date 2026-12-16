@@ -32,6 +32,15 @@ class GeneratedFiles(unittest.TestCase):
         self.assertEqual((ROOT / 'runtime/ios/steam_stub_generated.c').read_text(), text,
                          'run python3 tools/gen_steam_stub.py')
 
+    def test_steam_stub_warning_hook_slots_are_typed(self):
+        # runtime/steam.c calls these slots as void (*)(void *, Hook), not through the zero slot.
+        hooks = {version: slot for version, (_, methods) in gen_steam_stub.slot_methods().items()
+                 for slot, (method, ret, args) in methods.items() if method == 'SetWarningMessageHook'
+                 and (ret, args) == ('void', ['void *', 'steam_stub_warning_hook'])}
+        bridge = (ROOT / 'runtime/steam_generated.c').read_text()
+        self.assertEqual(len(hooks), bridge.count('_warning_hook(c, self, args, '))
+        self.assertEqual(hooks['SteamClient017'], 21)
+
 
 if __name__ == '__main__':
     unittest.main()

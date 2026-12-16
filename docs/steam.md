@@ -46,8 +46,7 @@ emulator. `setup.sh` downloads that dylib inside the Steamworks.NET package
   game's, which is why the table calls each version's own vtable slots (see
   Interfaces) and takes only initialization, callbacks and accessors from the
   library. The path is the same `P2_STEAM_API_DYLIB` variable or
-  `steam_api_dylib` key; without either, `libsteam_api.so` is looked up by the
-  dynamic loader.
+  `steam_api_dylib` key; set one of them.
 - **iPhone**: there is no Steam client. `runtime/ios/steam_stub.c` answers the
   same flat functions offline (a logged-in owner, no achievements, cloud or
   multiplayer).

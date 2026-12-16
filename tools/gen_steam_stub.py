@@ -68,6 +68,12 @@ def slot_methods():
         if version not in classes:
             raise SystemExit(f'{version}: interface class unknown')
         out.setdefault(version, (classes[version], {}))[1][int(slot)] = (method, ret.strip(), [a.strip() for a in args.split(',') if a.strip()])
+    # SetWarningMessageHook goes through a hand-written bridge (runtime/steam.c,
+    # set_warning_hook), which calls the slot with this type.
+    hooks = re.findall(r'/\* ([A-Za-z0-9_]+)::(SetWarningMessageHook) \*/\s*static void m\d+\([^)]*\) \{[^}]*?'
+                       r'steam_manual_(?:client|utils)_warning_hook\(c, self, args, (\d+)u\);', text, re.S)
+    for version, method, slot in hooks:
+        out.setdefault(version, (classes[version], {}))[1][int(slot)] = (method, 'void', ['void *', 'steam_stub_warning_hook'])
     return out
 
 
@@ -106,7 +112,8 @@ def generate():
              '#include <stdbool.h>', '#include <stdint.h>', '#include <stddef.h>', '#include <string.h>', '#include <time.h>',
              'void *steam_stub_interface(const char *version);',
              'int32_t steam_stub_ticket(void *buffer, int32_t capacity);',
-             'uint32_t steam_stub_app_id(void);']
+             'uint32_t steam_stub_app_id(void);',
+             'typedef void (*steam_stub_warning_hook)(int, const char *);']
     # Tables des interfaces : réponse de la fonction plate de même nom (RESPONSES) ;
     # emplacements sans méthode connue : 0.
     lines += ['', '/* Interfaces appelées par emplacement de vtable. */',
