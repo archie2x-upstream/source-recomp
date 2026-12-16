@@ -95,7 +95,8 @@ def _lower_base(op, args, nxt, Operand, Unsupported, here='c->eip'):
         except ValueError: immediate=None
         count=f'{immediate}u' if immediate is not None else f'({operand(source)}).q[0]'
         arithmetic=op.startswith('psra'); left=op.startswith('psll')
-        shifted=f'(int{width}_t)value.{field}[lane] >> count' if arithmetic else f'value.{field}[lane] {"<<" if left else ">>"} count'
+        # Both branches unsigned: GCC rejects an int/unsigned ?: under -Werror=sign-compare.
+        shifted=f'(uint{max(width,32)}_t)((int{width}_t)value.{field}[lane] >> count)' if arithmetic else f'value.{field}[lane] {"<<" if left else ">>"} count'
         saturated=f'0u - (uint{width}_t)((value.{field}[lane] >> {width-1}) & 1)' if arithmetic else '0'
         code=(f'{{ XMM value={operand(dst)}; uint64_t count={count}; '
               f'for(unsigned lane=0;lane<{128//width};++lane) c->xmm[{xmm(dst)}].{field}[lane] = '

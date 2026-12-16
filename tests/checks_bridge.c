@@ -19,16 +19,18 @@ RT_CHECK(dynamic_imports_dispatch_by_name) {
     assert(c.eax == 0x600d && fake_gl_calls == 1 && c.esp == 0x20010000);
 }
 
+#define TAG_WIND 0x57494e44u  // 'WIND'
+#define TAG_GLCX 0x474c4358u  // 'GLCX'
 RT_CHECK(handles_are_typed_and_reusable) {
     int x, y;
-    uint32_t h = rt_handle_new(&x, 'WIND'), g = rt_handle_new(&y, 'GLCX');
+    uint32_t h = rt_handle_new(&x, TAG_WIND), g = rt_handle_new(&y, TAG_GLCX);
     assert(h >= RT_HANDLE_BASE && g != h && !(h & 15));
-    assert(rt_handle_get(h, 'WIND') == &x && !rt_handle_get(h, 'GLCX'));
-    assert(rt_handle_find(&y, 'GLCX') == g && !rt_handle_find(&y, 'WIND'));
-    assert(!rt_handle_get(h + 4, 'WIND') && !rt_handle_get(0, 'WIND') && !rt_handle_new(NULL, 'WIND'));
-    assert(!rt_handle_free(h, 'GLCX') && rt_handle_free(h, 'WIND') == &x);
-    assert(!rt_handle_get(h, 'WIND') && rt_handle_new(&x, 'WIND') == h);  // slot reused
-    rt_handle_free(h, 'WIND'); rt_handle_free(g, 'GLCX');
+    assert(rt_handle_get(h, TAG_WIND) == &x && !rt_handle_get(h, TAG_GLCX));
+    assert(rt_handle_find(&y, TAG_GLCX) == g && !rt_handle_find(&y, TAG_WIND));
+    assert(!rt_handle_get(h + 4, TAG_WIND) && !rt_handle_get(0, TAG_WIND) && !rt_handle_new(NULL, TAG_WIND));
+    assert(!rt_handle_free(h, TAG_GLCX) && rt_handle_free(h, TAG_WIND) == &x);
+    assert(!rt_handle_get(h, TAG_WIND) && rt_handle_new(&x, TAG_WIND) == h);  // slot reused
+    rt_handle_free(h, TAG_WIND); rt_handle_free(g, TAG_GLCX);
 }
 
 RT_CHECK(st0_return_helper) {

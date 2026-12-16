@@ -5,6 +5,11 @@
 #pragma once
 #include "rt.h"
 #include <assert.h>
+#if defined(__GNUC__) && !defined(__clang__)
+// Fixture paths are short temporary folders: a path that did not fit would
+// fail its check, so GCC's warnings about possible PATH_MAX truncation do not apply.
+#pragma GCC diagnostic ignored "-Wformat-truncation"
+#endif
 typedef void (*rt_check_fn)(void);
 void rt_register_check(const char *name, rt_check_fn fn);
 #define RT_CHECK(fn) \
