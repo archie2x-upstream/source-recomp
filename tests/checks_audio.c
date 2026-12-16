@@ -1,8 +1,7 @@
 // SDL audio (rappel invité depuis le thread audio de SDL) et pont OpenAL.
 #include "checks.h"
 #include <SDL2/SDL.h>
-#include <OpenAL/al.h>
-#include <OpenAL/alc.h>
+#include "host_al.h"
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdio.h>

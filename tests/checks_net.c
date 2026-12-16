@@ -1,6 +1,11 @@
 // Sockets avec constantes et structures Linux i386 : aller-retour UDP et TCP
 // en boucle locale, select/poll, options, erreurs Linux et gethostbyname.
 #include "checks.h"
+#ifdef __APPLE__
+#define LOOPBACK_NAME "lo0"
+#else
+#define LOOPBACK_NAME "lo"
+#endif
 #include <fcntl.h>
 #include <stdarg.h>
 #include <unistd.h>
@@ -171,7 +176,7 @@ RT_CHECK(net_getifaddrs_loopback) {
         uint32_t addr = R32(i + 12), flags = R32(i + 8);
         assert(addr && (R16(addr) == 2 || R16(addr) == 10) && !R32(i + 24) && R32(i + 4));
         if (R16(addr) == 2 && R32(addr + 4) == loopback()) {
-            assert((flags & 0x8) && (flags & 0x1) && !strcmp(GPTR(R32(i + 4)), "lo0"));
+            assert((flags & 0x8) && (flags & 0x1) && !strcmp(GPTR(R32(i + 4)), LOOPBACK_NAME));
             uint32_t mask = R32(i + 16);
             assert(mask && R16(mask) == 2 && R32(mask + 4) == 0x000000ffu); // 255.0.0.0
             found = 1;
@@ -190,9 +195,10 @@ RT_CHECK(net_getsockopt_getpeername_shutdown) {
     W32(value, 1); assert(net_call("setsockopt", 5, (uint32_t)udp, 1, 6, value, 4) == 0); // SO_BROADCAST
     W32(value, 0); W32(len, 8);
     assert(net_call("getsockopt", 5, (uint32_t)udp, 1, 6, value, len) == 0 && R32(value) != 0 && R32(len) == 4);
-    W32(value, 0); W32(value + 4, 250000); assert(net_call("setsockopt", 5, (uint32_t)udp, 1, 20, value, 8) == 0);
+    // 200 ms: a whole number of ticks at HZ 100/250/300/1000 (Linux rounds to ticks).
+    W32(value, 0); W32(value + 4, 200000); assert(net_call("setsockopt", 5, (uint32_t)udp, 1, 20, value, 8) == 0);
     memset(GPTR(value), 0, 8); W32(len, 8);
-    assert(net_call("getsockopt", 5, (uint32_t)udp, 1, 20, value, len) == 0 && R32(len) == 8 && R32(value) == 0 && R32(value + 4) == 250000);
+    assert(net_call("getsockopt", 5, (uint32_t)udp, 1, 20, value, len) == 0 && R32(len) == 8 && R32(value) == 0 && R32(value + 4) == 200000);
     // getpeername sur une socket non connectée : ENOTCONN Linux (107).
     W32(len, 16); assert(net_call("getpeername", 3, (uint32_t)udp, b, len) == UINT32_MAX && net_errno() == 107);
     close(udp);

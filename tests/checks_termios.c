@@ -5,7 +5,11 @@
 #include <stdarg.h>
 #include <termios.h>
 #include <unistd.h>
+#ifdef __APPLE__
 #include <util.h>
+#else
+#include <pty.h>
+#endif
 
 #define STACK 0x20010000u
 #define BUFFER 0x20014000u

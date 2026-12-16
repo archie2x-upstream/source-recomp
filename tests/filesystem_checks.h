@@ -10,14 +10,14 @@ static void put_fixture(const char *path,const char *contents) {
 static void check_filesystem(void) {
     char root[]="/tmp/portal2-path-test-XXXXXX", path[PATH_MAX];
     assert(mkdtemp(root));
-    char game[PATH_MAX],linux[PATH_MAX],user[PATH_MAX];
+    char game[PATH_MAX],linux_dir[PATH_MAX],user[PATH_MAX];
     snprintf(game,sizeof(game),"%s/game",root); assert(!mkdir(game,0755));
-    snprintf(linux,sizeof(linux),"%s/linux",root); assert(!mkdir(linux,0755));
+    snprintf(linux_dir,sizeof(linux_dir),"%s/linux",root); assert(!mkdir(linux_dir,0755));
     snprintf(user,sizeof(user),"%s/user",root);
     snprintf(path,sizeof(path),"%s/config.cfg",game); put_fixture(path,"original");
     char source[PATH_MAX]; strcpy(source,path);
-    snprintf(path,sizeof(path),"%s/launcher.so",linux); put_fixture(path,"ELF");
-    assert(!rt_paths_init(game,linux,user));
+    snprintf(path,sizeof(path),"%s/launcher.so",linux_dir); put_fixture(path,"ELF");
+    assert(!rt_paths_init(game,linux_dir,user));
     char canonical[PATH_MAX]; assert(realpath(game,canonical));
     assert(!strcmp(rt_read_path(game),game)); // overlay root cannot hide assets
     snprintf(path,sizeof(path),"%s/launcher.so",game);
@@ -71,6 +71,6 @@ static void check_filesystem(void) {
     assert(rt_shim(&c,"stpcpy") && c.eax==0x20009208 && !strcmp(GPTR(0x20009200),"aa/bb/cc"));
     assert(!unlink(write)); assert(!rmdir(user));
     assert(!unlink(source));assert(!rmdir(game));
-    snprintf(path,sizeof(path),"%s/launcher.so",linux);assert(!unlink(path));
-    assert(!rmdir(linux));assert(!rmdir(root));
+    snprintf(path,sizeof(path),"%s/launcher.so",linux_dir);assert(!unlink(path));
+    assert(!rmdir(linux_dir));assert(!rmdir(root));
 }
