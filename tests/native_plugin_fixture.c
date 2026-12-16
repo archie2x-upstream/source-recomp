@@ -15,9 +15,9 @@
 int fixture_init_calls;
 int fixture_events_calls;
 
+#ifndef REFUSE
 static const RtPluginHost *host;
 
-#ifndef REFUSE
 static void add(void *cpu, uint32_t args, void *data) {
     (void)data;
     uint32_t a, b;
@@ -32,11 +32,11 @@ static void events(void *user) { fixture_events_calls += (int)(intptr_t)user; }
 int rt_native_plugin_init(const RtPluginHost *table, RtPlugin *plugin) {
     ++fixture_init_calls;
     if (table->version < RT_PLUGIN_HOST_VERSION || table->size < sizeof(RtPluginHost)) return 1;
-    host = table;
     table->set_events_hook(plugin, events, (void *)(intptr_t)1);
 #ifdef REFUSE
     return 1;
 #else
+    host = table;
     table->export_symbol(plugin, NAME "_add", table->define(NAME ":add", add, NULL));
     return 0;
 #endif

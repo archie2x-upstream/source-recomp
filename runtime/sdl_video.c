@@ -287,7 +287,8 @@ static int hidden_windows(void) { return RT_ENV_FLAG("P2_HIDDEN_WINDOWS"); }
 #if RT_HOST_MACOS
 #include <objc/message.h>
 #endif
-static int display_scale_value, display_scale_forced, window_scale_value = 1;
+static int display_scale_value, window_scale_value = 1;
+static int display_scale_forced __attribute__((unused));   // lu sur macOS seulement
 
 static int retina_enabled(void) {
 #if TARGET_OS_IPHONE
