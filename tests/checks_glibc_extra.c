@@ -4,6 +4,7 @@
 #include "checks.h"
 #include <fcntl.h>
 #include <stdarg.h>
+#include <stdlib.h>
 #include <unistd.h>
 
 #define STACK 0x20010000u

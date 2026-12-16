@@ -3,6 +3,7 @@
 #include "checks.h"
 #include <ctype.h>
 #include "posix.h"
+#include "host.h"
 #include "game_data.h"
 #include <errno.h>
 #include <fcntl.h>
@@ -580,7 +581,8 @@ RT_CHECK(posix_translated_miles_plugins_are_visible) {
     put_bytes("bin/linux32/mssmp3.asi", testpe_file, testpe_file_size);  // nom non traduit ici
     put(game, "bin/linux32/engine.dll", "PE");
     assert(rt_read_path(game_path("bin/linux32/testpe.asi")));
-    assert(rt_read_path(game_path("BIN/Linux32/TESTPE.ASI")));          // volume insensible à la casse
+    if (rt_host_case_insensitive(game))
+        assert(rt_read_path(game_path("BIN/Linux32/TESTPE.ASI")));      // volume insensible à la casse
     errno = 0;
     assert(!rt_read_path(game_path("bin/testpe.asi")) && errno == ENOENT);
     assert(!rt_read_path(game_path("bin/linux32/mssmp3.asi")));
@@ -607,7 +609,7 @@ RT_CHECK(posix_translated_miles_plugins_are_visible) {
 
 RT_CHECK(posix_case_variants_of_root_and_listing_cache) {
     setup();
-    if (pathconf(game, _PC_CASE_SENSITIVE) == 0) {
+    if (rt_host_case_insensitive(game)) {
         // Variante de casse de la racine (correcteur de casse de Source) : même fichier.
         char variant[PATH_MAX]; snprintf(variant, sizeof(variant), "%s/a.txt", game);
         for (char *p = variant; *p; ++p) *p = (char)tolower((unsigned char)*p);

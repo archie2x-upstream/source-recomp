@@ -1,6 +1,7 @@
 // Pont FreeType/Fontconfig : appels au format cdecl i386 sur la pile invitée,
 // miroirs FT_FaceRec/FT_GlyphSlotRec/FcFontSet comparés à FreeType hôte.
 #include "checks.h"
+#include "host.h"
 #include <ft2build.h>
 #include FT_FREETYPE_H
 #include <fontconfig/fontconfig.h>
@@ -30,7 +31,8 @@ static uint32_t gstr(uint32_t at, const char *s) { memcpy(GPTR(at), s, strlen(s)
 static const char *test_font(void) {
     static const char *candidates[] = {"/System/Library/Fonts/Supplemental/Arial.ttf",
                                        "/System/Library/Fonts/Supplemental/Verdana.ttf",
-                                       "/System/Library/Fonts/Geneva.ttf"};
+                                       "/System/Library/Fonts/Geneva.ttf",
+                                       "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"};
     for (unsigned i = 0; i < sizeof(candidates) / sizeof(*candidates); ++i) {
         FILE *f = fopen(candidates[i], "rb");
         if (f) { fclose(f); return candidates[i]; }
@@ -390,6 +392,7 @@ RT_CHECK(fonts_fontconfig_app_font_and_current_config) {
 // la langue de l'environnement.
 RT_CHECK(fonts_fontconfig_cjk_fallback_families) {
     assert(call("FcInit", 0) == 1);
+#if RT_HOST_MACOS   // ailleurs, les familles demandées par le jeu restent telles quelles
     uint32_t p = call("FcPatternCreate", 0);
     assert(call("FcPatternAdd", 6, p, gstr(STRINGS, "family"), FcTypeString, gstr(STRINGS + 64, "Noto Sans CJK KR"), 0, 0) == 1);
     assert(call("FcPatternAdd", 6, p, STRINGS, FcTypeString, gstr(STRINGS + 128, "Twemoji"), 0, 1) == 1);
@@ -412,11 +415,13 @@ RT_CHECK(fonts_fontconfig_cjk_fallback_families) {
     assert(FT_Get_Char_Index(face, 0xAC00));   // 가
     FT_Done_Face(face); FT_Done_FreeType(lib);
     call("FcPatternDestroy", 1, match);
+    call("FcPatternDestroy", 1, p);
+#endif
 
     // Sans famille CJK, la même substitution (FcMatchPattern) donne les mêmes
     // familles que Fontconfig appelé directement sur l'hôte : rien n'est ajouté.
     uint32_t q = call("FcPatternCreate", 0);
-    assert(call("FcPatternAdd", 6, q, STRINGS, FcTypeString, gstr(STRINGS + 64, "Verdana"), 0, 0) == 1);
+    assert(call("FcPatternAdd", 6, q, gstr(STRINGS, "family"), FcTypeString, gstr(STRINGS + 64, "Verdana"), 0, 0) == 1);
     assert(call("FcPatternAdd", 6, q, STRINGS, FcTypeString, gstr(STRINGS + 128, "Noto Sans"), 0, 1) == 1);
     assert(call("FcConfigSubstitute", 3, 0, q, FcMatchPattern) == 1);
     FcPattern *host = FcPatternCreate();
@@ -432,5 +437,4 @@ RT_CHECK(fonts_fontconfig_cjk_fallback_families) {
     assert(n > 2 && call("FcPatternGetString", 4, q, STRINGS, n, SCRATCH) == FcResultNoId);
     FcPatternDestroy(host);
     call("FcPatternDestroy", 1, q);
-    call("FcPatternDestroy", 1, p);
 }

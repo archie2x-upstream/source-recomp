@@ -3,7 +3,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <sys/sysctl.h>
+#include "host.h"
 #include <unistd.h>
 
 #define STACK 0x20010000u
@@ -32,8 +32,8 @@ static size_t guest_read(const char *path, char *out, size_t size) {
 RT_CHECK(procfs_meminfo_reports_host_memory) {
     char text[2048];
     assert(guest_read("/proc/meminfo", text, sizeof(text)) > 0);
-    unsigned long long total = 0; size_t size = sizeof(total);
-    assert(!sysctlbyname("hw.memsize", &total, &size, NULL, 0));
+    uint64_t total = rt_host_memory();
+    assert(total);
     unsigned long long kb = 0;
     assert(sscanf(text, "MemTotal: %llu kB", &kb) == 1 && kb == total / 1024);
     assert(strstr(text, "\nMemFree:") && strstr(text, "\nSwapTotal:"));
