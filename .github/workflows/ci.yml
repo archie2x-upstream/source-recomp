@@ -37,3 +37,32 @@ jobs:
           python-version: '3.9'
       - name: Python tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
+  # Linux ARM64 host: the runtime checks only; the Python tests are macOS-specific for now.
+  linux-arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    env:
+      CC: clang
+      SDL_AUDIODRIVER: dummy
+      SDL_VIDEODRIVER: offscreen
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install host libraries
+        # Two font families: checks_fonts.c expects more than ten fonts.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang llvm pkg-config libsdl2-dev libfreetype-dev \
+            libfontconfig-dev libopenal-dev libgl-dev fonts-dejavu-core fonts-liberation
+          # tools/lift.py reads LLVM's objdump output, not GNU's.
+          mkdir -p "$RUNNER_TEMP/llvm" && ln -s "$(command -v llvm-objdump)" "$RUNNER_TEMP/llvm/objdump"
+          echo "$RUNNER_TEMP/llvm" >> "$GITHUB_PATH"
+      - name: Runtime checks
+        run: make -j4 CC=clang build/abi-smoke && ./build/abi-smoke
+      - name: Runtime checks under UBSan
+        # Clang 17 and later also check C function types under "undefined"; the fake Direct3D
+        # objects of checks_d3d9.c are called through compatible but different ones.
+        run: |
+          make -j4 CC=clang build/abi-smoke-ubsan \
+            UBSAN_FLAGS="-O1 -fsanitize=undefined -fno-sanitize=function -fno-sanitize-recover=all"
+          ./build/abi-smoke-ubsan
