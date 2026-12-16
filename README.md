@@ -456,6 +456,12 @@ Details, manual setup and what differs from Portal 2:
   decodes the MP3 voice lines with them). They come with the Linux game data
   (`download_depot 620 621`); a Windows copy may lack them. Portal's come with
   its Linux depot (`download_depot 400 404`).
+- **"OUT OF MEMORY" on the first launch, with many Workshop chambers**:
+  Portal 2 downloads every chamber you subscribed to at startup and keeps
+  them in memory (as reported in #72); the recompiled game has about 1.5 GB for
+  that and everything else. Each launch saves some chambers to disk
+  and later launches skip them, so starting again until it stops happening
+  works; unsubscribing from chambers you no longer play avoids it.
 - **iPhone app stops launching after a week**: free Apple accounts give
   7-day profiles and allow 3 sideloaded apps; re-run `./setup.sh --ios`.
 - **Logs**: Mac, `~/Library/Logs/Portal2Natif.log` (and
