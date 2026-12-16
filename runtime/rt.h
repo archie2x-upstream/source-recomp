@@ -37,7 +37,11 @@ extern uint8_t *M;   // base hôte de l'espace d'adressage invité (4 Go réserv
 // pointeur CPU après leur retour (shim_cpu et once_cpu sont restaurés).
 // Sans cette garantie, clang considère `c` comme échappé dès le premier
 // appel et suppose qu'une écriture invitée peut modifier *c.
+#if defined(__has_attribute) && __has_attribute(noescape)
 #define RT_NOESCAPE __attribute__((noescape))
+#else
+#define RT_NOESCAPE // GCC: no such attribute
+#endif
 
 typedef void (*gfn)(CPU *);
 void rt_dispatch(RT_NOESCAPE CPU *c, uint32_t target);                       // appelle le code invité à target

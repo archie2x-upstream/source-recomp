@@ -2,11 +2,11 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "checks.h"
 #include "cpu_checks.h"
 #include "vm_checks.h"
 #include "filesystem_checks.h"
 #include "thread_checks.h"
-#include "checks.h"
 
 // Grows on demand: a fixed size broke make check once the checks passed it.
 static struct check_entry { const char *name; rt_check_fn fn; } *checks;
