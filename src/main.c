@@ -1,5 +1,6 @@
 #include "modules.h"
 #include "game_data.h"
+#include "host.h"
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -45,15 +46,15 @@ int main(int argc, char **argv) {
     // Qualité de service d'un jeu au premier plan : sans elle (lancé depuis un
     // terminal), macOS place souvent le thread principal sur un cœur économie
     // (cadence bimodale mesurée : ~200 ou ~240 images/s selon les lancements).
-    pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
+    rt_host_main_thread_interactive();
     setvbuf(stdout, NULL, _IOLBF, 0);   // journal lisible même si le processus meurt
-    const char *images = NULL, *game = NULL, *linux = NULL, *user = NULL;
+    const char *images = NULL, *game = NULL, *linux_files = NULL, *user = NULL;
     int first = 1, check_data = 0;
     while (first < argc) {
         if (!strcmp(argv[first], "--check-game-data")) { check_data = 1; ++first; }
         else if (!strcmp(argv[first], "--images") && first + 1 < argc) { images = argv[first + 1]; first += 2; }
         else if (!strcmp(argv[first], "--game-dir") && first + 1 < argc) { game = argv[first + 1]; first += 2; }
-        else if (!strcmp(argv[first], "--linux-root") && first + 1 < argc) { linux = argv[first + 1]; first += 2; }
+        else if (!strcmp(argv[first], "--linux-root") && first + 1 < argc) { linux_files = argv[first + 1]; first += 2; }
         else if (!strcmp(argv[first], "--user-dir") && first + 1 < argc) { user = argv[first + 1]; first += 2; }
         else if (!strcmp(argv[first], "--program") && first + 1 < argc) { program_name = argv[first + 1]; first += 2; }
         else if (!strcmp(argv[first], "--")) { ++first; break; }
@@ -62,7 +63,7 @@ int main(int argc, char **argv) {
     if ((!images && !check_data) || !game) { fprintf(stderr, "usage: %s [--check-game-data | --images /absolute/prep] --game-dir /path/to/game -- [game arguments]\n", argv[0]); return 2; }
     int map_tool = !strcmp(program_name, "vbsp_linux") || !strcmp(program_name, "vvis_dll.so") || !strcmp(program_name, "vrad_dll.so");
     rt_paths_set_program(program_name);
-    if (linux && user && rt_paths_init(game, linux, user)) { perror("game paths"); return 2; }
+    if (linux_files && user && rt_paths_init(game, linux_files, user)) { perror("game paths"); return 2; }
     if (rt_validate_game_data(program_name, game, stderr)) return 2;
     if (check_data) return 0;
     if (rt_init() || rt_load_images(images) || rt_map(0x70000000, 0x800000)) {

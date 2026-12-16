@@ -1,4 +1,4 @@
-// iOS : <mach/mach_vm.h> est refusé par le SDK. rt.c ne s'en sert que pour
+// iOS : <mach/mach_vm.h> est refusé par le SDK. host_darwin.c ne s'en sert que pour
 // mach_vm_region (diagnostic de lisibilité) : équivalent vm_region_64, de même
 // signature sur arm64 (adresses et tailles 64 bits).
 #pragma once

@@ -29,7 +29,7 @@
 #include "posix.h"   // rt_environ_sync : environ invité recopié après setenv
 #include "host_gl.h"   // OpenGL.framework (macOS) ou gl4es (iOS)
 #include "frame_times.h"
-#include <mach/mach_time.h>
+#include "host.h"
 void rt_gl_timing_add(uint64_t ticks);
 void rt_gl_pass_frame(void);
 void fps_overlay_frame(int drawable_width, int drawable_height);
@@ -49,7 +49,7 @@ _Static_assert(SDL_WINDOW_VULKAN == 0x10000000 && SDL_WINDOW_METAL == 0x20000000
 #define WINDOW(i) ((SDL_Window *)rt_handle_require(c, rt_arg32(c, i), RT_SDL_WINDOW, "SDL_Window"))
 
 static void require_main_thread(CPU *c, const char *what) {
-    if (!pthread_main_np()) rt_trap(c, c->eip, what);
+    if (!rt_host_is_main_thread()) rt_trap(c, c->eip, what);
 }
 
 static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
@@ -243,14 +243,14 @@ static void diagnose_frame(SDL_Window *w) {
 // chaque image, résultats lus avec quelques images de retard), journalisé
 // toutes les 120 images avec le temps CPU entre deux échanges.
 static void gpu_timing_frame(void) {
-#if !TARGET_OS_IPHONE   // gl4es : pas de GL_TIME_ELAPSED (requêtes d'occlusion seulement)
+#if RT_HOST_MACOS   // gl4es : pas de GL_TIME_ELAPSED (requêtes d'occlusion seulement)
     static int active;
     static GLuint queries[8];
     static unsigned issued, read;
     static double gpu_ms, cpu_ms; static unsigned samples; static uint64_t last;
     if (!RT_ENV_FLAG("P2_GPU_TIMING")) return;
-    static mach_timebase_info_data_t base;
-    if (!base.denom) { mach_timebase_info(&base); glGenQueries(8, queries); }
+    static RtHostTimebase base;
+    if (!base.denom) { rt_host_timebase(&base); glGenQueries(8, queries); }
     if (active) { glEndQuery(GL_TIME_ELAPSED_EXT); ++issued; active = 0; }
     while (read < issued) {
         GLint ready = 0; glGetQueryObjectiv(queries[read % 8], GL_QUERY_RESULT_AVAILABLE, &ready);
@@ -259,7 +259,7 @@ static void gpu_timing_frame(void) {
         glGetQueryObjectui64vEXT(queries[read % 8], GL_QUERY_RESULT, &ns);
         gpu_ms += (double)ns / 1e6; ++samples; ++read;
     }
-    uint64_t now = mach_absolute_time();
+    uint64_t now = rt_host_ticks();
     if (last) cpu_ms += (double)(now - last) * base.numer / base.denom / 1e6;
     last = now;
     if (samples >= 120) {
@@ -284,7 +284,9 @@ static int hidden_windows(void) { return RT_ENV_FLAG("P2_HIDDEN_WINDOWS"); }
 // basculée à chaud ; tailles, positions et coordonnées de souris vues par le
 // jeu sont converties. P2_RETINA=0 désactive tout (comportement d'origine).
 #include <SDL2/SDL_syswm.h>
+#if RT_HOST_MACOS
 #include <objc/message.h>
+#endif
 static int display_scale_value, display_scale_forced, window_scale_value = 1;
 
 static int retina_enabled(void) {
@@ -299,7 +301,7 @@ static int retina_enabled(void) {
 // Échelle de l'écran principal, mesurée une fois sur une petite fenêtre cachée.
 int rt_sdl_display_scale(void) {
     if (display_scale_value) return display_scale_value;
-    if (!retina_enabled() || !SDL_WasInit(SDL_INIT_VIDEO) || !pthread_main_np()) return 1;
+    if (!retina_enabled() || !SDL_WasInit(SDL_INIT_VIDEO) || !rt_host_is_main_thread()) return 1;
     int scale = 1;
     SDL_Window *probe = SDL_CreateWindow("", 0, 0, 64, 64, SDL_WINDOW_HIDDEN | SDL_WINDOW_ALLOW_HIGHDPI);
     if (probe) {
@@ -352,7 +354,7 @@ int rt_sdl_notch_height(int height, int frame_h, int visible_top, double safe_to
     return visible_top;
 }
 
-#if !TARGET_OS_IPHONE
+#if RT_HOST_MACOS
 // Mesurée à la première demande pour chaque écran, barre des menus visible, puis
 // gardée : en plein écran la barre se masque et la zone visible gagne un point
 // que la fenêtre ne reçoit pas. Sans encoche (écrans externes, Mac plus anciens),
@@ -365,7 +367,7 @@ static int fullscreen_height(int display, int height) {
     if (display_scale_forced || display < 0 || display >= 8) return height;
     int full = __atomic_load_n(&cached[display][0], __ATOMIC_ACQUIRE);
     if (full) return height == full ? __atomic_load_n(&cached[display][1], __ATOMIC_RELAXED) : height;
-    if (!pthread_main_np()) return height;
+    if (!rt_host_is_main_thread()) return height;
     const char *driver = SDL_GetCurrentVideoDriver();
     if (!driver || strcmp(driver, "cocoa")) return height;
     SDL_Rect bounds;
@@ -431,7 +433,7 @@ void rt_sdl_synthetic_click_consumed(const SDL_Event *e) {
     else if (e->type == SDL_MOUSEBUTTONUP) synthetic_down &= ~mask, synthetic_held &= ~mask;
 }
 
-#if !TARGET_OS_IPHONE
+#if RT_HOST_MACOS
 #include <objc/runtime.h>
 static IMP send_event_original, send_event_appkit;
 static SEL type_selector, click_count_selector;
@@ -498,16 +500,16 @@ static void set_backing(SDL_Window *window, int scale) {
     if (scale == window_scale_value) return;
     window_scale_value = scale;
     fprintf(stderr, "[sdl] Retina: window scale %d\n", scale);
+#if RT_HOST_MACOS
     SDL_SysWMinfo info;
     SDL_VERSION(&info.version);
-#if TARGET_OS_IPHONE
-    (void)window;
-#else
     if (display_scale_forced || !SDL_GetWindowWMInfo(window, &info) || info.subsystem != SDL_SYSWM_COCOA) return;
     id view = ((id (*)(id, SEL))objc_msgSend)((id)info.info.cocoa.window, sel_registerName("contentView"));
     ((void (*)(id, SEL, BOOL))objc_msgSend)(view, sel_registerName("setWantsBestResolutionOpenGLSurface:"), scale > 1);
     id context = ((id (*)(id, SEL))objc_msgSend)((id)objc_getClass("NSOpenGLContext"), sel_registerName("currentContext"));
     if (context) ((void (*)(id, SEL))objc_msgSend)(context, sel_registerName("update"));
+#else
+    (void)window;
 #endif
 }
 
@@ -535,7 +537,7 @@ static void log_geometry(SDL_Window *window, const char *why) {
     SDL_GetDisplayBounds(0, &bounds);
     SDL_GetDisplayUsableBounds(0, &usable);
     double inset[4] = {0};
-#if !TARGET_OS_IPHONE   // iOS : pas de fenêtre Cocoa (zone sûre gérée par ios/sdl_ios.m)
+#if RT_HOST_MACOS   // iOS : pas de fenêtre Cocoa (zone sûre gérée par ios/sdl_ios.m)
     SDL_SysWMinfo info;
     SDL_VERSION(&info.version);
     if (!display_scale_forced && SDL_GetWindowWMInfo(window, &info) && info.subsystem == SDL_SYSWM_COCOA) {
@@ -582,6 +584,7 @@ static SDL_Window *create_window(const char *title, int x, int y, int w, int h, 
 #if TARGET_OS_IPHONE
 #include "metal_ios.h"
 #endif
+#if RT_HOST_METAL
 typedef struct MetalView { SDL_Window *window; SDL_MetalView view; struct MetalView *next; } MetalView;
 static MetalView *metal_views;
 
@@ -598,7 +601,7 @@ static MetalView *find_metal_view(SDL_Window *window) {
     return v;
 }
 static MetalView *create_metal_view(SDL_Window *window) {
-    if (!pthread_main_np() || !(SDL_GetWindowFlags(window) & SDL_WINDOW_METAL)) return NULL;
+    if (!rt_host_is_main_thread() || !(SDL_GetWindowFlags(window) & SDL_WINDOW_METAL)) return NULL;
     SDL_MetalView view = SDL_Metal_CreateView(window);
     MetalView *v = view ? malloc(sizeof(*v)) : NULL;
     if (!v) {
@@ -668,11 +671,24 @@ void *rt_sdl_metal_view_window(void *view) {
     pthread_mutex_unlock(&lock);
     return w;
 }
+#else
+uint32_t rt_sdl_window_flags(uint32_t guest_flags) { return guest_flags; }
+static void create_metal_view(SDL_Window *window) { (void)window; }
+static void destroy_metal_view(SDL_Window *window) { (void)window; }
+void *rt_sdl_metal_window(void) { return NULL; }
+void *rt_sdl_metal_layer(void *window, uint32_t *width, uint32_t *height) {
+    (void)window; (void)width; (void)height; return NULL;
+}
+void *rt_sdl_metal_view(void *window, uint32_t *width, uint32_t *height) {
+    (void)window; (void)width; (void)height; return NULL;
+}
+void *rt_sdl_metal_view_window(void *view) { (void)view; return NULL; }
+#endif
 
 unsigned rt_sdl_game_modes(uint32_t (*modes)[3], unsigned capacity) {
     int temporary = 0;
     if (!SDL_WasInit(SDL_INIT_VIDEO)) {
-        if (!pthread_main_np() || SDL_InitSubSystem(SDL_INIT_VIDEO)) return 0;
+        if (!rt_host_is_main_thread() || SDL_InitSubSystem(SDL_INIT_VIDEO)) return 0;
         temporary = 1;
     }
     unsigned count = 0;
@@ -749,7 +765,7 @@ static int sdl_video(CPU *c, const char *name) {
     if (!strcmp(n, "Init") || !strcmp(n, "InitSubSystem")) {
         uint32_t flags = rt_arg32(c, 0);
         if (flags & SDL_INIT_VIDEO) require_main_thread(c, "SDL video must be initialized on the macOS main thread");
-#if !TARGET_OS_IPHONE
+#if RT_HOST_MACOS
         // Touche maintenue : répétition, pas le menu d'accents de macOS (issue #38).
         // Lu par SDL3 avant l'enregistrement de NSApp ; une valeur déjà posée par
         // le joueur dans l'environnement est gardée.
@@ -760,7 +776,7 @@ static int sdl_video(CPU *c, const char *name) {
         if (flags & SDL_INIT_VIDEO) setenv("SDL_WINDOW_ACTIVATE_WHEN_RAISED", "0", 0);
 #endif
         r = (uint32_t)(!strcmp(n, "Init") ? SDL_Init(flags) : SDL_InitSubSystem(flags));
-#if !TARGET_OS_IPHONE
+#if RT_HOST_MACOS
         if ((flags & SDL_INIT_VIDEO) && r == 0) filter_synthetic_clicks();
 #endif
     } else if (!strcmp(n, "QuitSubSystem")) SDL_QuitSubSystem(rt_arg32(c, 0));
@@ -904,14 +920,18 @@ static int sdl_video(CPU *c, const char *name) {
         fprintf(stderr, "[sdl] SDL_GL_SetAttribute(%s, %#x) = %d\n", gl_attribute_name(attribute), value, (int)r);
     } else if (!strcmp(n, "GL_CreateContext")) {
         require_main_thread(c, "SDL_GL_CreateContext must run on the macOS main thread");
+        int sharing = 0;
+        SDL_GL_GetAttribute(SDL_GL_SHARE_WITH_CURRENT_CONTEXT, &sharing);
+        void *shared = sharing ? SDL_GL_GetCurrentContext() : NULL;
         SDL_GLContext context = SDL_GL_CreateContext(WINDOW(0));
+        if (context) rt_host_gl_register(context, shared);
         if (context && !(r = rt_handle_new(context, RT_SDL_GLCONTEXT))) {
-            SDL_GL_DeleteContext(context); rt_trap(c, c->eip, "SDL: handle table full");
+            rt_host_gl_unregister(context); SDL_GL_DeleteContext(context); rt_trap(c, c->eip, "SDL: handle table full");
         }
         if (!context) fprintf(stderr, "[sdl] SDL_GL_CreateContext failed: %s\n", SDL_GetError());
     } else if (!strcmp(n, "GL_DeleteContext")) {
         SDL_GLContext context = rt_handle_require(c, rt_arg32(c, 0), RT_SDL_GLCONTEXT, "SDL_GLContext");
-        if (context) { rt_handle_free(rt_arg32(c, 0), RT_SDL_GLCONTEXT); SDL_GL_DeleteContext(context); }
+        if (context) { rt_host_gl_unregister(context); rt_handle_free(rt_arg32(c, 0), RT_SDL_GLCONTEXT); SDL_GL_DeleteContext(context); }
     } else if (!strcmp(n, "GL_MakeCurrent")) {
         SDL_Window *w = WINDOW(0);
         r = (uint32_t)SDL_GL_MakeCurrent(w, rt_handle_require(c, rt_arg32(c, 1), RT_SDL_GLCONTEXT, "SDL_GLContext"));
@@ -931,9 +951,9 @@ static int sdl_video(CPU *c, const char *name) {
         diagnose_frame(w);
         gpu_timing_frame();
         unsigned saved = rt_guest_suspend();   // la synchronisation verticale peut bloquer
-        uint64_t start = mach_absolute_time();
+        uint64_t start = rt_host_ticks();
         SDL_GL_SwapWindow(w);
-        rt_gl_timing_add(mach_absolute_time() - start);
+        rt_gl_timing_add(rt_host_ticks() - start);
         rt_gl_pass_frame();
         rt_guest_resume(saved);
         if (frame_start) rt_frame_times_record('g', frame_start);

@@ -25,8 +25,8 @@
 #include <pthread.h>
 #include <stdlib.h>
 #include <strings.h>
-#include <TargetConditionals.h>
 #include <unistd.h>
+#include "host.h"
 
 #define KIND_LIBRARY 0x46544c42u  // 'FTLB'
 #define KIND_CONFIG  0x46434346u  // 'FCCF'
@@ -524,9 +524,10 @@ static const char *cjk_fallback(const char *family) {
 
 // Avant FcConfigSubstitute(FcMatchPattern) : le motif ne contient que les
 // familles de l'invité (FcPatternAdd, liaison forte), qu'on réécrit dans l'ordre.
-// Sur iOS, Fontconfig minimal : la même table est dans ses alias.
+// Sur iOS, Fontconfig minimal : la même table est dans ses alias. Sur Linux,
+// les polices demandées sont celles du système.
 static void add_cjk_fallbacks(FcPattern *p) {
-#if TARGET_OS_IPHONE
+#if !RT_HOST_MACOS
     (void)p; (void)cjk_fallback;
 #else
     FcChar8 *family;
