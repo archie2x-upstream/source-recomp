@@ -3,6 +3,7 @@
 #include "checks.h"
 #include <stdlib.h>
 uint64_t rt_gl_stream_unsync_writes(void);
+void rt_gl_share_forget(void *share);
 int rt_gl_stream_tracked(uint32_t name);
 __attribute__((constructor)) static void enable_stream_unsync(void) { setenv("P2_GL_STREAM_UNSYNC", "1", 0); }
 #include <OpenGL/OpenGL.h>
@@ -416,6 +417,17 @@ RT_CHECK(gl_stream_conservative_cases) {
     assert(rt_gl_stream_unsync_writes() == base + 1 || mine != theirs);             // état propre au share group
     W32(DATA, mine); gl("glDeleteBuffersARB", 2, 1, DATA);
     CGLSetCurrentContext(other); W32(DATA, theirs); gl("glDeleteBuffersARB", 2, 1, DATA);
+    // Groupe détruit avec un tampon vivant : miroir invité et état libérés, pas ceux des autres groupes.
+    current_context(); mine = new_buffer(GL_ARRAY_BUFFER, 64);
+    uint32_t my_mirror = gl("glMapBufferARB", 2, GL_ARRAY_BUFFER, GL_WRITE_ONLY);
+    CGLSetCurrentContext(other); theirs = new_buffer(GL_ARRAY_BUFFER, 64);
+    uint32_t their_mirror = gl("glMapBufferARB", 2, GL_ARRAY_BUFFER, GL_WRITE_ONLY);
+    assert(rt_heap_usable_size(my_mirror) && rt_heap_usable_size(their_mirror) && rt_gl_stream_tracked(theirs));
+    rt_gl_share_forget(CGLGetShareGroup(other));
+    assert(!rt_heap_usable_size(their_mirror) && !rt_gl_stream_tracked(theirs));
+    current_context();
+    assert(rt_heap_usable_size(my_mirror) && rt_gl_stream_tracked(mine));
+    W32(DATA, mine); gl("glDeleteBuffersARB", 2, 1, DATA);
     CGLSetCurrentContext(NULL); CGLDestroyContext(other);
     CGLSetCurrentContext(saved);
 }

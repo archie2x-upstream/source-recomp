@@ -67,8 +67,8 @@ int rt_frame_times_enabled(void) {
 void rt_frame_times_record(char renderer, uint64_t start) {
     uint64_t end = rt_frame_times_now();
     struct timespec cpu_time;
-    clock_gettime(CLOCK_THREAD_CPUTIME_ID, &cpu_time);
-    uint64_t cpu = (uint64_t)cpu_time.tv_sec * UINT64_C(1000000000) + cpu_time.tv_nsec;
+    uint64_t cpu = clock_gettime(CLOCK_THREAD_CPUTIME_ID, &cpu_time) ? 0 :
+                   (uint64_t)cpu_time.tv_sec * UINT64_C(1000000000) + cpu_time.tv_nsec;
     pthread_mutex_lock(&lock);
     if (fd >= 0) {
         if (sizeof(buffer) - used < 96) flush_locked();

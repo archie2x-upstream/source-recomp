@@ -846,6 +846,18 @@ void rt_gl_stream_forget(uint32_t name) {   // glDeleteBuffers : le nom pourra �
     if (!stream_enabled()) return;
     Stream *st = stream_state(name, 0); if (st) st->used = 2;
 }
+// Dernier contexte d'un groupe de partage détruit : ses tampons n'existent plus,
+// et l'adresse du groupe pourra être réutilisée par un autre.
+void rt_gl_share_forget(void *share) {
+    for (uint32_t i = 0; i < MIRROR_BUCKETS; ++i)
+        for (Mirror **p = &mirrors[i]; *p;) {
+            if ((void *)(*p)->share != share) { p = &(*p)->next; continue; }
+            Mirror *dead = *p; *p = dead->next;
+            rt_free(dead->guest); free(dead);
+        }
+    for (uint32_t i = 0; i < stream_capacity; ++i)
+        if (streams[i].used == 1 && (void *)streams[i].share == share) streams[i].used = 2;
+}
 static void stream_unknown(uint32_t target) {   // stockage considéré entièrement écrit
     Stream *st = stream_state(bound_buffer(target), 0);
     if (st) st->written_end = st->size;

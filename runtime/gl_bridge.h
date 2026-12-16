@@ -25,3 +25,4 @@ void *rt_gl_pack_compressed(CPU *c, uint32_t ptr, uint32_t target, int32_t level
 void *rt_gl_handle_arg(uint32_t handle);              // GLhandleARB (void * sur macOS)
 uint32_t rt_gl_handle_ret(CPU *c, void *handle);
 uint32_t rt_gl_iptr_ret(CPU *c, intptr_t value);
+void rt_gl_share_forget(void *share);                 // groupe de partage détruit : libère l'état de ses tampons
