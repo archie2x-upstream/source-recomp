@@ -538,8 +538,8 @@ profiles.
 - Releases: `tools/build_host_deps.sh` builds the prebuilt host libraries
   (then update `HOST_DEPS_*` in `setup.sh`), `tools/build_installer.sh` the
   installer app and its zip; see [docs/usage.md](docs/usage.md#releases).
-- CI (`.github/workflows/ci.yml`, macos-15): the Python tests, `abi-smoke`
-  and `abi-smoke-ubsan`. It cannot build the full game, whose files are not
+- CI (`.github/workflows/ci.yml`): the Python tests, `abi-smoke` and
+  `abi-smoke-ubsan` on macos-15; the last two also on Linux ARM64. It cannot build the full game, whose files are not
   in the repository.
 - Manual build, run and diagnostics: [docs/usage.md](docs/usage.md).
   Project rules and bridge conventions: [CLAUDE.md](CLAUDE.md).
@@ -550,6 +550,7 @@ profiles.
 - [docs/hl2.md](docs/hl2.md): Half-Life 2 and its episodes
 - [docs/portal1.md](docs/portal1.md): Portal (experimental)
 - [docs/ios.md](docs/ios.md): iOS port, controls, settings, back taps
+- [docs/linux.md](docs/linux.md): Linux ARM64 build
 - [docs/backtap.md](docs/backtap.md): back-tap detector, recordings and dataset
 - [docs/d3d9-bridge.md](docs/d3d9-bridge.md): Metal renderer (Direct3D 9 bridge)
 - [docs/steam.md](docs/steam.md): Steam bridge
