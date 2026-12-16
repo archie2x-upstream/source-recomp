@@ -4,13 +4,14 @@
 // pthread_cancel is deliberately not declared: it traps with an explicit reason
 // (asynchronous cancellation of AOT code cannot be honoured). Only weak
 // references exist in the game (libstdc++'s __gthread_active_p probe).
+#include <unistd.h>
 #include "modules.h"
 #include <errno.h>
 #include <pthread.h>
 #include <sched.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include <sys/sysctl.h>
+#include "host.h"
 #include <time.h>
 
 typedef struct ThreadAttr {
@@ -120,8 +121,7 @@ int rt_thread_shim(CPU *c,const char *name) {
         pthread_attr_t native_attr;error=pthread_attr_init(&native_attr);
         if(!error){
             error=pthread_attr_setstacksize(&native_attr,16*1024*1024);
-            // Threads du jeu (mixage audio, travaux) : même qualité de service que le thread principal.
-            if(!error)error=pthread_attr_set_qos_class_np(&native_attr,QOS_CLASS_USER_INTERACTIVE,0);
+            if(!error)error=rt_host_thread_attr_interactive(&native_attr);
             if(!error)error=pthread_create(&t->native,&native_attr,thread_entry,t);
             pthread_attr_destroy(&native_attr);
         }
@@ -159,7 +159,7 @@ int rt_thread_shim(CPU *c,const char *name) {
         // d'un autre thread ne sert qu'aux outils de débogage et n'est pas appliqué.
         uint32_t length=rt_string_length(c,rt_arg32(c,1));
         if(length>15){c->eax=RT_ERANGE;return 1;}
-        if(address==rt_thread_pointer(c))pthread_setname_np((const char *)GPTR(rt_arg32(c,1)));
+        if(address==rt_thread_pointer(c))rt_host_name_thread((const char *)GPTR(rt_arg32(c,1)));
         c->eax=0;
     } else if(!strcmp(name,"pthread_setaffinity_np")) {
         // Darwin has no CPU pinning on Apple silicon. The mask is validated as
@@ -167,8 +167,8 @@ int rt_thread_shim(CPU *c,const char *name) {
         Thread *t=find_thread(address);uint32_t size=rt_arg32(c,1);
         if(!(address==main_handle || (t && !t->joined && !t->finished))){c->eax=RT_ESRCH;return 1;}
         const uint8_t *mask=rt_span(c,rt_arg32(c,2),size);
-        int cpus=1;size_t length=sizeof(cpus);
-        if(sysctlbyname("hw.logicalcpu",&cpus,&length,NULL,0) || cpus<1)cpus=1;
+        long cpus=sysconf(_SC_NPROCESSORS_ONLN);
+        if(cpus<1)cpus=1;
         int any=0;for(uint32_t bit=0;bit<(uint32_t)cpus && bit/8<size;++bit)if(mask[bit/8]>>(bit%8)&1)any=1;
         c->eax=any?0:EINVAL;
     } else if(!strcmp(name,"pthread_getschedparam") || !strcmp(name,"pthread_setschedparam")) {

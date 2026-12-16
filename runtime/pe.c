@@ -10,6 +10,7 @@
 // de toutes ses sections de code sont ceux du fichier traduit, chaque mot
 // relocalisé valant exactement valeur_fichier + delta : une autre DLL, une
 // autre version ou une image incomplète est refusée et le transfert piège.
+#include "host.h"
 #include "rt.h"
 #include <pthread.h>
 #include <stdio.h>
@@ -217,8 +218,8 @@ int rt_pe_file_matches(const RtPeImage *image, const char *path) {
     for (unsigned i = 0; i < MAX_IMAGES; ++i)
         if (verdicts[i].image == image || (!slot && !verdicts[i].image)) slot = &verdicts[i];
     int known = slot && slot->image == image && slot->device == info.st_dev && slot->inode == info.st_ino &&
-                slot->size == info.st_size && slot->modified.tv_sec == info.st_mtimespec.tv_sec &&
-                slot->modified.tv_nsec == info.st_mtimespec.tv_nsec;
+                slot->size == info.st_size && slot->modified.tv_sec == info.RT_STAT_MTIME.tv_sec &&
+                slot->modified.tv_nsec == info.RT_STAT_MTIME.tv_nsec;
     int verdict = known ? slot->verdict : 0;
     pthread_mutex_unlock(&lock);
     if (known) { fclose(file); return verdict; }
@@ -227,7 +228,7 @@ int rt_pe_file_matches(const RtPeImage *image, const char *path) {
               rt_pe_hash(data, image->file_size) == image->file_hash;
     free(data);
     fclose(file);
-    struct timespec modified = info.st_mtimespec;
+    struct timespec modified = info.RT_STAT_MTIME;
     int settled = modified.tv_sec < now.tv_sec || (modified.tv_sec == now.tv_sec && modified.tv_nsec < now.tv_nsec);
     pthread_mutex_lock(&lock);
     if (slot) *slot = settled ? (FileVerdict){image, info.st_dev, info.st_ino, info.st_size, modified, verdict} : (FileVerdict){0};

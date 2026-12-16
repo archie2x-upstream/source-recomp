@@ -21,7 +21,6 @@
 #include "rt_locale.h"
 #include <errno.h>
 #include <stdlib.h>
-#include <xlocale.h>
 
 #define BAD ((uint32_t)-1)
 #define INCOMPLETE ((uint32_t)-2)

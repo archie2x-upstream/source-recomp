@@ -1,5 +1,5 @@
 #include "posix.h"
-#include <TargetConditionals.h>
+#include "host.h"
 #include <errno.h>
 #include <limits.h>
 #include <pthread.h>
@@ -91,13 +91,13 @@ int rt_paths_case_insensitive(void) { return insensitive[0] && insensitive[1] &&
 const char *rt_user_root(void) { return user_root; }
 const char *rt_game_root(void) { return game_root; }
 const char *rt_linux_root(void) { return linux_root; }
-int rt_paths_init(const char *game,const char *linux,const char *user) {
+int rt_paths_init(const char *game,const char *linux_files,const char *user) {
     ++generation;   // nouvelles racines : caches invalides
-    if(!realpath(game,game_root) || !realpath(linux,linux_root))return -1;
+    if(!realpath(game,game_root) || !realpath(linux_files,linux_root))return -1;
     if(absolute_path(user,user_root))return -1;
     if(mkdir(user_root,0755) && errno!=EEXIST)return -1;
     const char *roots[3]={game_root,linux_root,user_root};
-    for(int i=0;i<3;++i)insensitive[i]=pathconf(roots[i],_PC_CASE_SENSITIVE)==0;
+    for(int i=0;i<3;++i)insensitive[i]=rt_host_case_insensitive(roots[i]);
 #if TARGET_OS_IPHONE
     // iOS compare la casse même sur un volume insensible (bac à sable) : les
     // variantes du correcteur de casse de Source sont résolues ici et par

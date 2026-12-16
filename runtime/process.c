@@ -8,11 +8,10 @@
 // SHIMS: fork execvp popen pclose system _exit exit alarm uuid_generate mallinfo mount
 #include "posix.h"
 #include "modules.h"
-#include <TargetConditionals.h>
+#include "host.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
-#include <mach-o/dyld.h>
 #include <stdio.h>
 #include <pwd.h>
 #include <signal.h>
@@ -52,7 +51,7 @@ static int exec_map_tool(const char *file, char **original) {
     if (!program || !*rt_game_root()) return 0;
     char executable[PATH_MAX], compiler[PATH_MAX], images[PATH_MAX];
     uint32_t size = sizeof(executable);
-    if (_NSGetExecutablePath(executable, &size)) { errno = ENAMETOOLONG; return -1; }
+    if (rt_host_executable(executable, &size)) { errno = ENAMETOOLONG; return -1; }
     char *slash = strrchr(executable, '/');
     if (!slash) { errno = ENOENT; return -1; }
     *slash = 0;

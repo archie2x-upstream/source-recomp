@@ -15,7 +15,7 @@
 // Seuls les pointeurs hôtes renvoyés par GL (glMapBuffer, glGetString,
 // GLsync) demandent une copie ou un handle.
 #include <stdio.h>
-#include <mach/mach_time.h>
+#include "host.h"
 #include "gl_bridge.h"
 #include <stdarg.h>
 #include "host_gl.h"   // OpenGL.framework (macOS) ou gl4es (iOS)
@@ -86,7 +86,7 @@ static int glx_shim(CPU *c, const char *name) {
     pthread_mutex_unlock(&lock);
     if (!display || !empty) rt_trap(c, c->eip, "GLX : allocation impossible");
     if (!strcmp(name, "glXGetCurrentDisplay")) {
-        c->eax = CGLGetCurrentContext() ? display : 0;  // NULL sans contexte courant, comme GLX
+        c->eax = rt_host_gl_current_context() ? display : 0;  // NULL sans contexte courant, comme GLX
     } else {
         uint32_t dpy = R32(c->esp + 4);
         if (!rt_handle_get(dpy, GLX_DISPLAY_KIND)) rt_trap(c, c->eip, "glXQueryExtensionsString : display inconnu");
@@ -109,7 +109,7 @@ static int gl_shim(CPU *c, const char *name) {
     if (!entry) return 0;
     void *fn = host_function(entry);
     if (!fn) rt_trap(c, c->eip, "fonction GL absente de OpenGL.framework");
-    if (!CGLGetCurrentContext()) return gl_no_context(c, name);
+    if (!rt_host_gl_current_context()) return gl_no_context(c, name);
     return gl_execute(c, name, entry, fn);
 }
 // Sans contexte courant, le GL d'Apple déréférence un contexte nul ; la libGL
@@ -135,9 +135,9 @@ static _Atomic uint64_t *gl_ticks, *gl_counts;
 static uint64_t gl_timing_last, gl_timing_start;
 void rt_gl_timing_add(uint64_t ticks);
 static void gl_timing_report(void) {
-    static mach_timebase_info_data_t base;
-    if (!base.denom) mach_timebase_info(&base);
-    uint64_t now = mach_absolute_time();
+    static RtHostTimebase base;
+    if (!base.denom) rt_host_timebase(&base);
+    uint64_t now = rt_host_ticks();
     if (!gl_timing_start) { gl_timing_start = gl_timing_last = now; return; }
     if ((now - gl_timing_last) * base.numer / base.denom < 5000000000ull) return;
     gl_timing_last = now;
@@ -177,7 +177,7 @@ static int gl_call(CPU *c, const char *name, void *data) {
     const RtGlEntry *entry = data;
     void *fn = host_function(entry);
     if (!fn) rt_trap(c, c->eip, "fonction GL absente de OpenGL.framework");
-    if (!CGLGetCurrentContext()) return gl_no_context(c, name);
+    if (!rt_host_gl_current_context()) return gl_no_context(c, name);
     return gl_execute(c, name, entry, fn);
 }
 // Seul chemin d'exécution d'un thunk GL, premier appel compris (avant que
@@ -275,11 +275,11 @@ void rt_gl_pass_frame(void) {
     if (pass_state == -1) {
         const char *e = getenv("P2_PASS_TRACE");
         pass_state = e && *e ? 1 : 0;
-        mach_timebase_info_data_t base;
-        mach_timebase_info(&base);
-        if (pass_state) pass_deadline = mach_absolute_time() + (uint64_t)atol(e) * 1000000000ull * base.denom / base.numer;
+        RtHostTimebase base;
+        rt_host_timebase(&base);
+        if (pass_state) pass_deadline = rt_host_ticks() + (uint64_t)atol(e) * 1000000000ull * base.denom / base.numer;
     }
-    if (pass_state == 1 && mach_absolute_time() >= pass_deadline) { pass_state = 2; pass_index = 0; pass_len = 0; }
+    if (pass_state == 1 && rt_host_ticks() >= pass_deadline) { pass_state = 2; pass_index = 0; pass_len = 0; }
     else if (pass_state == 2) {
         pass_close();
         fprintf(stderr, "[passes] image complète :\n%.*s[passes] fin\n", (int)pass_len, pass_log ? pass_log : "");
@@ -329,15 +329,15 @@ static int gl_execute(CPU *c, const char *name, const RtGlEntry *entry, void *fn
     // P2_GL_TIMING : le chrono couvre aussi le suivi des tampons (stream_*), y
     // compris les glBufferSubData détournés qui ne passent pas par le thunk.
     int timing = __builtin_expect(gl_timing(), 0);
-    uint64_t start = timing ? mach_absolute_time() : 0;
+    uint64_t start = timing ? rt_host_ticks() : 0;
     if (kind != GL_KIND_OTHER && stream_enabled() && stream_before(c, kind)) {
-        if (timing) { gl_ticks[index] += mach_absolute_time() - start; ++gl_counts[index]; }
+        if (timing) { gl_ticks[index] += rt_host_ticks() - start; ++gl_counts[index]; }
         return 1;
     }
     if (__builtin_expect(blit_trace_start != -1, 0)) trace_gl(c, name);
     if (__builtin_expect(pass_state == 2, 0)) pass_trace(c, name);
     int handled = entry->thunk(c, fn);
-    if (timing) { gl_ticks[index] += mach_absolute_time() - start; ++gl_counts[index]; }
+    if (timing) { gl_ticks[index] += rt_host_ticks() - start; ++gl_counts[index]; }
     if (kind == GL_KIND_DATA && stream_enabled()) stream_after(c, kind);
     return handled;
 }
@@ -446,9 +446,9 @@ static uint64_t pixel_bytes(uint32_t format, uint32_t type) {
 
 typedef struct { GLenum row_length, skip_rows, skip_pixels, alignment, image_height, skip_images, row_bytes, binding; } PixelStore;
 static const PixelStore unpack_store = {GL_UNPACK_ROW_LENGTH, GL_UNPACK_SKIP_ROWS, GL_UNPACK_SKIP_PIXELS, GL_UNPACK_ALIGNMENT,
-                                        GL_UNPACK_IMAGE_HEIGHT, GL_UNPACK_SKIP_IMAGES, GL_UNPACK_ROW_BYTES_APPLE, GL_PIXEL_UNPACK_BUFFER_BINDING};
+                                        GL_UNPACK_IMAGE_HEIGHT, GL_UNPACK_SKIP_IMAGES, RT_GL_UNPACK_ROW_BYTES, GL_PIXEL_UNPACK_BUFFER_BINDING};
 static const PixelStore pack_store = {GL_PACK_ROW_LENGTH, GL_PACK_SKIP_ROWS, GL_PACK_SKIP_PIXELS, GL_PACK_ALIGNMENT,
-                                      GL_PACK_IMAGE_HEIGHT, GL_PACK_SKIP_IMAGES, GL_PACK_ROW_BYTES_APPLE, GL_PIXEL_PACK_BUFFER_BINDING};
+                                      GL_PACK_IMAGE_HEIGHT, GL_PACK_SKIP_IMAGES, RT_GL_PACK_ROW_BYTES, GL_PIXEL_PACK_BUFFER_BINDING};
 
 // Taille lue/écrite par GL pour une image w×h×d (d = 0 : image 2D, sans
 // SKIP_IMAGES ni IMAGE_HEIGHT), selon l'état de stockage des pixels.
@@ -467,7 +467,7 @@ static uint64_t image_bytes(CPU *c, const PixelStore *s, int32_t w, int32_t h, i
     uint64_t row, image, start = 0, part, total;
     CHECKED(mul, row_length, pixel, &row);
     row = (row + alignment - 1) / alignment * alignment;
-    if (integer(s->row_bytes) > 0) row = (uint64_t)integer(s->row_bytes);  // APPLE_row_bytes
+    if (s->row_bytes && integer(s->row_bytes) > 0) row = (uint64_t)integer(s->row_bytes);  // APPLE_row_bytes
     uint64_t rows = integer(s->image_height) > 0 && is3d ? (uint64_t)integer(s->image_height) : (uint64_t)h;
     CHECKED(mul, rows, row, &image);
     uint64_t skip_rows = integer(s->skip_rows) > 0 ? (uint64_t)integer(s->skip_rows) : 0;
@@ -554,7 +554,7 @@ int rt_gl_manual_glGetString(CPU *c, void *fn) {
 // Limites : coût d'une copie complète par mappage ; écritures invitées non
 // visibles par GL avant flush/démap (togl n'en dépend pas : APPLE_flush_buffer_range).
 typedef struct Mirror {
-    CGLShareGroupObj share; uint32_t name;
+    RtHostGLShareGroup share; uint32_t name;
     uint32_t guest, capacity;
     void *host; uint64_t length;
     int mapped, writable, explicit_flush;
@@ -566,7 +566,7 @@ typedef struct Mirror {
 // thread principal (parcours complet à chaque absence).
 #define MIRROR_BUCKETS 4096u
 static Mirror *mirrors[MIRROR_BUCKETS];
-static Mirror **mirror_bucket(CGLShareGroupObj share, uint32_t name) {
+static Mirror **mirror_bucket(RtHostGLShareGroup share, uint32_t name) {
     uint32_t h = (uint32_t)((uintptr_t)share >> 4) * 0x9e3779b1u ^ name * 2654435761u;
     return &mirrors[h >> 20];
 }
@@ -583,8 +583,8 @@ static GLenum binding_of(uint32_t target) {
     }
     return 0;
 }
-static CGLShareGroupObj current_share(void) { return CGLGetShareGroup(CGLGetCurrentContext()); }
-static Mirror *find_mirror(CGLShareGroupObj share, uint32_t name, int create) {
+static RtHostGLShareGroup current_share(void) { return rt_host_gl_share(); }
+static Mirror *find_mirror(RtHostGLShareGroup share, uint32_t name, int create) {
     Mirror **head = mirror_bucket(share, name);
     for (Mirror *m = *head; m; m = m->next) if (m->share == share && m->name == name) return m;
     if (!create) return NULL;
@@ -693,7 +693,7 @@ int rt_gl_manual_glDeleteBuffersARB(CPU *c, void *fn) {
     int32_t n = (int32_t)rt_arg32(c, 0);
     uint32_t list = rt_arg32(c, 1);
     const GLuint *names = rt_gl_in(c, list, rt_gl_n(n) * 4, 0);
-    CGLShareGroupObj share = current_share();
+    RtHostGLShareGroup share = current_share();
     for (int32_t i = 0; i < n; ++i) {
         uint32_t name = R32(list + 4 * (uint32_t)i);
         rt_gl_stream_forget(name);
@@ -794,18 +794,18 @@ int rt_gl_manual_glGetTexParameterPointervAPPLE(CPU *c, void *fn) {
 // tout chevauchement, projection, écriture possible du GPU (lecture de pixels
 // vers un tampon, copie), échec de glBufferData ou état inconnu rend le
 // stockage « entièrement écrit » : chemin synchronisé jusqu'à la réallocation.
-typedef struct { CGLShareGroupObj share; uint32_t name; uint32_t size, written_end; int known, serialized, used; } Stream;   // used : occupés + supprimés
+typedef struct { RtHostGLShareGroup share; uint32_t name; uint32_t size, written_end; int known, serialized, used; } Stream;   // used : occupés + supprimés
 static Stream *streams; static uint32_t stream_capacity, stream_used;
 static uint64_t stream_unsync_writes;
 uint64_t rt_gl_stream_unsync_writes(void) { return stream_unsync_writes; }   // tests
 static Stream *stream_state(uint32_t name, int create);
 int rt_gl_stream_tracked(uint32_t name) { Stream *st = stream_state(name, 0); return st != NULL; }   // tests
-static uint32_t stream_hash(CGLShareGroupObj share, uint32_t name) {
+static uint32_t stream_hash(RtHostGLShareGroup share, uint32_t name) {
     return (uint32_t)(((uintptr_t)share >> 4) * 0x9e3779b1u) ^ (name * 2654435761u);
 }
 static Stream *stream_state(uint32_t name, int create) {
     if (!name) return NULL;
-    CGLShareGroupObj share = current_share();
+    RtHostGLShareGroup share = current_share();
     if (create && (stream_used + 1) * 2 > stream_capacity) {
         uint32_t capacity = stream_capacity ? stream_capacity * 2 : 4096;
         Stream *grown = calloc(capacity, sizeof(*grown));
@@ -869,7 +869,7 @@ static int stream_subdata(CPU *c, uint32_t target, uint32_t name, uint32_t offse
         ++stream_unsync_writes;
         return 1;
     }
-#else
+#elif RT_HOST_MACOS
     Stream *st = stream_state(name, 0);
     if (!st || !st->known || !size || !data || offset < st->written_end || (uint64_t)offset + size > st->size) return 0;
     Mirror *m = find_mirror(current_share(), name, 0);
@@ -894,6 +894,9 @@ static int stream_subdata(CPU *c, uint32_t target, uint32_t name, uint32_t offse
     st->written_end = offset + size;
     ++stream_unsync_writes;
     return 1;
+#else
+    // Sans APPLE_flush_buffer_range : glBufferSubData normal.
+    (void)c; (void)name; (void)offset; (void)size; (void)data; return 0;
 #endif
 }
 static int valid_usage(uint32_t usage) {

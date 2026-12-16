@@ -18,7 +18,9 @@
 // Tables et projections : sous le verrou invité, que ces fonctions tiennent
 // (thread du jeu) en dehors des appels à la bibliothèque (D3D9_HOST).
 #include "d3d9_bridge.h"
+#ifdef __APPLE__
 #include <mach/mach.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -118,12 +120,17 @@ static uint32_t guest_view(CPU *c, void *object, uint32_t sub, void *bits, size_
     if (span > UINT32_MAX / 2) rt_trapf(c, "D3D9 bridge: lock of more than 2 GiB");
     uint32_t guest = rt_mmap(NULL, 0, (uint32_t)span, 3 /* PROT_READ|PROT_WRITE */, 0x22 /* MAP_PRIVATE|MAP_ANON */, -1, 0);
     if (guest == UINT32_MAX) rt_trapf(c, "D3D9 bridge: guest address space exhausted by a lock alias");
+#ifdef __APPLE__
     vm_address_t target = (vm_address_t)GPTR(guest);
     vm_prot_t current, maximum;
     kern_return_t kr = vm_remap(mach_task_self(), &target, span, 0, VM_FLAGS_FIXED | VM_FLAGS_OVERWRITE, mach_task_self(),
                                 (vm_address_t)first, FALSE, &current, &maximum, VM_INHERIT_NONE);
     if (kr != KERN_SUCCESS)
         rt_trapf(c, "D3D9 bridge: vm_remap of lock memory %p (+%#zx) failed: %s", bits, length, mach_error_string(kr));
+#else
+    // Upstream mtld3d's libd3d9 is Metal only: this ABI is never loaded elsewhere.
+    rt_trapf(c, "D3D9 bridge: aliasing lock memory %p into guest memory needs vm_remap (macOS)", (void *)first);
+#endif
     static int announced;
     if (!announced) {
         announced = 1;
