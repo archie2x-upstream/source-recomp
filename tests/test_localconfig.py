@@ -47,6 +47,19 @@ class LocalConfigTests(unittest.TestCase):
         cflags, libs = localconfig.host_flags(Path('/p q'), config={})   # not the local config
         self.assertIn('-I/p q/include/freetype2', cflags)
         self.assertEqual(libs[:2], ['-L/p q/lib', '-Wl,-rpath,/p q/lib'])
+
+    def test_cc_chooses_the_compiler_only_for_linux(self):
+        config = {'cc': '/llvm/clang'}
+        for target, env, expected in (('darwin', {}, ['clang']), ('darwin', {'CC': 'gcc'}, ['clang']),
+                                      ('darwin', {'CC': 'gcc', 'P2_CC': 'ccache clang'}, ['ccache', 'clang']),
+                                      ('linux', {}, ['/llvm/clang']), ('linux', {'CC': 'gcc'}, ['gcc']),
+                                      ('linux', {'CC': 'gcc', 'P2_CC': 'clang-19'}, ['clang-19'])):
+            with self.subTest(target=target, env=env), mock.patch.dict('os.environ'):
+                for name in ('CC', 'P2_CC'):
+                    os.environ.pop(name, None)
+                os.environ.update(env, P2_TARGET_OS=target)
+                self.assertEqual(localconfig.compiler(config), expected)
+
     def test_each_game_has_its_own_data_folder(self):
         # Portal 2 keeps its folder; HL2 must not share it (overlapping whiteouts, cfg, platform/).
         self.assertEqual(localconfig.support_dir({}), localconfig.SUPPORT)

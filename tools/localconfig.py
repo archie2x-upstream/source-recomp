@@ -130,9 +130,13 @@ def target_os(config=None):
 
 
 def compiler(config=None):
+    """P2_CC, else clang. A Linux target also takes CC and the config's cc; on
+    macOS a CC set in the shell for something else must not change the build."""
     config = load() if config is None else config
-    configured = config.get('cc') if target_os(config) == 'linux' else None
-    return shlex.split(os.environ.get('P2_CC') or os.environ.get('CC') or configured or 'clang')
+    chosen = os.environ.get('P2_CC')
+    if not chosen and target_os(config) == 'linux':
+        chosen = os.environ.get('CC') or config.get('cc')
+    return shlex.split(chosen or 'clang')
 
 
 def target_flags(config=None):

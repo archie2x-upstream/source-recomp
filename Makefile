@@ -11,9 +11,12 @@ local_value = $(subst %20, ,$(patsubst $(1)=%,%,$(filter $(1)=%,$(LOCAL))))
 # Bibliothèques hôtes ARM64 des ponts natifs ; partagées avec tools/build_game.py
 # (localconfig.host_flags).
 HOST_PREFIX := $(or $(P2_HOST_PREFIX),$(call local_value,host_prefix),/opt/homebrew)
-HOST_CFLAGS = $(shell P2_TARGET_OS="$(HOST_OS)" $(PYTHON) tools/localconfig.py --flags cflags)
-HOST_LIBS = $(shell P2_TARGET_OS="$(HOST_OS)" $(PYTHON) tools/localconfig.py --flags libs)
 HOST_OS := $(or $(P2_TARGET_OS),$(shell uname -s | tr A-Z a-z))
+# Passed by hand: make 3.81 (macOS) does not export variables given on its
+# command line to $(shell).
+HOST_FLAGS = $(shell P2_TARGET_OS="$(HOST_OS)" P2_HOST_PREFIX="$(HOST_PREFIX)" P2_SYSROOT="$(P2_SYSROOT)" P2_LINKER="$(P2_LINKER)" $(PYTHON) tools/localconfig.py --flags $(1))
+HOST_CFLAGS := $(call HOST_FLAGS,cflags)
+HOST_LIBS := $(call HOST_FLAGS,libs)
 ifeq ($(HOST_OS),linux)
 PLUGIN_LINK = -shared -fPIC
 # checks_gl.c creates its context with CGL (macOS only).

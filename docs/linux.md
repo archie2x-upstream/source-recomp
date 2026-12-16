@@ -48,4 +48,5 @@ Python tests are for macOS for now.
 Host code goes through `runtime/host.h`: one file of functions per host,
 `host_darwin.c` and `host_linux.c`.
 
-Steam: [steam.md](steam.md).
+Steam: [steam.md](steam.md). Without `steam_api_dylib`, the dynamic loader looks
+for `libsteam_api.so`.
